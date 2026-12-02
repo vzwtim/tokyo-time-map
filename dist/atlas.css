@@ -393,7 +393,6 @@ body {padding-bottom:var(--atlas-nav-h)}
   border-radius:20px;background:#fcfffbef;box-shadow:0 3px 16px #174a3920;pointer-events:auto;
 }
 #plannerTools .planner-limits[hidden] {display:none}
-#plannerTools .planner-limits:not([open]) {width:max-content}
 #plannerTools .planner-limits summary {min-height:42px;align-content:center;font-size:13px;font-weight:680;color:var(--mode-ink);cursor:pointer}
 .planner-limit-fields {display:grid;gap:14px;padding:4px 2px 12px;font-size:13px;max-height:clamp(116px,calc(100dvh - 300px),270px);overflow:auto;overscroll-behavior:contain}
 .planner-layout {display:flex;gap:8px;border:0;margin:0;padding:0;min-width:0}
