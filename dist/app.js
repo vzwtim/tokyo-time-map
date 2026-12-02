@@ -119,7 +119,7 @@ function draw(now){frame=0;advanceWheelZoom(now);ctx.setTransform(dpr,0,0,dpr,0,
   for(const ids of regionCoast)appendPath(ids,true,zoom<.12?.85:0);
   ctx.fillStyle='#f1efe7';ctx.fill();ctx.strokeStyle='#aabfb6';ctx.lineWidth=.9;ctx.stroke();
  }
- ctx.strokeStyle='#d8dbd0';ctx.lineWidth=.55;ctx.globalAlpha=.6;for(const ids of grids){path(ids);ctx.stroke();}ctx.globalAlpha=1;
+ // Geographic grid omitted: route and time rings provide orientation.
  if(!regionCoast.length){path(coast,true);ctx.fillStyle='#dbe7e4';ctx.fill();ctx.strokeStyle='#c7d8d2';ctx.lineWidth=.9;ctx.stroke();}
  for(const park of parks){path(park.ids,true);ctx.fillStyle='#dce3d4';ctx.fill();}
  for(const river of rivers){path(river.ids);ctx.strokeStyle='#c6dcd6';ctx.lineWidth=river.name==='荒川'?4:2.5;ctx.lineJoin='round';ctx.stroke();}
