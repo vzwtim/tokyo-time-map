@@ -249,12 +249,17 @@ function closePlanner() {
 function renderPlannerResults() {
   if (!plannerSearch) return;
   const {living, ids, journeys, household} = plannerSearch;
+  if (living) {
+    plannerSearch.rents ??= [];
+    plannerSearch.rents[layoutIndex()] ??= STATIONS.map(station => householdRecord(household, station));
+  }
   const order = living ? 'longest' : meetingOrder;
   const available=living?STATIONS:STATIONS.filter(matchesDrinkPreferences);
   const rows = rankPlannerStations(available, journeys, {
-    rents: living ? STATIONS.map(station=>householdRecord(household,station)) : null,
-    budget: ($('plannerBudget').valueAsNumber || Infinity) * 10000,
-    cap: $('plannerCap').valueAsNumber || Infinity,
+    rents: living ? plannerSearch.rents[layoutIndex()] : null,
+    budget: living && $('plannerBudget').valueAsNumber < Number($('plannerBudget').max)
+      ? $('plannerBudget').valueAsNumber * 10000 : Infinity,
+    cap: living ? $('plannerCap').valueAsNumber : 45,
     order,
   });
   const candidates = [];
@@ -337,8 +342,12 @@ function focusPlannerResults(){
   requestDraw();
   return true;
 }
-const plannerColors=['#456e8d','#945970','#657b40','#9a6a31','#6f5c8e','#367b79'];
-const plannerColor=i=>plannerColors[i%plannerColors.length];
+const meetingColors=['#8c620e','#a67726','#75601d','#9b571b','#786824','#9b783b'];
+const livingColors=['#16775b','#427953','#287b76','#4f7651','#2a6d56','#57855d'];
+const plannerColor=i=>{
+  const palette=plannerMode==='meeting'?meetingColors:livingColors;
+  return palette[i%palette.length];
+};
 const plannerGridSize=18;
 let plannerStationGrid;
 function nearbyPlannerStations(bounds){
@@ -359,7 +368,7 @@ function nearbyPlannerStations(bounds){
 }
 function drawPlannerMap(project,bounds) {
   const ids=plannerPeople[plannerMode];
-  const color=plannerMode==='living'?'#2c745d':'#a56b25';
+  const color=plannerMode==='living'?'#206c52':'#80590b';
   if(plannerSearch&&pickedPlannerId!==null){
     for(const [i,journey] of plannerSearch.journeys.entries()){
       const steps=journey.route(pickedPlannerId);
@@ -523,7 +532,8 @@ function loadHouseholdRents(){
   }).catch(error=>{householdRentPromise=null;throw error;});
   return householdRentPromise;
 }
-function layoutIndex(){return Number($('plannerLayout').value)-1;}
+let plannerLayoutIndex = 0;
+function layoutIndex(){return plannerLayoutIndex;}
 function layoutShort(){return layoutIndex()===0?'1LDK前後':'2LDK前後';}
 function householdRecord(data,station){
   return station.region==='東京圏'||!station.region?data.records[station.name]?.[layoutIndex()]:null;
@@ -538,10 +548,30 @@ for (const [id, order] of [['rankLongest', 'longest'], ['rankTotal', 'total']]) 
     renderPlannerResults();
   };
 }
-for (const id of ['plannerBudget', 'plannerCap']) $(id).oninput = () => {
-  if ($(id).validity.valid) renderPlannerResults();
-};
-$('plannerLayout').onchange=renderPlannerResults;
+const plannerBudget = $('plannerBudget'), plannerCap = $('plannerCap');
+$('livingControls').addEventListener('toggle', () => {
+  if ($('livingControls').open) setPlannerSheetLevel(0);
+});
+function updatePlannerLimits() {
+  const budget = plannerBudget.value === plannerBudget.max ? '指定なし' : plannerBudget.value + '万円';
+  const cap = plannerCap.value + '分以内';
+  $('plannerBudgetValue').value = budget;
+  $('plannerCapValue').value = cap;
+  plannerBudget.setAttribute('aria-valuetext', budget);
+  plannerCap.setAttribute('aria-valuetext', cap);
+}
+for (const control of [plannerBudget, plannerCap]) {
+  control.oninput = updatePlannerLimits;
+  control.onchange = renderPlannerResults;
+}
+for (const choice of document.querySelectorAll('input[name="plannerLayout"]')) {
+  choice.onchange = () => {
+    if (!choice.checked) return;
+    plannerLayoutIndex = Number(choice.value) - 1;
+    renderPlannerResults();
+  };
+}
+updatePlannerLimits();
 async function updatePlannerCandidates(){
   const living = plannerMode === 'living';
   const ids = [...plannerPeople[plannerMode]];

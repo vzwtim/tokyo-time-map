@@ -1,15 +1,13 @@
 'use strict';
 
-const atlasPicker = $('atlasPicker');
 const mapOptions = $('mapOptions');
-const atlasChoices = [...atlasPicker.querySelectorAll('[data-atlas-view]')];
 const atlasNavChoices = [...document.querySelectorAll('[data-atlas-nav]')];
-const atlasViews = new Set(atlasChoices.map(choice => choice.dataset.atlasView));
+const atlasViews = new Set(atlasNavChoices.map(choice => choice.dataset.atlasNav));
 let cameraShift = [0, 0];
 let geographicPaths;
 let atlasHits = [], atlasLabels = [];
 
-for (const dialog of [atlasPicker, mapOptions, $('rentHourlyDialog')]) {
+for (const dialog of [mapOptions, $('rentHourlyDialog')]) {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const bounds = dialog.getBoundingClientRect();
@@ -17,7 +15,6 @@ for (const dialog of [atlasPicker, mapOptions, $('rentHourlyDialog')]) {
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
 }
-$('mapMenuOpen').onclick = () => atlasPicker.showModal();
 $('mapSettingsOpen').onclick = () => mapOptions.showModal();
 $('aboutBtn').addEventListener('click', closeMapMenu, {capture:true});
 
@@ -44,7 +41,10 @@ function retainAtlasCamera(from, to) {
 
 function renderAtlasView(view, moveFocus = false) {
   if(view==='rail'&&!railModelReady)updateModel(false);
-  if (view !== mapView) retainAtlasCamera(mapView, view);
+  if (view !== mapView) {
+    finishActiveSheetMotion();
+    retainAtlasCamera(mapView, view);
+  }
   if (!$('stationPlanner').hidden) closePlanner();
   mapView = view;
   if(view!=='roads'&&typeof closeRoadVideo==='function'){closeRoadVideo();$('roadVideoCards').hidden=true;}
@@ -58,24 +58,16 @@ function renderAtlasView(view, moveFocus = false) {
 
   if (view === 'living' || view === 'meeting') openPlanner(view);
   if (view === 'roads') loadOldRoads();
-  for (const choice of atlasChoices) choice.setAttribute('aria-pressed', choice.dataset.atlasView === view);
   for (const choice of atlasNavChoices) choice.setAttribute('aria-pressed', choice.dataset.atlasNav === view);
   document.title = view === 'rail' ? '時間地図' : view === 'roads' ? '旧街道宿場地図' : $('plannerTitle').textContent;
   requestDraw();
-  if (moveFocus) $('mapMenuOpen').focus({preventScroll:true});
+  if (moveFocus) atlasNavChoices.find(choice => choice.dataset.atlasNav === view)?.focus({preventScroll:true});
 }
 
-function showAtlasView(view) {
-  atlasPicker.close();
-  if (view === mapView) return;
-  history.pushState(null, '', view === 'rail' ? location.pathname + location.search : '#' + view);
-  renderAtlasView(view, true);
-}
 function readAtlasView() {
   const view = location.hash.slice(1);
   return atlasViews.has(view) ? view : 'rail';
 }
-for (const choice of atlasChoices) choice.onclick = () => showAtlasView(choice.dataset.atlasView);
 for (const choice of atlasNavChoices) choice.onclick = () => {
   const view = choice.dataset.atlasNav;
   if (view === mapView) return;
@@ -132,7 +124,7 @@ function drawAtlasOverlay() {
   ctx.lineWidth = 1.35/scale;ctx.strokeStyle = '#c6dcd6';ctx.stroke(water);
   if (mapView === 'roads') {if(typeof drawRoadLines==='function')drawRoadLines(bounds,scale);}
   else {
-    ctx.lineWidth = .85/scale;ctx.strokeStyle = '#91a89d';ctx.globalAlpha = .55;ctx.stroke(geographic.tracks);
+    ctx.lineWidth = .85/scale;ctx.strokeStyle = mapView === 'meeting' ? '#b59545' : '#72a28a';ctx.globalAlpha = .55;ctx.stroke(geographic.tracks);
   }
   ctx.restore();
   if (mapView === 'roads') {

@@ -104,7 +104,14 @@ function drawRegionalLines(projection){
 }
 function visible(p,margin=50){return p[0]>-margin&&p[0]<W+margin&&p[1]>-margin&&p[1]<H+margin;}
 function requestDraw(){if(!frame)frame=requestAnimationFrame(draw);}
-function draw(now){frame=0;advanceWheelZoom(now);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(mapView!=='rail'){if(typeof drawAtlasOverlay==='function')drawAtlasOverlay();return;}ctx.fillStyle='#f1efe7';ctx.fillRect(0,0,W,H);const ease=progress(now),scale=17*zoom,depth=viewDepth(now),projection=sceneProjection(now),world=animation?points.map(p=>[p.from[0]+(p.target[0]-p.from[0])*ease,p.from[1]+(p.target[1]-p.from[1])*ease]):points.map(p=>p.target);lastScreen=world.map(p=>projection(p));
+let settledWorld, settledWorldRevision;
+function draw(now){frame=0;advanceWheelZoom(now);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(mapView!=='rail'){if(typeof drawAtlasOverlay==='function')drawAtlasOverlay();return;}ctx.fillStyle='#f1efe7';ctx.fillRect(0,0,W,H);const ease=progress(now),scale=17*zoom,depth=viewDepth(now),projection=sceneProjection(now);
+ if (settledWorldRevision!==modelRevision) {
+  settledWorld=points.map(p=>p.target);
+  settledWorldRevision=modelRevision;
+ }
+ const world=animation?points.map(p=>[p.from[0]+(p.target[0]-p.from[0])*ease,p.from[1]+(p.target[1]-p.from[1])*ease]):settledWorld;
+ lastScreen=world.map(p=>projection(p));
  if(rentLayer&&layerMode)rentLayer.prepare(stationIndex.map(i=>world[i]),modelRevision+':'+(animation?animation.start:'settled')+':'+walkCorrection,now,!!animation,walkCorrection);
  if(regionCoast.length){
   ctx.fillStyle='#dbe7e4';ctx.fillRect(0,0,W,H);
@@ -117,7 +124,7 @@ function draw(now){frame=0;advanceWheelZoom(now);ctx.setTransform(dpr,0,0,dpr,0,
  for(const park of parks){path(park.ids,true);ctx.fillStyle='#dce3d4';ctx.fill();}
  for(const river of rivers){path(river.ids);ctx.strokeStyle='#c6dcd6';ctx.lineWidth=river.name==='荒川'?4:2.5;ctx.lineJoin='round';ctx.stroke();}
  if(rentLayer&&layerMode){rentLayer.draw(ctx,projection,depth,rentOpacity);if(depth>.001){for(const ids of linePaths)if(ids)for(const id of ids)lastScreen[id]=projection(world[id],rentLayer.elevation(world[id]));for(let i=0;i<STATIONS.length;i++){const id=stationIndex[i],r=rentLayer.observed[i];lastScreen[id]=projection(world[id],r?rentLayer.height(r.rent):rentLayer.elevation(world[id]));}}}
- const b=lastScreen[stationIndex[origin]],ringBase=projection(world[stationIndex[origin]],0),ringY=Math.cos(pitch*depth);ringTargets=[];if(mix>.97){let lastRadius=0;for(const min of (zoom<.27?[60,120,180,240,360,480,600,720,960,1200]:[10,20,30,40,50,60,70,80,90])){const r=min*.353*17*zoom,active=selectedTimeRing(min),hot=min===hoverMinute;if(r>Math.hypot(W,H)*1.5)break;if(zoom<.27&&r-lastRadius<34)continue;lastRadius=r;ctx.globalAlpha=active?.95:.55;ctx.setLineDash(active?[]:[2,5]);ctx.lineWidth=active?1.6:hot?1.3:.7;ctx.strokeStyle=active?'#327b78':hot?'#628f82':'#88a69d';ctx.beginPath();ctx.ellipse(ringBase[0],ringBase[1],r,r*ringY,0,0,Math.PI*2);ctx.stroke();ringTargets.push({minute:min,center:ringBase,radius:r,yScale:ringY,rect:null});
+ const b=lastScreen[stationIndex[origin]],ringBase=projection(world[stationIndex[origin]],0),ringY=Math.cos(pitch*depth);ringTargets=[];if(mix>.97){let lastRadius=0;for(const min of (zoom<.27?[60,120,180,240,360,480,600,720,960,1200]:[10,20,30,40,50,60,70,80,90])){const r=min*.353*17*zoom,active=selectedTimeRing(min),hot=min===hoverMinute;if(r>Math.hypot(W,H)*1.5)break;if(zoom<.27&&r-lastRadius<34)continue;lastRadius=r;ctx.globalAlpha=active?.95:.55;ctx.setLineDash(active?[]:[2,5]);ctx.lineWidth=active?1.6:hot?1.3:.7;ctx.strokeStyle=active?'#205d87':hot?'#507d9a':'#85a4b6';ctx.beginPath();ctx.ellipse(ringBase[0],ringBase[1],r,r*ringY,0,0,Math.PI*2);ctx.stroke();ringTargets.push({minute:min,center:ringBase,radius:r,yScale:ringY,rect:null});
  // Labels follow the ring, with a clear touch target away from the center.
  const label=min>=60&&min%60===0?(min/60)+'時間':min+'分';
  ctx.font='11px system-ui, sans-serif';
@@ -258,7 +265,7 @@ function showCenterTip(id,x,y){if(id===origin){hideCenterTip();return;}centerTip
 function dismissDestination(){clearTimeout(tapTimer);tapTimer=null;lastTap=null;hideCenterTip();selected=null;hover=null;$('tip').hidden=true;$('destinationCard').hidden=true;document.querySelectorAll('[data-station]').forEach(b=>b.classList.toggle('active',false));updateSumuLink();if(typeof updateSheetSummary==='function')updateSheetSummary();requestDraw();}
 document.addEventListener('pointerdown',e=>{if(!$('centerTip').contains(e.target))hideCenterTip();if(mapView==='rail'&&!$('railView').hidden&&e.target!==canvas&&!$('destinationCard').contains(e.target)&&!$('centerTip').contains(e.target)&&!$('regionTools').contains(e.target)&&!e.target.closest?.('dialog, [data-atlas-picker]')&&!$('mapOptions').contains(e.target)&&!$('mapNavigation').contains(e.target)&&!$('rentDock').contains(e.target))dismissDestination();},true);
 document.addEventListener('focusin',e=>{if(!$('centerTip').contains(e.target))hideCenterTip();});
-document.addEventListener('keydown',e=>{if(mapView==='rail'&&e.key==='Escape'&&!$('mapOptions').open&&!$('atlasPicker').open&&!$('railView').hidden){dismissDestination();}});
+document.addEventListener('keydown',e=>{if(mapView==='rail'&&e.key==='Escape'&&!$('mapOptions').open&&!$('railView').hidden){dismissDestination();}});
 function stationTap(id,x,y,now=performance.now()){if(lastTap&&lastTap.id===id&&now-lastTap.time<380&&Math.hypot(x-lastTap.x,y-lastTap.y)<24){clearTimeout(tapTimer);tapTimer=null;lastTap=null;selectOrigin(id);return 'center';}if(tapTimer)clearTimeout(tapTimer);lastTap={id,x,y,time:now};tapTimer=setTimeout(()=>{tapTimer=null;showDestination(id);showCenterTip(id,x,y);},380);return 'destination';}
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('pointerdown',e=>{wheelZoom=null;settleMotion();hideCenterTip();canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);$('tip').hidden=true;if(mapView==='rail'&&selected!==null)dismissDestination();
