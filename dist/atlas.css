@@ -390,7 +390,7 @@ body {padding-bottom:var(--atlas-nav-h)}
 #plannerTools .planner-primary[hidden],#plannerTools .station-search button[hidden] {display:none}
 #plannerTools .planner-limits {
   width:min(100%,330px);margin-top:8px;padding:0 14px;border:1px solid #ffffffbb;
-  border-radius:20px;background:#fcfffbef;box-shadow:0 3px 16px #174a3920;
+  border-radius:20px;background:#fcfffbef;box-shadow:0 3px 16px #174a3920;pointer-events:auto;
 }
 #plannerTools .planner-limits[hidden] {display:none}
 #plannerTools .planner-limits:not([open]) {width:max-content}
