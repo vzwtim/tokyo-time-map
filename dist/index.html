@@ -41,8 +41,7 @@
         <button id="plannerShareTop" class="planner-share-top" type="button" aria-label="みんなで入れるリンクを共有" title="共有" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
       </div>
       <p id="plannerFeedback" class="planner-feedback" role="status" hidden></p>
-      <details id="livingControls" class="planner-limits">
-        <summary>間取り・条件</summary>
+      <section id="livingControls" class="planner-limits" aria-label="間取りと通勤条件">
         <div class="planner-limit-fields">
           <fieldset class="planner-layout">
             <legend>間取り</legend>
@@ -52,7 +51,7 @@
           <label class="planner-range"><span>家賃上限 <output id="plannerBudgetValue" for="plannerBudget">指定なし</output></span><input id="plannerBudget" type="range" min="5" max="51" value="51"></label>
           <label class="planner-range"><span>片道の通勤時間 <output id="plannerCapValue" for="plannerCap">45分以内</output></span><input id="plannerCap" type="range" min="10" max="180" step="5" value="45"></label>
         </div>
-      </details>
+      </section>
     </div>
     <div id="roadTools" hidden>
       <div class="road-search station-search"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg><input id="roadQuery" aria-label="宿場を検索" placeholder="宿場を検索" autocomplete="off" aria-controls="roadSuggestions"><ul id="roadSuggestions" class="station-suggestions" hidden></ul></div>
