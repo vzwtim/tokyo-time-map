@@ -213,7 +213,6 @@ function openPlanner(kind) {
   planner.dataset.mode = kind;
   $('plannerTitle').textContent = living ? '住む駅' : '飲む駅';
   $('plannerMeta').textContent = '駅を追加';
-  $('livingControls').open = false;
   $('plannerTools').dataset.mode = kind;
   $('plannerTools').hidden = false;
   plannerCandidates = [];
@@ -549,9 +548,6 @@ for (const [id, order] of [['rankLongest', 'longest'], ['rankTotal', 'total']]) 
   };
 }
 const plannerBudget = $('plannerBudget'), plannerCap = $('plannerCap');
-$('livingControls').addEventListener('toggle', () => {
-  if ($('livingControls').open) setPlannerSheetLevel(0);
-});
 function updatePlannerLimits() {
   const budget = plannerBudget.value === plannerBudget.max ? '指定なし' : plannerBudget.value + '万円';
   const cap = plannerCap.value + '分以内';
