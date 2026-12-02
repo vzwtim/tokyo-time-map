@@ -517,3 +517,17 @@ body {padding-bottom:var(--atlas-nav-h)}
 #railView:has(#plannerSelection:not([hidden])) .map-navigation {
   bottom:max(calc(var(--actual-sheet-height) + 8px),124px);
 }
+
+/* Persistent compact conditions and familiar map navigation. */
+#plannerTools .planner-limits {width:min(100%,310px);padding:10px 12px;border-radius:16px;background:rgba(250,255,252,.78);backdrop-filter:blur(12px)}
+#plannerTools .planner-limit-fields {width:100%;gap:8px;padding:0;max-height:none;overflow:visible}
+#plannerTools .planner-layout legend {font-size:12px;margin-bottom:4px}
+#plannerTools .planner-layout span {min-height:34px;border-radius:9px;font-size:13px}
+#plannerTools .planner-range {font-size:12px}
+#plannerTools .planner-range input {height:24px}
+#railView .map-navigation {right:12px;left:auto;top:auto;display:flex;flex-direction:column;align-items:center;gap:12px;bottom:calc(var(--actual-sheet-height) + 16px);background:transparent;border:0;padding:0;box-shadow:none}
+#railView .map-navigation #locateMe {border:0;border-radius:50%;width:44px;height:44px;background:#fff;box-shadow:0 2px 7px #0003;color:#444}
+#railView .map-navigation .zoom {display:flex;flex-direction:column;border:0;border-radius:8px;background:#fff;box-shadow:0 2px 7px #0003}
+#railView .map-navigation .zoom .map-icon {width:44px;height:44px;border-radius:0;background:#fff;color:#444}
+#railView .map-navigation .zoom .map-icon + .map-icon {border-left:0;border-top:1px solid #e6e6e6}
+#railView .map-view-tools {right:auto;width:max-content;max-width:100%}
