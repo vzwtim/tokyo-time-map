@@ -389,23 +389,22 @@ body {padding-bottom:var(--atlas-nav-h)}
 #plannerTools .planner-primary {border:0;border-radius:16px;min-height:32px;padding:0 10px;background:var(--planner-accent);color:white;box-shadow:var(--control-shadow);pointer-events:auto}
 #plannerTools .planner-primary[hidden],#plannerTools .station-search button[hidden] {display:none}
 #plannerTools .planner-limits {
-  width:min(100%,330px);margin-top:8px;padding:0 14px;border:1px solid #ffffffbb;
-  border-radius:20px;background:#fcfffbef;box-shadow:0 3px 16px #174a3920;pointer-events:auto;
+  width:min(100%,256px);margin-top:6px;padding:6px 9px;border:1px solid #ffffffbb;
+  border-radius:13px;background:#fafffccc;backdrop-filter:blur(5px);
+  box-shadow:0 2px 8px #174a391a;pointer-events:auto;
 }
 #plannerTools .planner-limits[hidden] {display:none}
-#plannerTools .planner-limits summary {min-height:42px;align-content:center;font-size:13px;font-weight:680;color:var(--mode-ink);cursor:pointer}
-.planner-limit-fields {display:grid;gap:14px;padding:4px 2px 12px;font-size:13px;max-height:clamp(116px,calc(100dvh - 300px),270px);overflow:auto;overscroll-behavior:contain}
-.planner-layout {display:flex;gap:8px;border:0;margin:0;padding:0;min-width:0}
-.planner-layout legend {padding:0;margin-bottom:6px}
+.planner-limit-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;font-size:12px}
+.planner-layout {grid-column:1/-1;display:flex;gap:5px;border:0;margin:0;padding:0;min-width:0}
 .planner-layout label {position:relative;flex:1;cursor:pointer}
 .planner-layout input {position:absolute;inset:0;opacity:0}
-.planner-layout span {display:grid;place-items:center;min-height:42px;border:1px solid #cbdad0;border-radius:12px}
+.planner-layout span {display:grid;place-items:center;min-height:32px;border:1px solid #cbdad0;border-radius:8px}
 .planner-layout input:checked + span {border-color:var(--mode-ink);color:var(--mode-ink);background:var(--mode-soft);font-weight:680}
 .planner-layout input:focus-visible + span {outline:2px solid var(--mode-ink);outline-offset:2px}
-.planner-range {display:grid;gap:2px}
-.planner-range > span {display:flex;justify-content:space-between;gap:8px}
+.planner-range {display:grid;min-width:0}
+.planner-range > span {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 3px}
 .planner-range output {color:var(--mode-ink);font-weight:680;font-variant-numeric:tabular-nums}
-#plannerTools .planner-range input {width:100%;height:28px;margin:0;padding:0;accent-color:var(--mode-ink)}
+#plannerTools .planner-range input {width:100%;height:30px;margin:0;padding:0;accent-color:var(--mode-ink)}
 .planner-feedback {margin:5px 0 0;padding:4px 8px;border-radius:8px;width:max-content;max-width:100%;background:var(--surface);color:var(--ink)}
 
 .drink-preferences {display:flex;gap:8px;margin:6px 0 9px;font-size:12px;color:var(--muted);overflow:auto;scrollbar-width:none}
@@ -517,13 +516,6 @@ body {padding-bottom:var(--atlas-nav-h)}
   bottom:max(calc(var(--actual-sheet-height) + 8px),124px);
 }
 
-/* Persistent compact conditions and familiar map navigation. */
-#plannerTools .planner-limits {width:min(100%,310px);padding:10px 12px;border-radius:16px;background:rgba(250,255,252,.78);backdrop-filter:blur(12px)}
-#plannerTools .planner-limit-fields {width:100%;gap:8px;padding:0;max-height:none;overflow:visible}
-#plannerTools .planner-layout legend {font-size:12px;margin-bottom:4px}
-#plannerTools .planner-layout span {min-height:34px;border-radius:9px;font-size:13px}
-#plannerTools .planner-range {font-size:12px}
-#plannerTools .planner-range input {height:24px}
 #railView .map-navigation {right:12px;left:auto;top:auto;display:flex;flex-direction:column;align-items:center;gap:12px;bottom:calc(var(--actual-sheet-height) + 16px);background:transparent;border:0;padding:0;box-shadow:none}
 #railView .map-navigation #locateMe {border:0;border-radius:50%;width:44px;height:44px;background:#fff;box-shadow:0 2px 7px #0003;color:#444}
 #railView .map-navigation .zoom {display:flex;flex-direction:column;border:0;border-radius:8px;background:#fff;box-shadow:0 2px 7px #0003}
