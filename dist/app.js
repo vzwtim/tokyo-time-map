@@ -372,8 +372,19 @@ function updateDestRent(id){
 }
 async function loadRent(){if(rentPromise)return rentPromise;rentPromise=(async()=>{
  const data=await fetch('rent-data.json?v=9').then(r=>{if(!r.ok)throw Error('data');return r.json();});
- await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='rent-layer.js?v=11';script.onload=resolve;script.onerror=reject;document.head.append(script);});
+ await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='rent-layer.js?v=12';script.onload=resolve;script.onerror=reject;document.head.append(script);});
  rentLayer=globalThis.createRentLayer(data,STATIONS,LINES,xy);
+ const legend=rentLayer.legend;
+ if(legend){
+  $('rentScale').style.background='linear-gradient(90deg,'+legend.map(s=>s.color+' '+s.percent+'%').join(',')+')';
+  const ticks=legend.filter(s=>[40000,60000,80000,100000,180000].includes(s.rent));
+  $('rentTicks').replaceChildren(...ticks.map(({rent,percent})=>{
+   const label=document.createElement('span');
+   label.textContent=rent/10000+'万';
+   label.style.left=percent+'%';
+   return label;
+  }));
+ }
  $('rentStatus').textContent=rentLayer.count+'駅 · 補間・徒歩補正は推定';
  $('rentSources').replaceChildren();for(const source of data.sources){const a=document.createElement('a');a.href=source.url;a.target='_blank';a.rel='noopener';a.textContent="LIFULL HOME'S / "+source.name+' ↗';$('rentSources').append(a);$('rentSources').append(document.createElement('br'));}
  return rentLayer;

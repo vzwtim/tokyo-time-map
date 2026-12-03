@@ -103,8 +103,9 @@ canvas:active {cursor:grabbing}
 .center-tip .center-tip-set svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .rent-legend {position:absolute;top:10px;right:12px;z-index:2;width:136px;padding:6px 8px;background:var(--paper);border:1px solid var(--line);font-size:9px}
 .rent-caption {padding:0;border:0;background:none;font-size:10px;text-decoration:underline;text-underline-offset:2px}
-.rent-scale {height:5px;margin-top:5px;background:linear-gradient(90deg,#63998f,#cbbc99,#bc6449)}
-.rent-ticks {display:flex;justify-content:space-between;margin-top:3px;color:var(--muted)}
+.rent-scale {height:8px;margin:5px 9px 0;border-radius:4px}
+.rent-ticks {position:relative;height:15px;margin:3px 9px 0;color:var(--muted);white-space:nowrap}
+.rent-ticks span {position:absolute;transform:translateX(-50%)}
 #rentStatus {display:block;margin-top:4px}
 .destination-card {position:absolute;z-index:3;bottom:12px;right:65px;width:min(270px,calc(100% - 76px));max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain;padding:10px 12px;background:var(--paper);border:1px solid #9faf9e;border-radius:4px}
 .close-card {position:absolute;top:2px;right:3px;width:34px;height:34px;border:0;background:none;font-size:21px}

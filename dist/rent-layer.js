@@ -15,7 +15,20 @@ globalThis.createRentLayer=function(data,stations,lines,xy){
  const neighbors=samples.map(s=>stations.filter(t=>t.id!==s.id).map(t=>({id:t.id,d:Math.hypot(geos[t.id][0]-s.geo[0],geos[t.id][1]-s.geo[1])})).filter(t=>t.d>.05).sort((a,b)=>a.d-b.d).slice(0,3));
  const groups=data.sources.flatMap(source=>{const line=lines.find(l=>l.name===source.line);return line?[{source,line,ids:[...new Set(line.stops)]}]:[];});
  function discount(distance){return 1-Math.min(.25,Math.max(0,distance*15.625-10)*.01);}
- function color(value,alpha=1){const t=Math.max(0,Math.min(1,(value-55000)/130000)),a=t<.5?[92,151,141]:[210,195,157],b=t<.5?[210,195,157]:[187,97,72],v=t<.5?t*2:(t-.5)*2;return `rgba(${a.map((x,i)=>Math.round(x+(b[i]-x)*v)).join(',')},${alpha})`;}
+ // Use one scale nationwide, with finer color steps where Kansai rents cluster.
+ const palette=[
+   [40000,[25,76,162]], [50000,[20,131,188]], [60000,[18,153,108]],
+   [70000,[201,179,44]], [80000,[232,127,37]], [100000,[202,60,44]],
+   [140000,[149,37,83]], [180000,[87,32,98]],
+ ];
+ function color(value,alpha=1){
+   const upper=palette.findIndex(([rent])=>rent>=value);
+   const end=upper<0?palette.length-1:upper;
+   const [high,b]=palette[end], [low,a]=palette[Math.max(0,end-1)];
+   const t=high===low?0:Math.max(0,Math.min(1,(value-low)/(high-low)));
+   return `rgba(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(',')},${alpha})`;
+ }
+ const legend=palette.map(([rent,rgb],i)=>({rent,color:`rgb(${rgb.join(',')})`,percent:100*i/(palette.length-1)}));
  const height=value=>value===null?0:value/20000;
  let field=null,lastKey='',lastBuilt=-Infinity;
  function build(positions,correction=true,resolution=58){
@@ -44,8 +57,8 @@ globalThis.createRentLayer=function(data,stations,lines,xy){
      const context=canvas?.getContext('2d'),pixels=context?.createImageData(w,h);
      if(pixels){for(const v of field.vertices){const k=((v.y-y0)*w+v.x-x0)*4,rgb=color(v.value).match(/[0-9.]+/g);pixels.data[k]=+rgb[0];pixels.data[k+1]=+rgb[1];pixels.data[k+2]=+rgb[2];pixels.data[k+3]=255;}context.putImageData(pixels,0,0);field.texture={canvas,w,h,x:(x0-.5)*field.step,y:(y0-.5)*field.step};}
     }
-    if(field.texture){const t=field.texture,a=project([t.x,t.y],0),b=project([t.x+t.w*field.step,t.y],0),c=project([t.x,t.y+t.h*field.step],0);ctx.globalAlpha=.36*opacity;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.transform((b[0]-a[0])/t.w,(b[1]-a[1])/t.w,(c[0]-a[0])/t.h,(c[1]-a[1])/t.h,a[0],a[1]);ctx.drawImage(t.canvas,0,0);}
-    else for(const cell of field.cells){ctx.beginPath();cell.forEach((v,i)=>{const p=project(v.p,0);i?ctx.lineTo(...p):ctx.moveTo(...p)});ctx.closePath();ctx.fillStyle=color(cell.reduce((s,v)=>s+v.value,0)/4,.32*opacity);ctx.fill();}
+    if(field.texture){const t=field.texture,a=project([t.x,t.y],0),b=project([t.x+t.w*field.step,t.y],0),c=project([t.x,t.y+t.h*field.step],0);ctx.globalAlpha=.86*opacity;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.transform((b[0]-a[0])/t.w,(b[1]-a[1])/t.w,(c[0]-a[0])/t.h,(c[1]-a[1])/t.h,a[0],a[1]);ctx.drawImage(t.canvas,0,0);}
+    else for(const cell of field.cells){ctx.beginPath();cell.forEach((v,i)=>{const p=project(v.p,0);i?ctx.lineTo(...p):ctx.moveTo(...p)});ctx.closePath();ctx.fillStyle=color(cell.reduce((s,v)=>s+v.value,0)/4,.86*opacity);ctx.fill();}
    }else {const sorted=field.triangles.map(t=>({t,coords:t.map(v=>project(v.p,v.height)),sort:t.reduce((s,v)=>s+project(v.p,0)[1],0)})).sort((a,b)=>a.sort-b.sort);
     for(const {t,coords}of sorted){ctx.beginPath();coords.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=color(t.reduce((s,v)=>s+v.value,0)/3,.63*opacity);ctx.fill();ctx.strokeStyle='#7f91841a';ctx.lineWidth=.45;ctx.stroke();}
    }ctx.restore();
@@ -62,5 +75,5 @@ globalThis.createRentLayer=function(data,stations,lines,xy){
   }
   return [...eligible.values()].sort((a,b)=>b.coverage-a.coverage);
  }
- return {data,observed,color,height,discount,build,prepare,draw,elevation:p=>field?.elevation(p)||0,compare,profile,profileLines,groups,source:r=>sourceById.get(r.source),count:observed.filter(Boolean).length};
+ return {legend,data,observed,color,height,discount,build,prepare,draw,elevation:p=>field?.elevation(p)||0,compare,profile,profileLines,groups,source:r=>sourceById.get(r.source),count:observed.filter(Boolean).length};
 };
