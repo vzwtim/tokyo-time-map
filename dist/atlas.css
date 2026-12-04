@@ -448,41 +448,35 @@ body {padding-bottom:var(--atlas-nav-h)}
 #railView #stationPlanner .planner-results li > button {padding:8px 4px;min-height:48px}
 #railView #stationPlanner .planner-status:empty {display:none}
 #railView #stationPlanner .planner-note {margin:8px 0 4px;font-size:10px}
-.planner-share {margin-top:8px}
-.planner-share[hidden] {display:none}
-#plannerShareOpen {
-  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:38px;
-  border:0;border-radius:20px;background:var(--planner-color);color:#fff;
-  font-size:13px;font-weight:650;cursor:pointer
+#plannerTools .planner-share-top {
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:7px;
+  padding:0 15px;border:0;border-radius:22px;background:var(--planner-accent);
+  color:#fff;font-size:13px;font-weight:700;cursor:pointer;pointer-events:auto;
+  box-shadow:var(--control-shadow)
 }
-#plannerShareOpen svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.planner-share-top {
-  display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;
-  border:1px solid #d8ba81;border-radius:50%;background:#f7f0e2;
-  color:var(--planner-accent);cursor:pointer;pointer-events:auto
-}
-.planner-share-top[hidden] {display:none}
+#plannerTools .planner-share-top:hover {background:#694708}
+#plannerTools .planner-share-top[hidden] {display:none}
 .planner-share-top svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.nomu-share-status {font-size:12px;color:var(--muted);margin:0 0 8px}
-.nomu-share-people {display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.nomu-share-intro {margin:12px 0;font-size:14px}
+.nomu-share-status {font-size:12px;color:var(--muted);margin:8px 0}
+.nomu-share-status:empty {margin:0}
+.nomu-share-people {display:flex;flex-wrap:wrap;gap:5px}
 .nomu-share-people:empty {display:none}
 .nomu-share-person {display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 9px;border-radius:15px;background:#f7f0e2;font-size:12px}
 .nomu-share-person i {width:7px;height:7px;border-radius:50%;flex:none}
-.nomu-share-link-row {display:flex;gap:6px}
-.nomu-share-link-row input {
-  flex:1;min-width:0;min-height:40px;padding:0 9px;border:1px solid var(--line);border-radius:9px;
-  background:transparent;font-size:12px;color:var(--ink)
+#nomuShareLink {
+  width:100%;min-height:38px;margin-top:8px;padding:0 9px;border:1px solid var(--line);
+  border-radius:9px;background:transparent;font-size:12px;color:var(--ink)
 }
-.nomu-share-link-row button {
-  flex:none;min-height:40px;padding:0 14px;border:0;border-radius:9px;
-  background:var(--teal);color:#fff;font-size:12px;font-weight:650;cursor:pointer
+.nomu-share-actions {display:flex;flex-wrap:wrap;gap:6px}
+.nomu-share-actions :is(a,button),#nomuShareRetry {
+  display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:0 11px;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);
+  font-size:13px;font-weight:680;text-decoration:none;cursor:pointer
 }
-.nomu-share-actions {display:flex;margin-top:8px}
-.nomu-share-actions a {
-  flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:40px;
-  border:1px solid var(--line);border-radius:9px;background:transparent;
-  color:var(--ink);font-size:12px;font-weight:650;text-decoration:none
-}
+.nomu-share-actions :is(a,#nomuShareCopy) {flex:1}
+#nomuShareLine {background:#80590b;border-color:#80590b;color:#fff}
+#nomuShareNative[hidden],#nomuShareRetry[hidden] {display:none}
 
 /* Small geographic video previews, loaded only for visible completed intervals. */
 .road-video-pins {position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}

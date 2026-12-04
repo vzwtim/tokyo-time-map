@@ -102,10 +102,7 @@ function startNomuRoomPolling() {
   pollNomuRoom();
 }
 function updatePlannerShare() {
-  const share = $('plannerShare');
-  if (!share) return;
   const meeting = plannerMode === 'meeting';
-  share.hidden = !meeting;
   const top = $('plannerShareTop');
   if (top) top.hidden = !meeting;
   if (!meeting) return;
@@ -130,32 +127,49 @@ function updateNomuShareDialog() {
     wrap.append(chip);
   }
 }
-async function openNomuShare() {
-  try { await ensureNomuRoom(); } catch {}
-  const url = nomuUrl(plannerPeople.meeting);
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: '飲む駅', url });
-      return;
-    } catch (error) {
-      if (error && error.name === 'AbortError') return;
-    }
+let invitePending = false;
+async function prepareNomuInvite() {
+  if (invitePending) return;
+  const status = $('nomuInviteStatus');
+  $('nomuShareRetry').hidden = true;
+  $('nomuInviteActions').hidden = true;
+  invitePending = true;
+  status.textContent = '招待リンクを準備しています…';
+  try {
+    await ensureNomuRoom();
+    updateNomuShareDialog();
+    $('nomuShareNative').hidden = !navigator.share;
+    $('nomuInviteActions').hidden = false;
+    status.textContent = '';
+  } catch {
+    status.textContent = '招待リンクを作れませんでした。';
+    $('nomuShareRetry').hidden = false;
+  } finally {
+    invitePending = false;
   }
-  updateNomuShareDialog();
+}
+$('plannerShareTop').onclick = () => {
   const dialog = $('nomuShareDialog');
   if (!dialog.open) dialog.showModal();
-}
-$('plannerShareOpen').onclick = openNomuShare;
-$('plannerShareTop').onclick = openNomuShare;
+  prepareNomuInvite();
+};
+$('nomuShareRetry').onclick = prepareNomuInvite;
+$('nomuShareNative').onclick = async () => {
+  try {
+    await navigator.share({ title: '飲む駅に参加', url: $('nomuShareLink').value });
+  } catch (error) {
+    if (error?.name !== 'AbortError') $('nomuInviteStatus').textContent = 'LINEまたはリンクのコピーをお試しください。';
+  }
+};
 $('nomuShareCopy').onclick = async () => {
   const input = $('nomuShareLink');
-  if (input.select) input.select();
   try {
     await navigator.clipboard.writeText(input.value);
-    $('nomuShareCopy').textContent = 'コピーしました';
-    setTimeout(() => { $('nomuShareCopy').textContent = 'コピー'; }, 1600);
+    $('nomuInviteStatus').textContent = '招待リンクをコピーしました。';
   } catch {
-    showPlannerMessage('コピーできませんでした');
+    input.focus();
+    input.select();
+    $('nomuInviteStatus').textContent = 'リンク欄から手動でコピーできます。';
   }
 };
 $('nomuShareLink').onclick = event => { if (event.target.select) event.target.select(); };
