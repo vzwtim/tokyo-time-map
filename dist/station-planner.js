@@ -213,7 +213,6 @@ function rankPlannerStations(stations, journeys, {rents, cap, budget, order}) {
 }
 
 function setPlannerLoading(loading) {
-  $('plannerLoading').hidden = !loading;
   $('plannerRun').disabled = loading;
   $('plannerRun').hidden = true;
   planner.setAttribute('aria-busy',loading);

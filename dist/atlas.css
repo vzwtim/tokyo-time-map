@@ -104,36 +104,28 @@
 }
 
 /* Shared loading treatments and compact map controls. */
-.initial-loading {
-  position:fixed;inset:0;z-index:50;display:grid;place-items:center;
-  background:#e4ece5;color:var(--ink);
-}
-.loading-card {
-  display:grid;justify-items:center;gap:14px;padding:28px 34px;border-radius:24px;
-  background:var(--surface);box-shadow:var(--control-shadow);font-size:15px;
-}
+.map-loading.initial-loading {position:fixed;z-index:50;--teal:#205d87}
 .loading-ring {
   width:24px;height:24px;flex:none;border:2px solid #c7d9cf;border-top-color:var(--teal);
   border-radius:50%;animation:map-load-spin .85s linear infinite;
 }
 @keyframes map-load-spin {to {transform:rotate(1turn)}}
-.skeleton {
-  display:block;height:12px;border-radius:8px;background:#d9dfd9;
-  background-image:linear-gradient(100deg,transparent 25%,#ffffff85 48%,transparent 75%);
-  background-size:230% 100%;animation:map-load-shimmer 1.3s ease-in-out infinite;
-}
-.skeleton-short {width:132px}
-@keyframes map-load-shimmer {from {background-position:110% 0}to {background-position:-120% 0}}
 .map-loading {
   position:absolute;top:45%;left:50%;z-index:4;transform:translate(-50%,-50%);
   display:flex;align-items:center;gap:10px;padding:10px 15px;border-radius:24px;
   background:var(--surface);box-shadow:var(--control-shadow);white-space:nowrap;font-weight:650;pointer-events:none;
 }
 .map-loading .loading-ring {width:18px;height:18px}
-.planner-loading {display:grid;gap:13px;padding:14px 4px}
-.planner-loading .skeleton:nth-child(2) {width:80%}
-.planner-loading .skeleton:nth-child(3) {width:62%}
-@media(prefers-reduced-motion:reduce) {.loading-ring,.skeleton {animation:none}}
+#stationPlanner[aria-busy="true"] #plannerStatus {
+  display:flex;align-items:center;gap:8px;color:var(--mode-ink)
+}
+#stationPlanner[aria-busy="true"] #plannerStatus::before {
+  content:"";width:14px;height:14px;flex:none;border:2px solid var(--mode-soft);
+  border-top-color:currentColor;border-radius:50%;animation:map-load-spin .85s linear infinite;
+}
+@media(prefers-reduced-motion:reduce) {
+  .loading-ring,#stationPlanner[aria-busy="true"] #plannerStatus::before {animation:none}
+}
 
 .rent-filters {
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-bottom:8px;
