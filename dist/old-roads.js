@@ -196,13 +196,17 @@ function roadIntersects(a,b){return a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[
 function drawRoadLines(bounds,scale) {
   if (!oldRoadData||!roadStart) return;
   const shapes=oldRoadData;
-  for(const [i,road] of oldRoadData.entries()){
-    if(roadCycling&&riddenRoads.has(road.id))continue;
-    if(!roadIntersects(shapes[i].box,bounds))continue;
+  const visibleRoads=shapes.filter(road=>roadIntersects(road.box,bounds)&&(!roadCycling||!riddenRoads.has(road.id)));
+  if(!roadCycling){
+    ctx.strokeStyle='#fbf5e8';ctx.lineWidth=4.2/scale;
+    ctx.lineCap='round';ctx.lineJoin='round';
+    for(const {shape} of visibleRoads)ctx.stroke(shape);
+  }
+  for(const road of visibleRoads){
     ctx.strokeStyle=roadCycling?'#87938a':road.color;ctx.lineWidth=(scale>3?1.9:1.35)/scale;
     ctx.globalAlpha=roadCycling?.45:roadTrip.length?.58:.86;ctx.lineCap='round';ctx.lineJoin='round';
     if(roadCycling)ctx.setLineDash([2/scale,4/scale]);
-    ctx.stroke(shapes[i].shape);
+    ctx.stroke(road.shape);
   }
   ctx.setLineDash([]);
   if(roadCycling){
