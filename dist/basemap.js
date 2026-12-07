@@ -3,9 +3,9 @@
 const basemapTiles = new Map();
 let basemapPending = 0;
 
-function drawGeographicBasemap(project, pixelsPerKm) {
-  const zoomLevel = Math.min(18, Math.round(Math.log2(360 * KM_LON * pixelsPerKm / 256)));
-  if (zoomLevel < 9) return;
+function drawGeographicBasemap(project, pixelsPerKm, emphasis = .30) {
+  const zoomLevel = Math.min(16, Math.round(Math.log2(360 * KM_LON * pixelsPerKm / 256)));
+  if (zoomLevel < 5) return;
 
   const tiles = 2 ** zoomLevel;
   const [left, top] = project([0, 0]);
@@ -25,7 +25,8 @@ function drawGeographicBasemap(project, pixelsPerKm) {
   const maxY = Math.floor(tileY(Math.max(20, latAt(H))));
   let painted = false;
   ctx.save();
-  ctx.globalAlpha = .68;
+  ctx.globalAlpha = emphasis;
+  ctx.globalCompositeOperation = 'multiply';
   for (let y = minY; y <= maxY; y++) {
     for (let x = minX; x <= maxX; x++) {
       const key = zoomLevel + '/' + x + '/' + y;
@@ -40,7 +41,7 @@ function drawGeographicBasemap(project, pixelsPerKm) {
           basemapPending--;
           requestDraw();
         };
-        image.src = 'https://cyberjapandata.gsi.go.jp/xyz/pale/' + key + '.png';
+        image.src = 'https://cyberjapandata.gsi.go.jp/xyz/hillshademap/' + key + '.png';
       }
       if (!tile?.ready) continue;
       basemapTiles.delete(key);
