@@ -508,3 +508,16 @@ body {padding-bottom:var(--atlas-nav-h)}
 #railView .map-navigation .zoom .map-icon {width:44px;height:44px;border-radius:0;background:#fff;color:#444}
 #railView .map-navigation .zoom .map-icon + .map-icon {border-left:0;border-top:1px solid #e6e6e6}
 #railView .map-view-tools {right:auto;width:max-content;max-width:100%}
+
+#basemapCredit {
+  position:absolute;
+  left:8px;
+  bottom:calc(var(--actual-sheet-height, 0px) + 6px);
+  z-index:2;
+  padding:2px 6px;
+  border-radius:4px;
+  background:#fffffff0;
+  color:#354449;
+  font-size:10px;
+  line-height:1.5;
+}

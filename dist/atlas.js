@@ -122,6 +122,10 @@ function drawAtlasOverlay() {
   ctx.lineWidth = .9/scale;ctx.strokeStyle = '#aabfb6';ctx.stroke(land);
   ctx.fillStyle = '#dce3d4';ctx.fill(green);
   ctx.lineWidth = 1.35/scale;ctx.strokeStyle = '#c6dcd6';ctx.stroke(water);
+  ctx.restore();
+  if(typeof drawGeographicBasemap==='function')drawGeographicBasemap(project,scale);
+  ctx.save();
+  ctx.transform(scale,0,0,scale,dx,dy);
   if (mapView === 'roads') {if(typeof drawRoadLines==='function')drawRoadLines(bounds,scale);}
   else {
     ctx.lineWidth = .85/scale;ctx.strokeStyle = mapView === 'meeting' ? '#b59545' : '#72a28a';ctx.globalAlpha = .55;ctx.stroke(geographic.tracks);
