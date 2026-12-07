@@ -105,7 +105,7 @@ function drawRegionalLines(projection){
 function visible(p,margin=50){return p[0]>-margin&&p[0]<W+margin&&p[1]>-margin&&p[1]<H+margin;}
 function requestDraw(){if(!frame)frame=requestAnimationFrame(draw);}
 let settledWorld, settledWorldRevision;
-function draw(now){frame=0;advanceWheelZoom(now);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(mapView!=='rail'){if(typeof drawAtlasOverlay==='function')drawAtlasOverlay();return;}ctx.fillStyle='#f1efe7';ctx.fillRect(0,0,W,H);const ease=progress(now),scale=17*zoom,depth=viewDepth(now),projection=sceneProjection(now);
+function draw(now){frame=0;$('basemapCredit').hidden=true;advanceWheelZoom(now);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(mapView!=='rail'){if(typeof drawAtlasOverlay==='function')drawAtlasOverlay();return;}ctx.fillStyle='#f1efe7';ctx.fillRect(0,0,W,H);const ease=progress(now),scale=17*zoom,depth=viewDepth(now),projection=sceneProjection(now);
  if (settledWorldRevision!==modelRevision) {
   settledWorld=points.map(p=>p.target);
   settledWorldRevision=modelRevision;
@@ -123,6 +123,9 @@ function draw(now){frame=0;advanceWheelZoom(now);ctx.setTransform(dpr,0,0,dpr,0,
  if(!regionCoast.length){path(coast,true);ctx.fillStyle='#dbe7e4';ctx.fill();ctx.strokeStyle='#c7d8d2';ctx.lineWidth=.9;ctx.stroke();}
  for(const park of parks){path(park.ids,true);ctx.fillStyle='#dce3d4';ctx.fill();}
  for(const river of rivers){path(river.ids);ctx.strokeStyle='#c6dcd6';ctx.lineWidth=river.name==='荒川'?4:2.5;ctx.lineJoin='round';ctx.stroke();}
+ if(mix===0&&ease===1&&depth===0&&typeof drawGeographicBasemap==='function') {
+  drawGeographicBasemap(([x,y])=>projection([x-warp.base[0],y-warp.base[1]]),scale);
+ }
  if(rentLayer&&layerMode){rentLayer.draw(ctx,projection,depth,rentOpacity);if(depth>.001){for(const ids of linePaths)if(ids)for(const id of ids)lastScreen[id]=projection(world[id],rentLayer.elevation(world[id]));for(let i=0;i<STATIONS.length;i++){const id=stationIndex[i],r=rentLayer.observed[i];lastScreen[id]=projection(world[id],r?rentLayer.height(r.rent):rentLayer.elevation(world[id]));}}}
  const b=lastScreen[stationIndex[origin]],ringBase=projection(world[stationIndex[origin]],0),ringY=Math.cos(pitch*depth);ringTargets=[];if(mix>.97){let lastRadius=0;for(const min of (zoom<.27?[60,120,180,240,360,480,600,720,960,1200]:[10,20,30,40,50,60,70,80,90])){const r=min*.353*17*zoom,active=selectedTimeRing(min),hot=min===hoverMinute;if(r>Math.hypot(W,H)*1.5)break;if(zoom<.27&&r-lastRadius<34)continue;lastRadius=r;ctx.globalAlpha=active?.95:.55;ctx.setLineDash(active?[]:[2,5]);ctx.lineWidth=active?1.6:hot?1.3:.7;ctx.strokeStyle=active?'#205d87':hot?'#507d9a':'#85a4b6';ctx.beginPath();ctx.ellipse(ringBase[0],ringBase[1],r,r*ringY,0,0,Math.PI*2);ctx.stroke();ringTargets.push({minute:min,center:ringBase,radius:r,yScale:ringY,rect:null});
  // Labels follow the ring, with a clear touch target away from the center.
