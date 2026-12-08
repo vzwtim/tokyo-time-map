@@ -119,12 +119,20 @@ function drawAtlasOverlay() {
   ctx.fillStyle = historic ? '#d4e2e4' : '#dbe7e4';ctx.fillRect(0,0,W,H);
   ctx.save();
   ctx.transform(scale,0,0,scale,dx,dy);
-  ctx.fillStyle = historic ? '#f5ecd9' : '#f1efe7';ctx.fill(land);
+  ctx.fillStyle = historic ? '#fffefa' : '#f1efe7';ctx.fill(land);
   ctx.lineWidth = .9/scale;ctx.strokeStyle = '#aabfb6';ctx.stroke(land);
   ctx.fillStyle = '#dce3d4';ctx.fill(green);
   ctx.lineWidth = 1.35/scale;ctx.strokeStyle = '#c6dcd6';ctx.stroke(water);
+  const mapTransform = ctx.getTransform();
   ctx.restore();
-  if(typeof drawGeographicBasemap==='function')drawGeographicBasemap(project,scale,historic ? .55 : .30);
+  // Use the same land boundary for the coastline and the relief layer.
+  ctx.save();
+  const screenTransform = ctx.getTransform();
+  ctx.setTransform(mapTransform);
+  ctx.clip(land);
+  ctx.setTransform(screenTransform);
+  if(typeof drawGeographicBasemap==='function')drawGeographicBasemap(project,scale,historic ? .21 : .27);
+  ctx.restore();
   ctx.save();
   ctx.transform(scale,0,0,scale,dx,dy);
   if (mapView === 'roads') {if(typeof drawRoadLines==='function')drawRoadLines(bounds,scale);}
@@ -175,8 +183,8 @@ function atlasDot(point, {label, color, radius, priority=false, subtle=false, ra
     }
   }
   if (!priority && atlasLabels.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1])) return;
-  ctx.lineJoin = 'round';ctx.lineWidth = 3;ctx.strokeStyle = '#f7f6ef';
-  ctx.strokeText(label,left,baseline);ctx.fillStyle = '#30483e';ctx.fillText(label,left,baseline);
+  ctx.lineJoin = 'round';ctx.lineWidth = mapView==='roads' ? 4 : 3;ctx.strokeStyle = '#fffefa';
+  ctx.strokeText(label,left,baseline);ctx.fillStyle = mapView==='roads' ? '#231e19' : '#30483e';ctx.fillText(label,left,baseline);
   atlasLabels.push(box);
   if(action)atlasHits.at(-1).box=box;
 }
