@@ -238,9 +238,9 @@ const ancientNetworkCache = new WeakMap();
 let ancientReferencePaths;
 
 function createAncientNetworkPaths(roads) {
-  return ancientRoadSections.map(([name,kind,start,fade,coordinates]) => {
+  return ancientRefinedSections.map(([name,kind,start,fade,coordinates]) => {
     const trace = ancientSharedTraces.find(item => item.name === name &&
-      coordinates.some(([x,y]) => x === item.from[0] && y === item.from[1]));
+      [item.from,item.to].every(([lon,lat]) => coordinates.some(([x,y]) => x === lon && y === lat)));
     const points = coordinates.map(geoXY);
     const shared = trace && ancientTracePath(trace,roads);
     if (shared) {
@@ -289,11 +289,14 @@ function drawAncientRoadHistory(story, scale, roads, viewport) {
     if (right < viewport[0] || left > viewport[2] || bottom < viewport[1] || top > viewport[3]) continue;
     const faded = story.year >= (section.fade ?? 1192);
     const water = section.kind === 'water';
+    const unresolved = section.kind === 'uncertain';
+    ctx.strokeStyle = section.kind === 'overlap' ? '#24675e' : '#385c70';
     ctx.lineWidth = (section.branch ? 1 : section.width)/scale;
-    ctx.globalAlpha = faded ? .24 : water ? .46 : section.branch ? .55 : .82;
-    ctx.setLineDash(water ? [2/scale,3/scale] : []);
+    ctx.globalAlpha = faded ? .24 : water || unresolved ? .46 : section.branch ? .55 : .82;
+    ctx.setLineDash(water ? [2/scale,3/scale] : unresolved ? [1/scale,3/scale] : []);
     ctx.stroke(section.path);
     if (section.sharedPath) {
+      ctx.strokeStyle = '#24675e';
       ctx.lineWidth = 1.65/scale;
       ctx.globalAlpha = faded ? .36 : 1;
       ctx.stroke(section.sharedPath);

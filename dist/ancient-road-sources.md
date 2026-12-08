@@ -101,3 +101,19 @@
 | 山陰道・老ノ坂 | 京都側は大枝から小畑川沿いを経て旧峠へ。亀岡側は王子から篠の低地に下る経路を反映した。[日本山岳会「山陰道老ノ坂」](https://kodo.jac1.or.jp/kodo120_detail/94_oinosaka/) |
 
 谷や鞍部を通ることは道筋の仮説を絞る根拠の一つ。古代の道路遺構の測量がない区間では、通過点の間は推定として表示する。例えば碓氷越えでは入山道と碓氷峠旧道の両説があり、標高差だけでは判定できない。[E-journal GEO「古代東山道の碓氷峠における経路選択」](https://www.jstage.jst.go.jp/article/ejgeo/21/1/21_56/_article/-char/ja/)
+
+## 七道全線の地形補正と近世街道との照合
+
+地図に収録した七道の幹線・支路を、[国土地理院の標高タイル](https://maps.gsi.go.jp/development/demtile.html)と背景地図の陸域に照合した。急斜面や水面を横断していた線は、峠・谷筋・海岸平野を通る候補に補正した。平地の直線、前回照合した峠の詳細線、既知の渡海区間はそれぞれの根拠に応じて維持。全国計算は表示用の広域標高タイルを使っているため、小さな段差、古代の河道・汀線、遺構の中心線には現地資料による照合が必要になる。
+
+青緑の線は近世街道と線形を共用する候補。既知の踏襲区間に加え、前後の接続、進行方向、連続する近接を満たすものを選んだ。関連する街道が近づく場所でも、古代の駅家や発掘された道筋との差が史料に示される区間では自動照合の対象から外した。区間別に参照した近世街道名、地形補正、出典などは[照合データ](ancient-road-audit.json)に記録。
+
+| 七道 | 地域資料による判定 |
+| --- | --- |
+| 東海道 | 鈴鹿峠は開通年代を維持し、足柄越えは近世の箱根越えと別線にした。静岡の曲金付近は発掘された古代路があるため、近世東海道への自動照合を除外した。[足柄古道](https://www.pref.kanagawa.jp/documents/77370/19.pdf)・[曲金北遺跡](https://sitereports.nabunken.go.jp/13245) |
+| 東山道 | 守山―武佐―愛知川は近江湖南の踏襲研究に基づいて中山道の形状を候補として共用。上野・太田の駅路遺構、神坂越え、諸説のある碓氷越えは別に扱った。[木下良「近年における古代道研究の成果と課題」](https://www.jstage.jst.go.jp/article/jjhg1948/40/4/40_4_336/_pdf/-char/ja)・[近江八幡市の歴史文化資料](https://www.city.omihachiman.lg.jp/material/files/group/102/kanren002.pdf)・[太田市「推定東山道駅路」](https://www.city.ota.gunma.jp/page/4511.html) |
+| 北陸道 | 近江では湖西側の駅路を維持。加賀・越中国境付近は小矢部川左岸や日理駅の比定を扱う調査があるため、この区間は近世街道へ自動照合しない。[滋賀県文化財保護協会「高島郡の古代北陸道」](https://www.shiga-bunkazai.jp/wp-content/uploads/site-archives/download-kiyou-07_uchida.pdf)・[高岡市『頭川城ヶ平横穴墓群調査報告』](https://sitereports.nabunken.go.jp/6060) |
+| 山陰道 | 西来待は宇由比神社西の切通しを通る近世路と古代駅路の連続性が指摘されるため、その近傍を共用候補にした。鳥取・青谷には発掘で確認された古代駅路がある。丹後支路は阿蘇海の西側を経て国府候補の安国寺遺跡側へ回した。[出雲国古代山陰道発掘調査報告書 第10図](https://sitereports.nabunken.go.jp/files/attach/31/31282/22411_1_%E5%87%BA%E9%9B%B2%E5%9B%BD%E5%8F%A4%E4%BB%A3%E5%B1%B1%E9%99%B0%E9%81%93%E7%99%BA%E6%8E%98%E8%AA%BF%E6%9F%BB%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=22)・[因幡国山陰道跡](https://kunishitei.bunka.go.jp/bsys/maindetails/401/00004244)・[安国寺遺跡](https://www.kyotofu-maibun.or.jp/data/kankou/syouten/syoutennpdf/zuroku2026.pdf#page=17) |
+| 山陽道 | 印南野は長坂寺遺跡と福里の古代路、加古川側の駅家推定地を手掛かりに、台地を直線的に通る西国街道の一部を共用候補とした。長門の小月・王喜周辺は干潟側から陸側に引き直した。[兵庫県古代官道関連遺跡調査報告書 第25図](https://sitereports.nabunken.go.jp/20186)・[明石市「古代山陽道（福里地点）」](https://www.city.akashi.lg.jp/bunka/b_shinkou_ka/kanko-bunka/bunkazai/kodaisanyoudouhukusato.html) |
+| 南海道 | 伊予東部は余木崎の海岸道・山田井沿いの山越道の両説を踏まえ、川之江・三島・寒川周辺を陸上でつないだ。讃岐国府周辺の近世街道への自動照合は除外。[愛媛県史「伊予の古道」](https://www.i-manabi.jp/system/regionals/regionals/ecode:2/49/view/6506)・[香川県埋蔵文化財センター研究紀要](https://sitereports.nabunken.go.jp/100000) |
+| 西海道 | 水城の西門・東門前には、市道に踏襲された別々の直線官道がある。大宰府近傍の長崎街道・薩摩街道への自動照合は除外した。肥前路の直線的な地割の痕跡も近世の宿場順からは独立して扱った。[太宰府市「官道」](https://www.dazaifu-japan-heritage.jp/bunkazai/detail.php?cId=332)・[木下良「近年における古代道研究の成果と課題」](https://www.jstage.jst.go.jp/article/jjhg1948/40/4/40_4_336/_pdf/-char/ja) |
