@@ -4,7 +4,7 @@ const basemapTiles = new Map();
 let basemapPending = 0;
 
 function drawGeographicBasemap(project, pixelsPerKm, emphasis = .17) {
-  const zoomLevel = Math.max(5, Math.min(16, Math.round(Math.log2(360 * KM_LON * pixelsPerKm / 256))));
+  const zoomLevel = Math.max(5, Math.min(9, Math.floor(Math.log2(360 * KM_LON * pixelsPerKm / 256))));
 
   const tiles = 2 ** zoomLevel;
   const [left, top] = project([0, 0]);
@@ -65,7 +65,7 @@ function drawGeographicBasemap(project, pixelsPerKm, emphasis = .17) {
     for (let x = minX; x <= maxX; x++) {
       const key = zoomLevel + '/' + x + '/' + y;
       let tile = basemapTiles.get(key);
-      if (!tile && basemapPending < 8) {
+      if (!tile && basemapPending < 4) {
         const image = new Image();
         tile = { key, image, ready: false, pending: true };
         basemapTiles.set(key, tile);
