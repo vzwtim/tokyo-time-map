@@ -105,7 +105,7 @@ function drawRegionalLines(projection){
 function visible(p,margin=50){return p[0]>-margin&&p[0]<W+margin&&p[1]>-margin&&p[1]<H+margin;}
 function requestDraw(){if(!frame)frame=requestAnimationFrame(draw);}
 let settledWorld, settledWorldRevision;
-function draw(now){frame=0;$('basemapCredit').hidden=true;advanceWheelZoom(now);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(mapView!=='rail'){if(typeof drawAtlasOverlay==='function')drawAtlasOverlay();return;}ctx.fillStyle='#f1efe7';ctx.fillRect(0,0,W,H);const ease=progress(now),scale=17*zoom,depth=viewDepth(now),projection=sceneProjection(now);
+function draw(now){frame=0;$('basemapCredit').hidden=true;$('coastlineCredit').hidden=true;advanceWheelZoom(now);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(mapView!=='rail'){if(typeof drawAtlasOverlay==='function')drawAtlasOverlay();return;}ctx.fillStyle='#f1efe7';ctx.fillRect(0,0,W,H);const ease=progress(now),scale=17*zoom,depth=viewDepth(now),projection=sceneProjection(now);
  if (settledWorldRevision!==modelRevision) {
   settledWorld=points.map(p=>p.target);
   settledWorldRevision=modelRevision;
