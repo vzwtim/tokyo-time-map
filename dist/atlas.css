@@ -522,3 +522,23 @@ body {padding-bottom:var(--atlas-nav-h)}
 
 #coastlineCredit {bottom:calc(var(--actual-sheet-height, 0px) + 15px)}
 #coastlineCredit a {color:inherit}
+
+.road-history-panel {
+  width:min(400px, 100%);
+  margin-top:7px;
+  padding:10px 12px;
+  border:1px solid #e3d8ce;
+  border-radius:12px;
+  background:#fffefa;
+  color:#322922;
+  box-shadow:0 4px 14px #3d272020;
+}
+.road-history-controls {display:flex;gap:4px}
+.road-history-controls select {flex:1;min-width:0;font-size:14px;font-weight:650}
+.road-history-controls button {min-width:32px;min-height:32px}
+.road-history-controls :is(button,select) {
+  background:#fbf5ee;color:inherit;border:1px solid #e3d8ce;border-radius:6px;
+}
+.road-history-panel p {margin:8px 0 5px;font-size:13px;line-height:1.5}
+.road-history-panel small,.road-history-panel a {font-size:11px;color:#665548}
+.road-history-panel a {margin-left:5px}

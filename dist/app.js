@@ -335,7 +335,8 @@ function advanceWheelZoom(now){
  const {x,y,target,last}=wheelZoom;
  const remaining=Math.log(target/zoom);
  const done=Math.abs(remaining)<.002;
- const next=done?target:zoom*Math.exp(remaining*(1-Math.exp(-Math.max(0,now-last)/48)));
+ const damping=mapView==='rail'?48:26;
+ const next=done?target:zoom*Math.exp(remaining*(1-Math.exp(-Math.max(0,now-last)/damping)));
  zoomAround(x,y,next);
  if(done)wheelZoom=null;
  else{wheelZoom.last=now;requestDraw();}
