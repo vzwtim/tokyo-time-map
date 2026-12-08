@@ -35,7 +35,7 @@ const roadHistoryStories = [
   {
     year:771, era:'771年', title:'武蔵の官道が東海道へ', center:[139.48,35.78], span:34,
     text:'武蔵国府へ向かうため、東山道本線から南に分かれる支路が使われた。往復の不便を理由に771年、武蔵国は東海道に所属替えとなった。国分寺周辺で発掘された道路跡は、当時の支路を知る手がかりになる。',
-    sites:[['東山道武蔵路跡（国分寺）',139.466,35.694],['武蔵国府跡（府中）',139.479,35.668]],
+    sites:[['東山道武蔵路跡（国分寺）',139.469342,35.697736],['武蔵国府跡（府中）',139.479,35.668]],
     source:'https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/004/239/explanatory_sheet.no.8.2025.pdf.pdf#page=1'
   },
   {
@@ -185,10 +185,13 @@ const historyDeclines = {
 // Regional reference corridors, not surveyed centerlines. See ancient-road-sources.md.
 const ancientRoadCorridors = [
   ['東山道', [[135.80,34.98],[136.09,35.00],[136.47,35.35],[136.53,35.38],[136.66,35.37],[136.91,35.43],[136.95,35.40],[136.97,35.37],[137.13,35.44],[137.27,35.43],
-    [137.37,35.45],[137.47,35.48],[137.667,35.454],[137.75,35.44],[137.82,35.52],[138.13,36.23],
-    [138.26,36.38],[138.56,36.37],[139.04,36.36],[139.12,36.31],[139.19,36.30],[139.27,36.31],[139.45,36.33],
+    [137.37,35.45],[137.4785,35.4950],[137.58,35.48],[137.667,35.454],[137.70,35.451],[137.75,35.44],
+    [137.82,35.52],[137.97,35.73],[137.99,35.84],[138.00,35.97],[137.96,36.12],[137.97,36.23],
+    [137.98477,36.31207],[138.05586,36.30891],[138.08264,36.31059],[138.08185,36.33978],
+    [138.12862,36.37000],[138.27408,36.38192],[138.42587,36.32753],[138.63,36.38],
+    [138.72,36.35],[138.87,36.32],[139.04,36.36],[139.12,36.31],[139.19,36.30],[139.29269,36.31911],[139.45,36.33],
     [139.84,36.40],[140.21,37.12],[140.45,37.76],[140.82,38.18],[140.99,38.31]]],
-  ['東海道', [[135.80,34.98],[136.33,34.88],[136.56,34.87],[136.88,35.04],
+  ['東海道', [[135.80,34.98],[136.30,34.94],[136.335,34.90],[136.3567,34.8874],[136.39,34.85],[136.56,34.87],[136.88,35.04],
     [137.40,34.77],[138.39,34.98],[138.91,35.12],[139.08,35.22],[139.43,35.33]]],
   ['北陸道', [[135.80,34.98],[136.07,35.15],[136.06,35.64],[136.20,36.07],
     [136.65,36.55],[137.15,36.72],[137.85,37.04],[138.24,37.15]]],
@@ -201,6 +204,73 @@ const ancientRoadCorridors = [
   ['西海道', [[130.94,33.95],[130.80,33.79],[130.53,33.51],[130.45,33.33],
     [130.63,32.83],[130.66,32.49],[130.56,31.86]]]
 ];
+
+// At detailed scales, only show portions with a local trace or a documented shared corridor.
+const ancientDetailTraces = [
+  {name:'東山道・不破関', road:'R002', from:[136.44708,35.35838], to:[136.46938,35.36249],
+    site:[136.458464,35.358999], since:700},
+  {name:'東海道・鈴鹿峠（阿須波道）', road:'R001', from:[136.33083,34.90805],
+    to:[136.35671,34.887357], site:[136.336,34.895], since:886},
+  {name:'東山道・保福寺峠（推定）', since:700, site:[138.08264,36.31059],
+    points:[[137.98477,36.31207],[138.05586,36.30891],[138.08264,36.31059],
+      [138.08185,36.33978],[138.12862,36.37000],[138.27408,36.38192]]},
+  {name:'東山道駅路・太田の遺構表示', since:700, site:[139.29269,36.31911], fadedFrom:757},
+  {name:'東山道武蔵路・国分寺の発掘区', since:700, site:[139.469342,35.697736], fadedFrom:771}
+];
+
+const ancientSharedPaths = new WeakMap();
+function ancientTracePath(trace, roads) {
+  if (trace.points) return trace.points.map(geoXY);
+  if (!trace.road || !roads) return null;
+  const road = roads.find(item=>item.id===trace.road);
+  if (!road) return null;
+  let cache = ancientSharedPaths.get(road);
+  if (!cache) {
+    cache = new Map();
+    ancientSharedPaths.set(road,cache);
+  }
+  if (!cache.has(trace)) {
+    const a=geoXY(trace.from), b=geoXY(trace.to);
+    for (const path of road.paths) {
+      const i=path.findIndex(([x,y])=>x===a[0] && y===a[1]);
+      const j=path.findIndex(([x,y])=>x===b[0] && y===b[1]);
+      if (i>=0 && j>=0) {
+        cache.set(trace,path.slice(Math.min(i,j),Math.max(i,j)+1));
+        break;
+      }
+    }
+    if (!cache.has(trace)) cache.set(trace,null);
+  }
+  return cache.get(trace);
+}
+
+function drawAncientDetailTraces(year, scale, roads) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (const trace of ancientDetailTraces) {
+    if (year < trace.since) continue;
+    const points = ancientTracePath(trace,roads);
+    if (!points) continue;
+    ctx.beginPath();
+    atlasPath(ctx,points);
+    ctx.lineWidth = 2.6/scale;
+    ctx.strokeStyle = '#235d74';
+    ctx.globalAlpha = year >= 1192 ? .37 : .95;
+    ctx.setLineDash(trace.road ? [] : [5/scale,3/scale]);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawAncientDetailSites(project, year) {
+  for (const trace of ancientDetailTraces) {
+    if (year < trace.since) continue;
+    ctx.save();
+    ctx.globalAlpha = year >= (trace.fadedFrom ?? 1192) ? .42 : .95;
+    atlasDot(project(geoXY(trace.site)),{label:trace.name,color:'#235d74',radius:3.2});
+    ctx.restore();
+  }
+}
 
 // Dates are display thresholds for documented phases, not exact founding years.
 const ancientGovernmentSites = [
@@ -249,7 +319,7 @@ function drawAncientGovernmentSites(year, project) {
   }
 }
 
-function drawAncientRoadHistory(story, scale) {
+function drawAncientRoadHistory(story, scale, roads) {
   if (story.year < 613) return;
   if (story.year < 700) {
     ctx.save();
@@ -260,6 +330,10 @@ function drawAncientRoadHistory(story, scale) {
     atlasPath(ctx,[[135.53,34.68],[135.51,34.57],[135.69,34.51],[135.80,34.51],[135.82,34.48]].map(geoXY));
     ctx.stroke();
     ctx.restore();
+    return;
+  }
+  if (scale >= 3) {
+    drawAncientDetailTraces(story.year,scale,roads);
     return;
   }
   ctx.save();
@@ -418,6 +492,7 @@ function drawRoadHistorySites(project) {
     });
   }
   drawAncientGovernmentSites(activeRoadHistory.year, project);
+  if (zoom >= 3/17) drawAncientDetailSites(project,activeRoadHistory.year);
   const sites = activeRoadHistory.sites;
   for (const [label, lon, lat] of sites) {
     atlasDot(project(geoXY([lon, lat])), {label, color:'#9a4835', radius:5, priority:true});
