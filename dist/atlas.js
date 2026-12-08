@@ -155,10 +155,10 @@ function drawAtlasOverlay() {
   atlasHits = [];
   atlasLabels = [];
   const historic = mapView === 'roads';
-  ctx.fillStyle = historic ? '#d4e2e4' : '#dbe7e4';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = historic ? '#d4e2e4' : '#e6eeef';ctx.fillRect(0,0,W,H);
   ctx.save();
   ctx.transform(scale,0,0,scale,dx,dy);
-  ctx.fillStyle = historic ? '#fffefa' : '#f1efe7';ctx.fill(land,'evenodd');
+  ctx.fillStyle = '#fffefa';ctx.fill(land,'evenodd');
   if (!coastlinePaths) {
     ctx.lineWidth = .9/scale;ctx.strokeStyle = '#aabfb6';ctx.stroke(land);
   }
@@ -175,7 +175,7 @@ function drawAtlasOverlay() {
   ctx.setTransform(mapTransform);
   ctx.clip(land,'evenodd');
   ctx.setTransform(screenTransform);
-  if(typeof drawGeographicBasemap==='function')drawGeographicBasemap(project,scale,historic ? .21 : .27);
+  if(typeof drawGeographicBasemap==='function')drawGeographicBasemap(project,scale,historic ? .21 : .17);
   ctx.restore();
   ctx.save();
   ctx.transform(scale,0,0,scale,dx,dy);
