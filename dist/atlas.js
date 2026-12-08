@@ -5,6 +5,43 @@ const atlasNavChoices = [...document.querySelectorAll('[data-atlas-nav]')];
 const atlasViews = new Set(atlasNavChoices.map(choice => choice.dataset.atlasNav));
 let cameraShift = [0, 0];
 let geographicPaths;
+let coastlinePaths, coastlineRequest;
+
+function loadAtlasCoastline() {
+  if (coastlineRequest) return;
+  coastlineRequest = Promise.all([
+    fetch('coastline-japan.json.gz').then(response => {
+      if (!response.ok || !response.body) throw new Error('National coastline unavailable');
+      return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+    }),
+    fetch('coastline-tokyo-bay.json').then(response => {
+      if (!response.ok) throw new Error('Tokyo Bay coastline unavailable');
+      return response.json();
+    }),
+  ]).then(([japan, tokyoBay]) => {
+    const pathFor = polygons => {
+      const path = new Path2D();
+      for (const polygon of polygons) {
+        for (const ring of polygon) atlasPath(path, ring.map(geoXY), true);
+      }
+      return path;
+    };
+    const base = pathFor([...japan.land, ...tokyoBay.land]);
+    const reclaimed = tokyoBay.reclamation.map(area => ({...area, path: pathFor(area.land)}));
+    coastlinePaths = {base, reclaimed, modern: coastAtYear(base, reclaimed)};
+    requestDraw();
+  }).catch(error => console.warn('Could not load detailed coastline', error));
+}
+
+function coastAtYear(base, reclaimed, year = Infinity) {
+  const land = new Path2D(base);
+  for (const area of reclaimed) {
+    // For completed projects, include the full modern footprint at the end
+    // of the documented period. In-progress projects need a dated outline.
+    if (year === Infinity || (area.endYear !== null && year >= area.endYear)) land.addPath(area.path);
+  }
+  return land;
+}
 let atlasHits = [], atlasLabels = [];
 
 for (const dialog of [mapOptions, $('rentHourlyDialog')]) {
@@ -112,29 +149,40 @@ function drawAtlasOverlay() {
   const bounds = [(-dx-24)/scale,(-dy-24)/scale,(W-dx+24)/scale,(H-dy+24)/scale];
   const project = ([x,y]) => [x * scale + dx, y * scale + dy];
   const geographic=getGeographicPaths(mapView!=='roads');
-  const {land, water, green}=geographic;
+  if (typeof DecompressionStream === 'function') loadAtlasCoastline();
+  const {water, green}=geographic;
+  const land = coastlinePaths?.modern ?? geographic.land;
   atlasHits = [];
   atlasLabels = [];
   const historic = mapView === 'roads';
   ctx.fillStyle = historic ? '#d4e2e4' : '#dbe7e4';ctx.fillRect(0,0,W,H);
   ctx.save();
   ctx.transform(scale,0,0,scale,dx,dy);
-  ctx.fillStyle = historic ? '#fffefa' : '#f1efe7';ctx.fill(land);
-  ctx.lineWidth = .9/scale;ctx.strokeStyle = '#aabfb6';ctx.stroke(land);
+  ctx.fillStyle = historic ? '#fffefa' : '#f1efe7';ctx.fill(land,'evenodd');
+  if (!coastlinePaths) {
+    ctx.lineWidth = .9/scale;ctx.strokeStyle = '#aabfb6';ctx.stroke(land);
+  }
+  ctx.save();
+  ctx.clip(land,'evenodd');
   ctx.fillStyle = '#dce3d4';ctx.fill(green);
   ctx.lineWidth = 1.35/scale;ctx.strokeStyle = '#c6dcd6';ctx.stroke(water);
+  ctx.restore();
   const mapTransform = ctx.getTransform();
   ctx.restore();
   // Use the same land boundary for the coastline and the relief layer.
   ctx.save();
   const screenTransform = ctx.getTransform();
   ctx.setTransform(mapTransform);
-  ctx.clip(land);
+  ctx.clip(land,'evenodd');
   ctx.setTransform(screenTransform);
   if(typeof drawGeographicBasemap==='function')drawGeographicBasemap(project,scale,historic ? .21 : .27);
   ctx.restore();
   ctx.save();
   ctx.transform(scale,0,0,scale,dx,dy);
+  if (historic && coastlinePaths && scale >= 2) {
+    ctx.fillStyle = '#e6e0d3';
+    for (const area of coastlinePaths.reclaimed) ctx.fill(area.path,'evenodd');
+  }
   if (mapView === 'roads') {if(typeof drawRoadLines==='function')drawRoadLines(bounds,scale);}
   else {
     ctx.lineWidth = .85/scale;ctx.strokeStyle = mapView === 'meeting' ? '#b59545' : '#72a28a';ctx.globalAlpha = .55;ctx.stroke(geographic.tracks);
@@ -143,6 +191,7 @@ function drawAtlasOverlay() {
   if (mapView === 'roads') {
     if(typeof drawRoadStops==='function'){drawRoadStops(bounds,project);renderRoadMapVideos(project);}
   } else drawPlannerMap(project,bounds);
+  $('coastlineCredit').hidden = !coastlinePaths;
   if (typeof drawDeviceLocation === 'function') {
     drawDeviceLocation(([x,y]) => project([x+warp.base[0], y+warp.base[1]]));
   }
