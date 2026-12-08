@@ -2,6 +2,11 @@
 
 const roadHistoryStories = [
   {
+    year:0, era:'先史', title:'街道の記録以前',
+    text:'街道の線を入れる前の地図。人が通った道のうち、位置を示せる記録はここでは扱っていない。年代バーを進めると、記録に残る古代の道や峠が現れる。',
+    sites:[]
+  },
+  {
     year:700, era:'古代', title:'東山道と神坂峠', center:[137.64,35.52], span:32,
     text:'古代の官道は、美濃と信濃の境で標高約1,600mの神坂峠を越えた。702年の記事に出る岐蘇山道と峠の関係には解釈があり、この記事だけで木曽谷の経路を確定できない。近世の木曽路は馬籠・妻籠へ続き、山越えの位置の違いがわかる。',
     sites:[['神坂峠',137.667,35.454],['馬籠宿（近世）',137.56604,35.52563],['妻籠宿（近世）',137.59569,35.57760]],
@@ -133,7 +138,9 @@ function showRoadHistory(index) {
   historyOpen.setAttribute('aria-expanded', 'true');
   historyTitle.textContent = entry.title;
   $('roadHistoryText').textContent = entry.text;
-  $('roadHistorySource').href = entry.source;
+  const source = $('roadHistorySource');
+  source.hidden = !entry.source;
+  if (entry.source) source.href = entry.source;
   $('roadHistoryFocus').disabled = !entry.center;
   if (opening) showNationalRoadHistory();
   else requestDraw();
@@ -152,7 +159,14 @@ function closeRoadHistory() {
   requestDraw();
 }
 
-historyOpen.onclick = () => activeRoadHistory ? closeRoadHistory() : showRoadHistory(Number(historySlider.value));
+historyOpen.onclick = () => {
+  if (activeRoadHistory) {
+    closeRoadHistory();
+    return;
+  }
+  historySlider.value = 0;
+  showRoadHistory(0);
+};
 $('roadQuery').addEventListener('focus', closeRoadHistory);
 $('roadOrigin').addEventListener('click', closeRoadHistory);
 $('roadWalk').addEventListener('click', closeRoadHistory);
