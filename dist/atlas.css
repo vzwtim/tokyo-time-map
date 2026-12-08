@@ -524,12 +524,17 @@ body {padding-bottom:var(--atlas-nav-h)}
 #coastlineCredit a {color:inherit}
 
 .road-history-panel {
-  width:min(400px, 100%);
-  margin-top:7px;
-  padding:10px 12px;
+  position:absolute;
+  z-index:8;
+  left:50%;
+  bottom:8px;
+  transform:translateX(-50%);
+  box-sizing:border-box;
+  width:min(520px, calc(100% - 112px));
+  padding:7px 10px;
   border:1px solid #e3d8ce;
   border-radius:12px;
-  background:#fffefa;
+  background:#fffefaab;
   color:#322922;
   box-shadow:0 4px 14px #3d272020;
 }
@@ -546,3 +551,10 @@ body {padding-bottom:var(--atlas-nav-h)}
 .road-history-panel p {margin:8px 0 5px;font-size:13px;line-height:1.5}
 .road-history-panel small,.road-history-panel a {font-size:11px;color:#665548}
 .road-history-panel a {margin-left:5px}
+
+#railView:has(#roadHistoryPanel:not([hidden])) #roadDock {visibility:hidden}
+.road-history-description summary {font-size:11px;cursor:pointer}
+.road-history-description[open] {max-height:min(30vh, 180px);overflow:auto}
+@media (max-width:540px) {
+  .road-history-panel {left:8px;transform:none;width:calc(100% - 66px)}
+}
