@@ -40,11 +40,19 @@ function drawGeographicBasemap(project, pixelsPerKm, emphasis = .17) {
     basemapTiles.delete(tile.key);
     basemapTiles.set(tile.key, tile);
     const unit = 2 ** (zoomLevel - level);
-    const [x0, y0] = project(geoXY([tileLon(x * unit), tileLat(y * unit)]));
-    const [x1, y1] = project(geoXY([tileLon((x + 1) * unit), tileLat((y + 1) * unit)]));
+    const [left] = project(geoXY([tileLon(x * unit), tileLat(y * unit)]));
+    const [right] = project(geoXY([tileLon((x + 1) * unit), tileLat(y * unit)]));
     const size = tile.image.naturalWidth / divisions;
-    ctx.drawImage(tile.image, cropX * size, cropY * size, size, size,
-      snap(x0), snap(y0), snap(x1) - snap(x0), snap(y1) - snap(y0));
+    // Reproject coarse Mercator tiles in latitude strips instead of stretching
+    // the entire tile linearly between its top and bottom.
+    const strips = level <= 7 ? 4 : 1;
+    let top = snap(project(geoXY([0,tileLat(y * unit)]))[1]);
+    for (let row=0;row<strips;row++) {
+      const bottom = snap(project(geoXY([0,tileLat((y+(row+1)/strips)*unit)]))[1]);
+      if (bottom > top) ctx.drawImage(tile.image, cropX*size, (cropY+row/strips)*size,
+        size,size/strips,snap(left),top,snap(right)-snap(left),bottom-top);
+      top = bottom;
+    }
     painted = true;
   }
   function cachedTile(level, x, y) {

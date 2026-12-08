@@ -558,3 +558,10 @@ body {padding-bottom:var(--atlas-nav-h)}
 @media (max-width:540px) {
   .road-history-panel {left:8px;transform:none;width:calc(100% - 66px)}
 }
+
+#railView .road-controls {flex-wrap:wrap}
+#railView .road-controls .ancient-road-toggle {color:#235d74}
+#railView .road-controls .ancient-road-toggle[aria-pressed="true"] {
+  border-bottom:2px dashed #477b91;
+  background:#eef6f8;
+}

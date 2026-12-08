@@ -38,6 +38,33 @@ function roadShape(paths) {
   return {shape,box};
 }
 
+function alignLocalRoads(entries) {
+  const find = id => entries.find(entry => entry[0] === id);
+  const tokaido = find('R001')[2][0], nakasendo = find('R002')[2][0];
+  const kusatsu = path => path.findIndex(([lon,lat])=>lon===135.96044 && lat===35.01781);
+  const east = kusatsu(tokaido), west = kusatsu(nakasendo);
+  if (east >= 0 && west >= 0) {
+    // The two roads share the corridor from Kusatsu to Kyoto via Otsu.
+    const shared = tokaido.slice(0,east+1);
+    const ishiba = shared.findIndex(([lon])=>lon===135.88214);
+    if (ishiba >= 0) shared.splice(ishiba,0,[135.87564,35.00264]);
+    const bridge = shared.findIndex(([lon,lat])=>lon===135.91989 && lat===34.97677);
+    if (bridge >= 0) shared.splice(bridge,0,[135.91090,34.97293],[135.91377,34.97617]);
+    tokaido.splice(0,east+1,...shared);
+    nakasendo.splice(0,west+1,...shared);
+  }
+
+  // Replace the placeholder chord with the documented Nuttari–Kizaki corridor.
+  // The separate coastal route remains on its own surveyed source linework.
+  const north = find('R400')[2];
+  const shortcut = north.findIndex(line=>line.length===3 && line[1][0]===139.32601);
+  if (shortcut >= 0) {
+    north[shortcut] = [[139.046,37.925],[139.07118,37.91774],[139.12450,37.91922],
+      [139.14917,37.93483],[139.20094,37.94585],[139.25516,37.94888],
+      [139.31084,37.95204],[139.32601,37.95489]];
+  }
+}
+
 function loadOldRoads() {
   if (oldRoadData || oldRoadRequest) return;
   $('roadLoading').hidden = false;
@@ -46,6 +73,7 @@ function loadOldRoads() {
     return response.json();
   }))).then(parts => {
     const entries=parts.flat();
+    alignLocalRoads(entries);
     oldRoadData = mergeRoadEntries(entries).map(([id,name,lines,stops],index)=>{
       const paths=lines.map(line=>line.map(geoXY));
       return {id,name,paths,color:roadColors[index<5?index:5],...roadShape(paths),
