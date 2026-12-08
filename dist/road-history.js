@@ -184,9 +184,9 @@ const historyDeclines = {
 
 // Regional reference corridors, not surveyed centerlines. See ancient-road-sources.md.
 const ancientRoadCorridors = [
-  ['東山道', [[135.80,34.98],[136.09,35.00],[136.47,35.35],[136.53,35.38],[136.91,35.43],
-    [137.37,35.45],[137.667,35.454],[137.75,35.44],[137.82,35.52],[138.13,36.23],
-    [138.26,36.38],[138.56,36.37],[139.04,36.36],[139.27,36.31],[139.45,36.33],
+  ['東山道', [[135.80,34.98],[136.09,35.00],[136.47,35.35],[136.53,35.38],[136.66,35.37],[136.91,35.43],[136.95,35.40],[136.97,35.37],[137.13,35.44],[137.27,35.43],
+    [137.37,35.45],[137.47,35.48],[137.667,35.454],[137.75,35.44],[137.82,35.52],[138.13,36.23],
+    [138.26,36.38],[138.56,36.37],[139.04,36.36],[139.12,36.31],[139.19,36.30],[139.27,36.31],[139.45,36.33],
     [139.84,36.40],[140.21,37.12],[140.45,37.76],[140.82,38.18],[140.99,38.31]]],
   ['東海道', [[135.80,34.98],[136.33,34.88],[136.56,34.87],[136.88,35.04],
     [137.40,34.77],[138.39,34.98],[138.91,35.12],[139.08,35.22],[139.43,35.33]]],
@@ -283,6 +283,24 @@ function drawAncientRoadHistory(story, scale) {
   atlasPath(ctx,[[139.14,36.26],[139.24,36.14],[139.48,35.79],[139.466,35.694],[139.479,35.668]].map(geoXY));
   ctx.stroke();
   ctx.restore();
+}
+
+const ancientRoadToggle = $('ancientRoadToggle');
+ancientRoadToggle.onclick = () => {
+  const visible = ancientRoadToggle.getAttribute('aria-pressed') === 'true';
+  ancientRoadToggle.setAttribute('aria-pressed', String(!visible));
+  requestDraw();
+};
+
+function ancientRoadOverlayVisible() {
+  return ancientRoadToggle.getAttribute('aria-pressed') === 'true';
+}
+
+function drawAncientRoadOverviewLabels(project) {
+  for (const [name, points] of ancientRoadCorridors) {
+    const center = points[Math.floor(points.length/2)];
+    atlasDot(project(geoXY(center)),{label:name,color:'#235d74',radius:2.3});
+  }
 }
 
 function drawRoadHistoryNetwork(story, scale, roads, viewport) {

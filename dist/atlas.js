@@ -190,7 +190,10 @@ function drawAtlasOverlay() {
     if (story) {
       drawAncientRoadHistory(story,scale);
       if (typeof oldRoadData !== 'undefined' && oldRoadData) drawRoadHistoryNetwork(story,scale,oldRoadData,bounds);
-    } else if(typeof drawRoadLines==='function')drawRoadLines(bounds,scale);
+    } else {
+      if (ancientRoadOverlayVisible()) drawAncientRoadHistory({year:757},scale);
+      if (typeof drawRoadLines==='function') drawRoadLines(bounds,scale);
+    }
   }
   else {
     ctx.lineWidth = .85/scale;ctx.strokeStyle = mapView === 'meeting' ? '#b59545' : '#72a28a';ctx.globalAlpha = .55;ctx.stroke(geographic.tracks);
@@ -200,7 +203,14 @@ function drawAtlasOverlay() {
     if (story) {
       $('roadVideoCards').hidden=true;
       drawRoadHistorySites(project);
-    } else if(typeof drawRoadStops==='function'){drawRoadStops(bounds,project);renderRoadMapVideos(project);}
+    } else if(typeof drawRoadStops==='function'){
+      drawRoadStops(bounds,project);
+      if (ancientRoadOverlayVisible()) {
+        if (zoom >= .13) drawAncientGovernmentSites(927,project);
+        else drawAncientRoadOverviewLabels(project);
+      }
+      renderRoadMapVideos(project);
+    }
   } else drawPlannerMap(project,bounds);
   $('coastlineCredit').hidden = !coastlinePaths;
   if (typeof drawDeviceLocation === 'function') {
