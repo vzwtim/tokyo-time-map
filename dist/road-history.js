@@ -22,7 +22,7 @@ const roadHistoryStories = [
   },
   {
     year:700, era:'古代', title:'七道の駅路と東山道', center:[137.64,35.52], span:32,
-    text:'七道の官道が各地を結んだ。東山道は近江から美濃・信濃・上野・下野を経て陸奥へ向かう。神坂峠と群馬県太田市の駅路遺構が道筋を知る手がかりになる。点線は確認した地域や地点を結ぶ概略。',
+    text:'七道の官道が各地を結んだ。東山道は近江から美濃・信濃・上野・下野を経て陸奥へ向かう。神坂峠と群馬県太田市の駅路遺構が道筋を知る手がかりになる。発掘地点や地形を手がかりに、七道の推定経路を細線で示す。',
     sites:[['神坂峠',137.667,35.454],['太田・東山道駅路の調査地域',139.27,36.31]],
     source:'ancient-road-sources.md'
   },
@@ -39,15 +39,25 @@ const roadHistoryStories = [
     source:'https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/004/239/explanatory_sheet.no.8.2025.pdf.pdf#page=1'
   },
   {
+    year:794, era:'794年', title:'平安京への遷都', center:[135.75,34.94], span:75,
+    text:'都が平安京に移る。羅城門から伸びる山陰道・山陽道・東山道の京都側を描き分け、平城京側の接続は薄く残す。',
+    sites:[], source:'ancient-road-sources.md'
+  },
+  {
+    year:803, era:'803年', title:'陸奥の駅路を志波城へ', center:[140.98,39.03], span:135,
+    text:'志波城が築かれた時期に合わせ、多賀城の北から北上川流域を通る推定経路を表示。志波城はその後、徳丹城へ移された。',
+    sites:[], source:'ancient-road-sources.md'
+  },
+  {
     year:886, era:'886年', title:'鈴鹿峠に開かれた道', center:[136.34,34.90], span:27,
-    text:'伊勢と近江をつなぐ阿須波道は、『日本三代実録』に886年の開通が記される。近世には鈴鹿峠の東側に坂下宿が置かれ、峠へ向かう旅人を支えた。開通の記録と後世の宿場の発展を、同じ山越えの周辺で追える。',
+    text:'伊賀から加太越えを経る道に加え、伊勢と近江をつなぐ阿須波道が開かれた。阿須波道は、『日本三代実録』に886年の開通が記される。近世には鈴鹿峠の東側に坂下宿が置かれ、峠へ向かう旅人を支えた。開通の記録と後世の宿場の発展を、同じ山越えの周辺で追える。',
     sites:[['鈴鹿峠',136.334,34.881],['坂下宿（近世）',136.359,34.885]], route:'R001',
     source:'https://www.city.kameyama.mie.jp/docs/2021033000056/file_contents/kyokasinnseityuu.pdf#page=87'
   },
   {
     year:927, era:'10世紀初頭', title:'『延喜式』の駅馬・伝馬',
     center:[134.37,34.90], span:42,
-    text:'『延喜式』の諸国駅伝馬条には国ごとの駅馬・伝馬の記載がある。野磨や布勢では駅家遺構の発掘もあり、文献に残る制度と施設の位置を照合できる。地図は確認済みの代表地点を示す。',
+    text:'『延喜式』の諸国駅伝馬条には国ごとの駅馬・伝馬の記載がある。野磨や布勢では駅家遺構の発掘もあり、文献に残る制度と施設の位置を照合できる。駅家の候補地も小さな点で示す。',
     sites:[], source:'https://www.shiga-bunkazai.jp/wp-content/uploads/site-archives/download-kiyou-19_uchida.pdf#page=2'
   },
   {
@@ -182,45 +192,14 @@ const historyDeclines = {
   R002:{year:1893, bounds:[138.63,36.32,138.73,36.39]}
 };
 
-// Regional reference corridors, not surveyed centerlines. See ancient-road-sources.md.
-const ancientRoadCorridors = [
-  ['東山道', [[135.80,34.98],[136.09,35.00],[136.47,35.35],[136.53,35.38],[136.66,35.37],[136.91,35.43],[136.95,35.40],[136.97,35.37],[137.13,35.44],[137.27,35.43],
-    [137.37,35.45],[137.4785,35.4950],[137.58,35.48],[137.667,35.454],[137.70,35.451],[137.75,35.44],
-    [137.82,35.52],[137.97,35.73],[137.99,35.84],[138.00,35.97],[137.96,36.12],[137.97,36.23],
-    [137.98477,36.31207],[138.05586,36.30891],[138.08264,36.31059],[138.08185,36.33978],
-    [138.12862,36.37000],[138.27408,36.38192],[138.42587,36.32753],[138.63,36.38],
-    [138.72,36.35],[138.87,36.32],[139.04,36.36],[139.12,36.31],[139.19,36.30],[139.29269,36.31911],[139.45,36.33],
-    [139.84,36.40],[140.21,37.12],[140.45,37.76],[140.82,38.18],[140.99,38.31]]],
-  ['東海道', [[135.80,34.98],[136.30,34.94],[136.335,34.90],[136.3567,34.8874],[136.39,34.85],[136.56,34.87],[136.88,35.04],
-    [137.40,34.77],[138.39,34.98],[138.91,35.12],[139.08,35.22],[139.43,35.33]]],
-  ['北陸道', [[135.80,34.98],[136.07,35.15],[136.06,35.64],[136.20,36.07],
-    [136.65,36.55],[137.15,36.72],[137.85,37.04],[138.24,37.15]]],
-  ['山陰道', [[135.74,35.02],[135.56,35.02],[135.12,35.30],[134.80,35.51],
-    [134.23,35.50],[133.99,35.51],[133.11,35.43]]],
-  ['山陽道', [[135.74,34.32],[135.52,34.68],[135.16,34.69],[134.69,34.83],
-    [133.92,34.66],[133.36,34.49],[132.46,34.39],[131.47,34.17],[130.94,33.95]]],
-  ['南海道', [[135.74,34.32],[135.17,34.23],[134.55,34.07],[134.34,34.19],
-    [134.05,34.29],[133.64,34.12],[133.17,33.98]]],
-  ['西海道', [[130.94,33.95],[130.80,33.79],[130.53,33.51],[130.45,33.33],
-    [130.63,32.83],[130.66,32.49],[130.56,31.86]]]
-];
-
-// At detailed scales, only show portions with a local trace or a documented shared corridor.
-const ancientDetailTraces = [
-  {name:'東山道・不破関', road:'R002', from:[136.44708,35.35838], to:[136.46938,35.36249],
-    site:[136.458464,35.358999], since:700},
-  {name:'東海道・鈴鹿峠（阿須波道）', road:'R001', from:[136.33083,34.90805],
-    to:[136.35671,34.887357], site:[136.336,34.895], since:886},
-  {name:'東山道・保福寺峠（推定）', since:700, site:[138.08264,36.31059],
-    points:[[137.98477,36.31207],[138.05586,36.30891],[138.08264,36.31059],
-      [138.08185,36.33978],[138.12862,36.37000],[138.27408,36.38192]]},
-  {name:'東山道駅路・太田の遺構表示', since:700, site:[139.29269,36.31911], fadedFrom:757},
-  {name:'東山道武蔵路・国分寺の発掘区', since:700, site:[139.469342,35.697736], fadedFrom:771}
+// Substrings of the existing historic road geometry, where the continuity is documented.
+const ancientSharedTraces = [
+  {name:'東山道', road:'R002', from:[136.44708,35.35838], to:[136.46938,35.36249]},
+  {name:'東海道', road:'R001', from:[136.33083,34.90805], to:[136.35671,34.887357]}
 ];
 
 const ancientSharedPaths = new WeakMap();
 function ancientTracePath(trace, roads) {
-  if (trace.points) return trace.points.map(geoXY);
   if (!trace.road || !roads) return null;
   const road = roads.find(item=>item.id===trace.road);
   if (!road) return null;
@@ -244,118 +223,110 @@ function ancientTracePath(trace, roads) {
   return cache.get(trace);
 }
 
-function drawAncientDetailTraces(year, scale, roads) {
+const ancientRoadLabels = [
+  ['東海道',[137.733,34.73]], ['東山道',[138.018,36.26]], ['北陸道',[136.347,36.21]],
+  ['山陰道',[133.665,35.53]], ['山陽道',[133.411,34.63]], ['南海道',[133.77,34.18]],
+  ['西海道',[130.592,32.72]]
+];
+const kinaiProvinceLabels = [
+  ['山城',[135.77,35.03]], ['大和',[135.84,34.59]], ['河内',[135.62,34.60]],
+  ['和泉',[135.44,34.47]], ['摂津',[135.46,34.79]]
+];
+const projectedAncientSites = ancientRoadSites.map(([name,location,kind,start,end]) =>
+  ({name,point:geoXY(location),kind,start,end}));
+const ancientNetworkCache = new WeakMap();
+let ancientReferencePaths;
+
+function createAncientNetworkPaths(roads) {
+  return ancientRoadSections.map(([name,kind,start,fade,coordinates]) => {
+    const trace = ancientSharedTraces.find(item => item.name === name &&
+      coordinates.some(([x,y]) => x === item.from[0] && y === item.from[1]));
+    const points = coordinates.map(geoXY);
+    const shared = trace && ancientTracePath(trace,roads);
+    if (shared) {
+      const first = coordinates.findIndex(([x,y]) => x === trace.from[0] && y === trace.from[1]);
+      const last = coordinates.findIndex(([x,y]) => x === trace.to[0] && y === trace.to[1]);
+      const forward = shared[0][0] === points[first][0] && shared[0][1] === points[first][1];
+      points.splice(first,last-first+1,...(forward ? shared : [...shared].reverse()));
+    }
+    const path = new Path2D();
+    atlasPath(path,points);
+    const sharedPath = shared ? new Path2D() : null;
+    if (sharedPath) atlasPath(sharedPath,shared);
+    const xs = points.map(point => point[0]);
+    const ys = points.map(point => point[1]);
+    return {
+      path,sharedPath,kind,start,fade,branch:name.includes('・'),
+      width:name.startsWith('山陽道') ? 1.55 : 1.2,
+      bounds:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
+    };
+  });
+}
+
+function getAncientNetworkPaths(roads) {
+  if (!roads) return ancientReferencePaths ??= createAncientNetworkPaths(null);
+  if (!ancientNetworkCache.has(roads)) ancientNetworkCache.set(roads,createAncientNetworkPaths(roads));
+  return ancientNetworkCache.get(roads);
+}
+
+function drawAncientRoadHistory(story, scale, roads, viewport) {
+  if (story.year < 613) return;
   ctx.save();
   ctx.lineCap = 'round';
-  for (const trace of ancientDetailTraces) {
-    if (year < trace.since) continue;
-    const points = ancientTracePath(trace,roads);
-    if (!points) continue;
-    ctx.beginPath();
-    atlasPath(ctx,points);
-    ctx.lineWidth = 2.6/scale;
-    ctx.strokeStyle = '#235d74';
-    ctx.globalAlpha = year >= 1192 ? .37 : .95;
-    ctx.setLineDash(trace.road ? [] : [5/scale,3/scale]);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-function drawAncientDetailSites(project, year) {
-  for (const trace of ancientDetailTraces) {
-    if (year < trace.since) continue;
-    ctx.save();
-    ctx.globalAlpha = year >= (trace.fadedFrom ?? 1192) ? .42 : .95;
-    atlasDot(project(geoXY(trace.site)),{label:trace.name,color:'#235d74',radius:3.2});
-    ctx.restore();
-  }
-}
-
-// Dates are display thresholds for documented phases, not exact founding years.
-const ancientGovernmentSites = [
-  ['平城京',135.795,34.692,'都',710,784],
-  ['平安京',135.742,35.016,'都',794],
-  ['近江国庁跡',135.92,34.96,'国府',710],
-  ['美濃国府跡',136.53,35.38,'国府',710],
-  ['伊勢国府跡（広瀬町）',136.48,34.89,'国府',710],
-  ['武蔵国府跡',139.479,35.668,'国府',710],
-  ['越中国府推定地',137.055,36.79,'国府候補',710],
-  ['伯耆国庁跡',133.787,35.42,'国府',710],
-  ['讃岐国府跡',133.90,34.31,'国府',710,1300],
-  ['肥前国庁跡',130.29,33.32,'国府',710],
-  ['大宰府跡',130.515,33.511,'広域官衙',700],
-  ['多賀城跡（陸奥国府）',140.99,38.31,'広域官衙',724,1050],
-  ['秋田城跡',140.08,39.75,'広域官衙',733,950],
-  ['野磨駅家跡',134.35,34.90,'駅家',700],
-  ['布勢駅家跡',134.55,34.85,'駅家',700],
-  ['不破関跡',136.46,35.36,'関',700],
-  ['鈴鹿関跡',136.39,34.85,'関',700]
-];
-
-const kinaiProvinceLabels = [
-  ['山城',135.77,35.03],['大和',135.84,34.59],['河内',135.62,34.60],
-  ['和泉',135.44,34.47],['摂津',135.46,34.79]
-];
-
-function drawAncientGovernmentSites(year, project) {
-  if (year < 700) return;
-  const colors = {都:'#812f50',国府:'#82415e',国府候補:'#9e7184',広域官衙:'#82415e',駅家:'#206f62',関:'#935617'};
-  for (const [name,lon,lat,kind,start,end] of ancientGovernmentSites) {
-    if (year < start) continue;
-    const faded = end !== undefined && year >= end;
-    ctx.save();
-    ctx.globalAlpha = faded ? .30 : year >= 1601 ? .45 : .95;
-    atlasDot(project(geoXY([lon,lat])), {
-      label:zoom >= .13 || (year < 1601 && (kind === '広域官衙' || faded && year === end)) ? name : null,
-      color:colors[kind],radius:kind==='駅家' ? 3.1 : 4.2
-    });
-    ctx.restore();
-  }
-  if (year >= 757 && year < 1601 && zoom >= .13) {
-    for (const [name,lon,lat] of kinaiProvinceLabels) {
-      atlasDot(project(geoXY([lon,lat])),{label:name+'（畿内）',color:'#726394',radius:2.4});
-    }
-  }
-}
-
-function drawAncientRoadHistory(story, scale, roads) {
-  if (story.year < 613) return;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#385c70';
   if (story.year < 700) {
-    ctx.save();
     ctx.beginPath();
-    ctx.strokeStyle = '#235d74';
-    ctx.lineWidth = 2.5/scale;
-    ctx.setLineDash([6/scale,4/scale]);
+    ctx.lineWidth = 1.35/scale;
     atlasPath(ctx,[[135.53,34.68],[135.51,34.57],[135.69,34.51],[135.80,34.51],[135.82,34.48]].map(geoXY));
     ctx.stroke();
     ctx.restore();
     return;
   }
-  if (scale >= 3) {
-    drawAncientDetailTraces(story.year,scale,roads);
-    return;
+  for (const section of getAncientNetworkPaths(roads)) {
+    if (story.year < section.start) continue;
+    const [left,top,right,bottom] = section.bounds;
+    if (right < viewport[0] || left > viewport[2] || bottom < viewport[1] || top > viewport[3]) continue;
+    const faded = story.year >= (section.fade ?? 1192);
+    const water = section.kind === 'water';
+    ctx.lineWidth = (section.branch ? 1 : section.width)/scale;
+    ctx.globalAlpha = faded ? .24 : water ? .46 : section.branch ? .55 : .82;
+    ctx.setLineDash(water ? [2/scale,3/scale] : []);
+    ctx.stroke(section.path);
+    if (section.sharedPath) {
+      ctx.lineWidth = 1.65/scale;
+      ctx.globalAlpha = faded ? .36 : 1;
+      ctx.stroke(section.sharedPath);
+    }
   }
+  ctx.restore();
+}
+
+function drawAncientSites(year, project) {
+  if (year < 700) return;
   ctx.save();
-  ctx.lineCap = 'round';
-  ctx.setLineDash([6/scale,4/scale]);
-  const historicalReference = story.year >= 1192;
-  for (const [name, points] of ancientRoadCorridors) {
-    const highlighted = !historicalReference && name === '東山道';
-    ctx.strokeStyle = highlighted ? '#235d74' : '#66828d';
-    ctx.lineWidth = (highlighted ? 2.6 : 1.4)/scale;
-    ctx.globalAlpha = highlighted ? 1 : historicalReference ? .16 : .65;
-    ctx.beginPath();
-    atlasPath(ctx,points.map(geoXY));
-    ctx.stroke();
+  if (zoom < .13) {
+    ctx.globalAlpha = year >= 1192 ? .47 : .88;
+    for (const [name,location] of ancientRoadLabels) {
+      atlasDot(project(geoXY(location)),{label:name,color:'#385c70',radius:1.6,subtle:true});
+    }
   }
-  // The geometry is a schematic connection; the 771 change is administrative.
-  ctx.strokeStyle = story.year < 771 ? '#235d74' : '#857680';
-  ctx.globalAlpha = historicalReference ? .14 : story.year < 771 ? .9 : .45;
-  ctx.lineWidth = 1.8/scale;
-  ctx.beginPath();
-  atlasPath(ctx,[[139.14,36.26],[139.24,36.14],[139.48,35.79],[139.466,35.694],[139.479,35.668]].map(geoXY));
-  ctx.stroke();
+  const colors = {国府:'#72566d',候補:'#63757d',史跡:'#3c6461'};
+  for (const site of projectedAncientSites) {
+    if (year < site.start) continue;
+    const point = project(site.point);
+    if (!visible(point,12)) continue;
+    const named = zoom >= (site.kind === '候補' ? .29 : .14);
+    ctx.globalAlpha = year >= (site.end ?? 1192) ? .48 : site.kind === '候補' ? .72 : .83;
+    const label = named ? site.name + (site.kind === '候補' ? '（推定）' : '') : null;
+    atlasDot(point,{label,color:colors[site.kind],radius:site.kind === '候補' ? 1.35 : 1.9,subtle:true});
+  }
+  if (year >= 757 && year < 1601 && zoom >= .13) {
+    ctx.globalAlpha = .68;
+    for (const [name,location] of kinaiProvinceLabels) {
+      atlasDot(project(geoXY(location)),{label:name+'（畿内）',color:'#726394',radius:1.4,subtle:true});
+    }
+  }
   ctx.restore();
 }
 
@@ -368,13 +339,6 @@ ancientRoadToggle.onclick = () => {
 
 function ancientRoadOverlayVisible() {
   return ancientRoadToggle.getAttribute('aria-pressed') === 'true';
-}
-
-function drawAncientRoadOverviewLabels(project) {
-  for (const [name, points] of ancientRoadCorridors) {
-    const center = points[Math.floor(points.length/2)];
-    atlasDot(project(geoXY(center)),{label:name,color:'#235d74',radius:2.3});
-  }
 }
 
 function drawRoadHistoryNetwork(story, scale, roads, viewport) {
@@ -486,15 +450,9 @@ historySlider.oninput = () => showRoadHistory(Number(historySlider.value));
 $('roadHistoryClose').onclick = () => {closeRoadHistory(); historyOpen.focus();};
 
 function drawRoadHistorySites(project) {
-  if (activeRoadHistory.year >= 700 && activeRoadHistory.year < 1192) {
-    atlasDot(project(geoXY([138.25,36.42])), {
-      label:'東山道', color:'#235d74', radius:3.5, priority:true
-    });
-  }
-  drawAncientGovernmentSites(activeRoadHistory.year, project);
-  if (zoom >= 3/17) drawAncientDetailSites(project,activeRoadHistory.year);
   const sites = activeRoadHistory.sites;
   for (const [label, lon, lat] of sites) {
     atlasDot(project(geoXY([lon, lat])), {label, color:'#9a4835', radius:5, priority:true});
   }
+  drawAncientSites(activeRoadHistory.year,project);
 }
