@@ -248,16 +248,23 @@ function drawRoadStops(bounds,project) {
   focus(roadStart,5,'#d56234');
   if(roadDestination&&roadDestination.hub!==roadStart.hub)focus(roadDestination,5,transferColor);
   for(const step of roadTrip)if(!step.road&&!step.from.junction&&!plotted.has(step.from.hub))focus(step.from,4,transferColor);
-  const density=zoom<.08?5:zoom<.18?2:1;
-  for(const [i,stop] of roadNetwork.stops.entries()){
-    if(plotted.has(stop.hub))continue;
+  const overview=zoom<.18;
+  const labelCells=new Set();
+  const cellWidth=zoom<.08?132:96;
+  const cellHeight=zoom<.08?76:48;
+  for(const stop of roadNetwork.stops){
+    if(plotted.has(stop.hub)||(overview&&stop.kind==='waypoint'))continue;
     const [x,y]=roadDisplayPoint(stop);
     if(x<bounds[0]||x>bounds[2]||y<bounds[1]||y>bounds[3])continue;
     plotted.add(stop.hub);
     const hub=roadNetwork.groups.get(stop.hub).length>1;
     const ridden=roadCycling&&riddenHubs.has(stop.hub);
     if(roadCycling&&!ridden)ctx.globalAlpha=.48;
-    atlasDot(project([x,y]),{label:hub||i%density===0?stop.name:null,color:roadCycling?(ridden?'#145c4c':'#87938a'):stop.road.color,radius:hub?3.6:stop.kind==='waypoint'?1.7:zoom<.12?1.8:2.8,subtle:stop.kind==='waypoint',
+    const screen=project([x,y]);
+    const cell=Math.floor(screen[0]/cellWidth)+':'+Math.floor(screen[1]/cellHeight);
+    const label=!overview||(!labelCells.has(cell)&&(hub||zoom>=.08||stop.road.id.match(/^R00[1-5]$/)));
+    if (overview&&label) labelCells.add(cell);
+    atlasDot(screen,{label:label?stop.name:null,color:roadCycling?(ridden?'#145c4c':'#87938a'):stop.road.color,radius:hub?3.6:stop.kind==='waypoint'?1.7:zoom<.12?1.8:2.8,subtle:stop.kind==='waypoint',
       action:origin=>origin?setRoadStart(stop):selectRoadStop(stop)});
     ctx.globalAlpha=1;
   }
