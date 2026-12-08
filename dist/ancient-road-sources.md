@@ -87,3 +87,17 @@
 - [太田市「推定東山道駅路」](https://www.city.ota.gunma.jp/page/4511.html)・[国分寺市「東山道武蔵路跡」](https://kokubunji-citypro.jp/article/889/)
 
 山陰道は[出雲国古代山陰道発掘調査報告書の道路遺構一覧](https://sitereports.nabunken.go.jp/files/attach/31/31282/22411_1_%E5%87%BA%E9%9B%B2%E5%9B%BD%E5%8F%A4%E4%BB%A3%E5%B1%B1%E9%99%B0%E9%81%93%E7%99%BA%E6%8E%98%E8%AA%BF%E6%9F%BB%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf#page=71)、山陽道は[兵庫県立考古博物館の駅路・駅家分布図](https://www.hyogo-koukohaku.jp/modules/xelfinder/index.php/view/781/%E7%AC%AC14%E5%8F%B7_109-115%E9%A0%81_%E5%8F%A4%E4%BB%A3%E5%B1%B1%E9%99%BD%E9%81%93%E9%A7%85%E5%AE%B6%E3%81%A8%E5%9C%9F%E5%99%A8%E5%9F%8B%E7%B4%8D%E9%81%BA%E6%A7%8B_%E6%96%B0%E7%94%B0%E5%AE%8F%E5%AD%90.pdf#page=5)を追加考証の入口とする。発掘資料から直接座標を求められる区間は限られ、駅間の推定線は区間ごとに追加の照合が必要。
+
+## 地形と照合した峠道
+
+[国土地理院の標高タイル（DEM10B）](https://maps.gsi.go.jp/development/demtile.html) と地形図を使い、史料が示す峠、谷の入口、集落を通過点に固定した。通過点間は地形に沿った候補として、斜面の急さと参照線からの距離を評価した。計算結果は事前に線データに書き出して表示する。
+
+| 区間 | 線形を決める手がかり |
+| --- | --- |
+| 東山道・神坂峠 | 文化財調査と地理院地図の神坂峠遺跡を照合し、峠を県境の鞍部に修正。園原側は神坂神社周辺を経る候補とした。[國學院大學「神坂峠の現状と景観」](https://www2.kokugakuin.ac.jp/frontier/publication/h14-nakamura.html)・[日本山岳会「東山道 神坂峠」](https://kodo.jac1.or.jp/kodo120_detail/72tosandomisaka/) |
+| 東山道・保福寺峠 | 松本側の保福寺町、峠、青木側の入奈良本・市之沢方面を照合。峠直前の折り返しと谷の横断を修正した。[長野市誌](https://adeac.jp/nagano-city/texthtml/d100020/ct00000002/ht001700)・[日本山岳会「東山道 保福寺峠」](https://kodo.jac1.or.jp/kodo120_detail/66_hohukuzi/) |
+| 東海道・足柄峠 | 竹之下から足柄峠の鞍部を越え、地蔵堂・矢倉沢方面へ下る形に変更。[神奈川県「足柄古道コース」](https://www.pref.kanagawa.jp/documents/77370/19.pdf)・[國學院大學「足柄之坂」](https://kojiki.kokugakuin.ac.jp/chimei/ashigaranosaka/) |
+| 東海道・加太越え | 柘植から加太の谷筋を経て、関宿西の追分付近に接続。後世の大和街道の案内を経由地の照合に活用した。[三重県「大和街道のルート」](https://www.bunka.pref.mie.lg.jp/kaidou/rekisi/rekisi3/index2.htm)・[亀山市の歴史的風致維持向上計画](https://www.city.kameyama.mie.jp/docs/2021033000056/file_contents/kyokasinnseityuu.pdf#page=103) |
+| 山陰道・老ノ坂 | 京都側は大枝から小畑川沿いを経て旧峠へ。亀岡側は王子から篠の低地に下る経路を反映した。[日本山岳会「山陰道老ノ坂」](https://kodo.jac1.or.jp/kodo120_detail/94_oinosaka/) |
+
+谷や鞍部を通ることは道筋の仮説を絞る根拠の一つ。古代の道路遺構の測量がない区間では、通過点の間は推定として表示する。例えば碓氷越えでは入山道と碓氷峠旧道の両説があり、標高差だけでは判定できない。[E-journal GEO「古代東山道の碓氷峠における経路選択」](https://www.jstage.jst.go.jp/article/ejgeo/21/1/21_56/_article/-char/ja/)
