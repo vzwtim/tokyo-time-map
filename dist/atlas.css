@@ -537,7 +537,7 @@ body {padding-bottom:var(--atlas-nav-h)}
 #roadHistoryYear {font-variant-numeric:tabular-nums;color:#873b2a;font-weight:750}
 #roadHistoryTitle {font-size:13px}
 #roadHistorySlider {display:block;width:100%;height:28px;margin:0;accent-color:#944d37}
-.road-history-era {display:grid;grid-template-columns:8% 21% 8% 28% 35%;font-size:10px;color:#665548}
+.road-history-era {display:grid;grid-template-columns:5.3% 21% 5.3% 42% 26.4%;font-size:10px;color:#665548}
 .road-history-era span:last-child {white-space:nowrap}
 .road-history-controls button {min-width:32px;min-height:32px}
 .road-history-controls button {

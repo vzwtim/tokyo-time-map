@@ -31,10 +31,22 @@ const roadHistoryStories = [
     source:'https://www.city.kokubunji.tokyo.jp/shisetsu/kouen/1005196/1004228.html'
   },
   {
+    year:1601, era:'1601年', title:'東海道の宿に伝馬制', center:[138.25,35.10], span:340,
+    text:'幕府が東海道の宿に人馬を置き、公用の人や荷を継ぎ送る仕組みを整えた。この章で現れる線は近世東海道の参考位置。',
+    sites:[['日本橋',139.775,35.684],['三条大橋',135.772,35.009]],
+    route:'R001', source:'https://www.mlit.go.jp/road/michi-re/3-3.htm'
+  },
+  {
     year:1602, era:'1602年', title:'木曽谷に宿場が連なる', center:[137.70,35.72], span:62,
     text:'中山道では1602年に伝馬制が導入された。木曽谷の宿場は人や荷を次の宿へ継ぐ拠点となった。古代の神坂峠と、馬籠・妻籠・木曽福島を経る近世の幹線を見比べられる。',
     sites:[['神坂峠（古代）',137.667,35.454],['馬籠宿',137.56604,35.52563],['妻籠宿',137.59569,35.57760],['福島宿',137.69,35.85]],
     route:'R002', source:'https://www.mlit.go.jp/road/michi-re/3-3.htm'
+  },
+  {
+    year:1617, era:'1617年', title:'日光への参詣が重要に', center:[139.69,36.38], span:125,
+    text:'宇都宮には1602年に伝馬の負担が命じられた。1617年の東照宮造営以降、日光へ向かう道は参詣路として重要になった。',
+    sites:[['宇都宮',139.88,36.56],['日光東照宮',139.60,36.76]],
+    route:'R005', source:'https://www.mlit.go.jp/road/michi-re/3-3.htm'
   },
   {
     year:1618, era:'1618年', title:'箱根の山上に宿ができる', center:[139.07,35.19], span:27,
@@ -43,10 +55,22 @@ const roadHistoryStories = [
     route:'R001', source:'https://www.ktr.mlit.go.jp/yokohama/tokaido/02_tokaido/04_qa/index2/a0219.htm'
   },
   {
+    year:1644, era:'1624〜1644年頃', title:'奥州道中を整備・改修', center:[139.96,36.77], span:135,
+    text:'寛永年間ごろに、宇都宮から白河へ向かう奥州道中が整備・改修された。江戸から宇都宮までは日光道中と同じ道筋を通る。',
+    sites:[['宇都宮・分岐',139.88,36.56],['白河',140.21,37.13]],
+    route:'R004', source:'https://www.mlit.go.jp/road/michi-re/3-3.htm'
+  },
+  {
     year:1647, era:'1647〜1867年', title:'例幣使が通った脇往還', center:[139.43,36.49], span:95,
     text:'日光への例幣使の定例派遣は1647年から1867年まで続いた。使節は中山道の倉賀野で分岐し、楡木で日光道中と合流した。1867年は使節派遣の終了年で、道の利用が止まった年とは区別する。',
     sites:[['倉賀野・分岐',139.04868,36.29635],['楡木・合流',139.75132,36.50634],['日光',139.60,36.75]],
     route:'R303', source:'https://www.city.tochigi.lg.jp/uploaded/attachment/5701.pdf#page=1'
+  },
+  {
+    year:1669, era:'1669年', title:'大山街道に二子・溝口の継立場', center:[139.62,35.60], span:24,
+    text:'二子・溝口に継立の制度が設けられた。大山へ向かう参詣者に加え、荷物を運ぶ人も通る道だった。',
+    sites:[['二子・溝口',139.61,35.60]],
+    route:'R312', source:'https://www.kbz.or.jp/public/historyguide/01.php'
   },
   {
     year:1806, era:'江戸後期', title:'全国の幹線と地方街道',
@@ -54,8 +78,14 @@ const roadHistoryStories = [
     sites:[], source:'https://codh.rois.ac.jp/historical-gis/edo-road/'
   },
   {
-    year:1883, era:'1883年', title:'碓氷峠に新道が開通', center:[138.70,36.35], span:20,
-    text:'1883年に碓氷峠の新道が開通した。旧中山道が越えた坂本から軽井沢へ、新しい道路が通じた。次に鉄道が開通すると、峠を越える交通は再び変わる。',
+    year:1867, era:'1867年', title:'日光例幣使の定例派遣が終わる', center:[139.43,36.49], span:95,
+    text:'朝廷から日光へ毎年派遣された例幣使は1867年が最後。使節の往来という役割の終わりを示し、道そのものは継続して表示する。',
+    sites:[['倉賀野',139.04868,36.29635],['楡木',139.75132,36.50634]],
+    route:'R303', source:'https://www.city.tochigi.lg.jp/uploaded/attachment/5701.pdf#page=1'
+  },
+  {
+    year:1883, era:'1883〜1884年', title:'碓氷峠に新道が開通', center:[138.70,36.35], span:20,
+    text:'1883年に碓氷峠の新道が開通したとする記録があり、安中市景観計画は1884年完成とする。旧中山道が越えた坂本から軽井沢へ、新しい道路が通じた。次に鉄道が開通すると、峠を越える交通は再び変わる。',
     sites:[['坂本宿',138.71773,36.34975],['軽井沢宿',138.63421,36.35721],['横川駅',138.737,36.337]],
     route:'R002', source:'https://www.city.annaka.lg.jp/uploaded/attachment/7596.pdf#page=32'
   },
@@ -93,21 +123,60 @@ let activeRoadHistory = null;
 let historyCamera = null;
 
 const historyRoutePhases = [
-  [1602,['R001','R002']],
+  [1601,['R001']],
+  [1602,['R002']],
+  [1617,['R005']],
   [1618,['R003']],
-  [1647,['R004','R005','R303']],
-  [1806,['R200','R201','R400','R503','R600','R700','R701','R810','R816','R900','R901','R222','R312']]
+  [1644,['R004']],
+  [1647,['R303']],
+  [1669,['R312']],
+  [1806,['R200','R201','R400','R503','R600','R700','R701','R810','R816','R900','R901','R222']]
 ];
 
-function drawRoadHistoryNetwork(story, scale, roads) {
+const historyDeclines = {
+  R222:{year:1884, bounds:[139.83,37.30,139.90,37.41]},
+  R002:{year:1893, bounds:[138.63,36.32,138.73,36.39]}
+};
+
+function drawRoadHistoryNetwork(story, scale, roads, viewport) {
   const routes = new Set(historyRoutePhases.filter(([year])=>year<=story.year).flatMap(([,ids])=>ids));
-  ctx.lineWidth = 1.4/scale;
+  const introduced = new Set(historyRoutePhases.find(([year])=>year===story.year)?.[1]);
   for (const road of roads) {
     if (!routes.has(road.id)) continue;
-    const selected = story.route === road.id;
-    ctx.strokeStyle = selected ? '#994b33' : '#8e796a';
-    ctx.globalAlpha = selected ? 1 : .58;
+    const selected = story.route === road.id || introduced.has(road.id);
+    const decline = historyDeclines[road.id];
+    const style = () => {
+      ctx.strokeStyle = selected ? '#994b33' : '#8e796a';
+      ctx.lineWidth = (selected ? 2.2 : 1.4)/scale;
+      ctx.globalAlpha = selected ? 1 : .58;
+      ctx.stroke(road.shape);
+    };
+    if (!decline || story.year < decline.year) {
+      style();
+      continue;
+    }
+    const [west,south,east,north] = decline.bounds;
+    const [left,top] = geoXY([west,north]);
+    const [right,bottom] = geoXY([east,south]);
+    const affected = new Path2D();
+    affected.rect(left,top,right-left,bottom-top);
+    const other = new Path2D();
+    other.rect(Math.min(viewport[0],left),Math.min(viewport[1],top),
+      Math.max(viewport[2],right)-Math.min(viewport[0],left),
+      Math.max(viewport[3],bottom)-Math.min(viewport[1],top));
+    other.addPath(affected);
+    ctx.save();
+    ctx.clip(other,'evenodd');
+    style();
+    ctx.restore();
+    ctx.save();
+    ctx.clip(affected);
+    ctx.strokeStyle = '#78695e';
+    ctx.globalAlpha = .85;
+    ctx.lineWidth = 1.65/scale;
+    ctx.setLineDash([3/scale,3/scale]);
     ctx.stroke(road.shape);
+    ctx.restore();
   }
   ctx.globalAlpha = 1;
 }
