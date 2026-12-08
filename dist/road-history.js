@@ -2,15 +2,35 @@
 
 const roadHistoryStories = [
   {
-    year:0, era:'先史', title:'街道の記録以前',
+    year:-10000, era:'先史', title:'街道の記録以前',
     text:'街道の線を入れる前の地図。人が通った道のうち、位置を示せる記録はここでは扱っていない。年代バーを進めると、記録に残る古代の道や峠が現れる。',
     sites:[]
+  },
+  {
+    year:-3500, era:'縄文中期ごろ', title:'道の線より先に見える、物の移動',
+    center:[140.70,40.81], span:36,
+    text:'三内丸山遺跡には白滝や佐渡などに由来する黒曜石が届いた。出土地と原産地は交流の証拠。途中の道筋や運搬手段には複数の可能性があるため、地図では地点を示す。',
+    sites:[['三内丸山・出土地',140.697,40.812],['白滝・原産地',143.15,43.88],['佐渡・原産地域',138.37,38.05]],
+    source:'https://sannaimaruyama.pref.aomori.jp/about/door/'
+  },
+  {
+    year:613, era:'613年', title:'難波から飛鳥へ、記録に残る大道',
+    center:[135.65,34.55], span:60,
+    text:'『日本書紀』には難波から飛鳥に至る大道の記事がある。竹内街道・横大路に重なるとされる道筋を、七道に先行する交通として概略表示する。',
+    sites:[['難波方面',135.53,34.68],['竹内峠',135.69,34.51],['飛鳥方面',135.82,34.48]],
+    source:'https://japan-heritage.bunka.go.jp/ja/culturalproperties/result/3102/'
   },
   {
     year:700, era:'古代', title:'七道の駅路と東山道', center:[137.64,35.52], span:32,
     text:'七道の官道が各地を結んだ。東山道は近江から美濃・信濃・上野・下野を経て陸奥へ向かう。神坂峠と群馬県太田市の駅路遺構が道筋を知る手がかりになる。点線は確認した地域や地点を結ぶ概略。',
     sites:[['神坂峠',137.667,35.454],['太田・東山道駅路の調査地域',139.27,36.31]],
     source:'ancient-road-sources.md'
+  },
+  {
+    year:757, era:'8世紀中ごろ', title:'五畿内と七道、駅家と国府',
+    center:[135.63,34.65], span:95,
+    text:'山城・大和・河内・和泉・摂津が五畿内。七道には公用の使者に馬を供給する駅家があり、各国の行政拠点には国府が置かれた。江戸の宿場とは役割も時代も異なる。',
+    sites:[], source:'ancient-road-sources.md'
   },
   {
     year:771, era:'771年', title:'武蔵の官道が東海道へ', center:[139.48,35.78], span:34,
@@ -25,10 +45,34 @@ const roadHistoryStories = [
     source:'https://www.city.kameyama.mie.jp/docs/2021033000056/file_contents/kyokasinnseityuu.pdf#page=87'
   },
   {
+    year:927, era:'10世紀初頭', title:'『延喜式』の駅馬・伝馬',
+    center:[134.37,34.90], span:42,
+    text:'『延喜式』の諸国駅伝馬条には国ごとの駅馬・伝馬の記載がある。野磨や布勢では駅家遺構の発掘もあり、文献に残る制度と施設の位置を照合できる。地図は確認済みの代表地点を示す。',
+    sites:[], source:'https://www.shiga-bunkazai.jp/wp-content/uploads/site-archives/download-kiyou-19_uchida.pdf#page=2'
+  },
+  {
+    year:950, era:'10世紀中ごろ', title:'秋田城の官衙機能が終わる',
+    center:[140.08,39.75], span:40,
+    text:'秋田城は出羽の政治・軍事拠点として機能した。秋田市の調査では10世紀中ごろまでとされる。以降も位置は薄く残し、出羽の交通全体が消えたとは扱わない。',
+    sites:[], source:'https://www.city.akita.lg.jp/_res/projects/default_project/_page_/001/009/800/00-3_shiryoukan_panf_a4_ryoumen_202405.pdf.pdf#page=2'
+  },
+  {
+    year:1050, era:'11世紀中ごろ', title:'多賀城が政治・軍事の拠点として終焉',
+    center:[140.99,38.31], span:40,
+    text:'724年に創建された多賀城は11世紀中ごろに終焉を迎えた。陸奥の国府と東北の軍事拠点があった場所は、以後も地図に薄く残る。',
+    sites:[], source:'https://www.city.tagajo.miyagi.jp/bunkazai/kurashi/shisetsu/shisetsu/bunkazai/002.html'
+  },
+  {
     year:1192, era:'鎌倉期', title:'鎌倉へ向かう上の道', center:[139.49,35.51], span:65,
     text:'鎌倉を中心とする交通網では、町田・府中を経て上野や信濃方面へ延びる上の道が使われたとされる。武蔵国分尼寺跡付近には上道の名残とされる切通しが残る。古代の武蔵路と同じ地域を通るが、成立時期も交通の中心も異なる。',
     sites:[['鎌倉',139.55,35.32],['府中',139.48,35.67],['伝鎌倉街道（国分寺）',139.461,35.696]],
     source:'https://www.city.kokubunji.tokyo.jp/shisetsu/kouen/1005196/1004228.html'
+  },
+  {
+    year:1300, era:'13世紀末ごろ', title:'讃岐国府の衰退',
+    center:[133.90,34.31], span:38,
+    text:'讃岐国府跡では発掘により、7世紀中葉の成立前段階から13世紀にかけての衰退まで確認されている。段階的な変化なので、地図では13世紀末ごろを目安に薄くする。',
+    sites:[], source:'https://online.bunka.go.jp/heritages/detail/456149'
   },
   {
     year:1601, era:'1601年', title:'東海道の宿に伝馬制', center:[138.25,35.10], span:340,
@@ -158,24 +202,82 @@ const ancientRoadCorridors = [
     [130.63,32.83],[130.66,32.49],[130.56,31.86]]]
 ];
 
+// Dates are display thresholds for documented phases, not exact founding years.
+const ancientGovernmentSites = [
+  ['平城京',135.795,34.692,'都',710,784],
+  ['平安京',135.742,35.016,'都',794],
+  ['近江国庁跡',135.92,34.96,'国府',710],
+  ['美濃国府跡',136.53,35.38,'国府',710],
+  ['伊勢国府跡（広瀬町）',136.48,34.89,'国府',710],
+  ['武蔵国府跡',139.479,35.668,'国府',710],
+  ['越中国府推定地',137.055,36.79,'国府候補',710],
+  ['伯耆国庁跡',133.787,35.42,'国府',710],
+  ['讃岐国府跡',133.90,34.31,'国府',710,1300],
+  ['肥前国庁跡',130.29,33.32,'国府',710],
+  ['大宰府跡',130.515,33.511,'広域官衙',700],
+  ['多賀城跡（陸奥国府）',140.99,38.31,'広域官衙',724,1050],
+  ['秋田城跡',140.08,39.75,'広域官衙',733,950],
+  ['野磨駅家跡',134.35,34.90,'駅家',700],
+  ['布勢駅家跡',134.55,34.85,'駅家',700],
+  ['不破関跡',136.46,35.36,'関',700],
+  ['鈴鹿関跡',136.39,34.85,'関',700]
+];
+
+const kinaiProvinceLabels = [
+  ['山城',135.77,35.03],['大和',135.84,34.59],['河内',135.62,34.60],
+  ['和泉',135.44,34.47],['摂津',135.46,34.79]
+];
+
+function drawAncientGovernmentSites(year, project) {
+  if (year < 700) return;
+  const colors = {都:'#812f50',国府:'#82415e',国府候補:'#9e7184',広域官衙:'#82415e',駅家:'#206f62',関:'#935617'};
+  for (const [name,lon,lat,kind,start,end] of ancientGovernmentSites) {
+    if (year < start) continue;
+    const faded = end !== undefined && year >= end;
+    ctx.save();
+    ctx.globalAlpha = faded ? .30 : year >= 1601 ? .45 : .95;
+    atlasDot(project(geoXY([lon,lat])), {
+      label:zoom >= .13 || (year < 1601 && (kind === '広域官衙' || faded && year === end)) ? name : null,
+      color:colors[kind],radius:kind==='駅家' ? 3.1 : 4.2
+    });
+    ctx.restore();
+  }
+  if (year >= 757 && year < 1601 && zoom >= .13) {
+    for (const [name,lon,lat] of kinaiProvinceLabels) {
+      atlasDot(project(geoXY([lon,lat])),{label:name+'（畿内）',color:'#726394',radius:2.4});
+    }
+  }
+}
+
 function drawAncientRoadHistory(story, scale) {
-  if (story.year < 700 || story.year >= 1601) return;
+  if (story.year < 613) return;
+  if (story.year < 700) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = '#235d74';
+    ctx.lineWidth = 2.5/scale;
+    ctx.setLineDash([6/scale,4/scale]);
+    atlasPath(ctx,[[135.53,34.68],[135.51,34.57],[135.69,34.51],[135.80,34.51],[135.82,34.48]].map(geoXY));
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
   ctx.save();
   ctx.lineCap = 'round';
   ctx.setLineDash([6/scale,4/scale]);
-  const medieval = story.year >= 1192;
+  const historicalReference = story.year >= 1192;
   for (const [name, points] of ancientRoadCorridors) {
-    const highlighted = !medieval && name === '東山道';
+    const highlighted = !historicalReference && name === '東山道';
     ctx.strokeStyle = highlighted ? '#235d74' : '#66828d';
     ctx.lineWidth = (highlighted ? 2.6 : 1.4)/scale;
-    ctx.globalAlpha = highlighted ? 1 : medieval ? .20 : .65;
+    ctx.globalAlpha = highlighted ? 1 : historicalReference ? .16 : .65;
     ctx.beginPath();
     atlasPath(ctx,points.map(geoXY));
     ctx.stroke();
   }
   // The geometry is a schematic connection; the 771 change is administrative.
   ctx.strokeStyle = story.year < 771 ? '#235d74' : '#857680';
-  ctx.globalAlpha = medieval ? .18 : story.year < 771 ? .9 : .45;
+  ctx.globalAlpha = historicalReference ? .14 : story.year < 771 ? .9 : .45;
   ctx.lineWidth = 1.8/scale;
   ctx.beginPath();
   atlasPath(ctx,[[139.14,36.26],[139.24,36.14],[139.48,35.79],[139.466,35.694],[139.479,35.668]].map(geoXY));
@@ -297,6 +399,7 @@ function drawRoadHistorySites(project) {
       label:'東山道', color:'#235d74', radius:3.5, priority:true
     });
   }
+  drawAncientGovernmentSites(activeRoadHistory.year, project);
   const sites = activeRoadHistory.sites;
   for (const [label, lon, lat] of sites) {
     atlasDot(project(geoXY([lon, lat])), {label, color:'#9a4835', radius:5, priority:true});

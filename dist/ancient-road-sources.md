@@ -15,3 +15,38 @@
 - [文化遺産データベース「神坂峠遺跡」](https://online.bunka.go.jp/db/heritages/detail/138354)
 - [太田市「古代の高速道路 東山道駅路」](https://www.city.ota.gunma.jp/site/kankou/1031645.html)
 - [国分寺市「武蔵国分寺跡資料館 解説シート」](https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/004/239/explanatory_sheet.no.8.2025.pdf.pdf#page=1)
+
+## 全国照合台帳
+
+畿内と道は行政上の区分、駅路は交通網。ここでは後世に整理された令制国の区分を調査の索引に使う。分立・所属替えは各年代の別記録として扱う。表の「対象国」は今回の全国調査の母集団で、全ての国府・駅家の位置と年代が照合済みという意味ではない。
+
+| 区分 | 対象国 | 今回照合した資料・事例 |
+| --- | --- | --- |
+| 五畿内 | 山城・大和・河内・和泉・摂津 | 和泉分立後の五畿。地図上の五畿ラベルは各地域の代表位置。国府候補の地点とは別。 |
+| 東海道 | 伊賀・伊勢・志摩・尾張・三河・遠江・駿河・伊豆・甲斐・相模・武蔵・安房・上総・下総・常陸 | 鈴鹿市広瀬町の伊勢国府の発掘。武蔵は771年に東山道から所属替え。三関のうち鈴鹿関。 |
+| 東山道 | 近江・美濃・飛騨・信濃・上野・下野・陸奥・出羽 | 美濃国府の政庁跡、太田の発掘駅路、神坂峠、771年以前の武蔵支路、多賀城、秋田城。飛騨・出羽方面の線形は追加照合が必要。 |
+| 北陸道 | 若狭・越前・加賀・能登・越中・越後・佐渡 | 高岡市の発掘概報で越中国府の比定地と駅路の検討を確認。越中国府は候補として記録。 |
+| 山陰道 | 丹波・丹後・但馬・因幡・伯耆・出雲・石見・隠岐 | 伯耆国庁・青谷横木の道路遺構・出雲の古代山陰道発掘報告。 |
+| 山陽道 | 播磨・美作・備前・備中・備後・安芸・周防・長門 | 播磨で野磨駅家と布勢駅家。野磨は初期駅家から後続の施設への変遷があり、初期施設の終わりだけで駅家全体を消さない。 |
+| 南海道 | 紀伊・淡路・阿波・讃岐・伊予・土佐 | 讃岐国府の形成から衰退に至る発掘成果。紀淡・鳴門など渡海区間の線形は年代別に追加調査。 |
+| 西海道 | 筑前・筑後・豊前・豊後・肥前・肥後・日向・大隅・薩摩・壱岐・対馬 | 大宰府と肥前国庁。大宰府は西海道を統括する官衙として国府とは別に記録。壱岐・対馬の海路は今後の照合対象。 |
+
+令制国の全国台帳は[神奈川県の「古代相模国府を考える」表1](https://www.pref.kanagawa.jp/documents/8040/r05kouza1.pdf#page=6)と、[島根大学機関リポジトリ「平安時代後期における国府変容に関する考古学的研究」](https://ir.lib.shimane-u.ac.jp/files/public/5/55355/20241125085324829436/%E5%B9%B3%E5%AE%89%E6%99%82%E4%BB%A3%E5%BE%8C%E6%9C%9F%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E5%9B%BD%E5%BA%9C%E5%A4%89%E5%AE%B9%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E8%80%83%E5%8F%A4%E5%AD%A6%E7%9A%84%E7%A0%94%E7%A9%B6.pdf)を参照した。国府候補と明確な政庁遺構、国府内での政庁移転を混同しない。更新時は各施設についてタイプ、典拠、出土・文献の別、位置精度、成立・衰退の年代幅を記録する。
+
+## 前史と施設の変遷
+
+- 縄文中期の三内丸山では、北海道・日本海側・中部などに由来する黒曜石が見つかる。原産地と出土地を点で示す。個々の旅程は推定しない。[青森県「三内丸山遺跡・交流と交易」](https://sannaimaruyama.pref.aomori.jp/about/door/)
+- 613年の難波―飛鳥の大道は『日本書紀』に記事があり、竹内街道・横大路との重なりが日本遺産で説明される。現在の道路中心線の復元とは区別する。[文化庁日本遺産「竹内街道」](https://japan-heritage.bunka.go.jp/ja/culturalproperties/result/3102/)
+- 駅家は公的な駅伝交通の施設。『延喜式』兵部省の諸国駅伝馬条は駅馬・伝馬の配置資料で、当時の施設線形をそのまま示すものではない。[滋賀県文化財保護協会「『延喜式』諸国駅伝馬条と近江の交通路」](https://www.shiga-bunkazai.jp/wp-content/uploads/site-archives/download-kiyou-19_uchida.pdf#page=2)・[兵庫県立考古博物館「古代官道」](https://www.hyogo-koukohaku.jp/modules/info/index.php?action=PageView&page_id=53)
+- 10世紀中ごろの秋田城、11世紀中ごろの多賀城、13世紀の讃岐国府の衰退は、施設単位で薄く残す。950・1050・1300はスライダー上の便宜的な代表値。地域全体や道路の廃絶年には使わない。[秋田城跡歴史資料館](https://www.city.akita.lg.jp/_res/projects/default_project/_page_/001/009/800/00-3_shiryoukan_panf_a4_ryoumen_202405.pdf.pdf#page=2)・[多賀城市](https://www.city.tagajo.miyagi.jp/bunkazai/kurashi/shisetsu/shisetsu/bunkazai/002.html)・[文化庁「讃岐国府跡」](https://online.bunka.go.jp/heritages/detail/456149)
+
+### 地図上の候補を支える調査資料
+
+- [岐阜県「美濃国府跡」](https://www.pref.gifu.lg.jp/page/366357.html)・[鈴鹿市「伊勢国府跡」](https://www.city.suzuka.lg.jp/kouko/excavation/1009515.html)
+- [高岡市『市内遺跡発掘調査概報』の古代北陸道](https://sitereports.nabunken.go.jp/files/attach/23/23661/17396_1_%E5%B8%82%E5%86%85%E9%81%BA%E8%B7%A1%E7%99%BA%E6%8E%98%E8%AA%BF%E6%9F%BB%E6%A6%82%E5%A0%B1.pdf#page=53)
+- [鳥取県「伯耆国府跡」](https://db.pref.tottori.jp/bunkazainavi.nsf/bunkazai_web_view/156701DB4E6F12E04925796F0007FCF8)・[青谷横木遺跡](https://db.pref.tottori.jp/ruins.nsf/map-121/index.html)
+- [上郡町郷土資料館「山陽道野磨駅家跡」](https://kamigori-town-museum.jp/cultural-asetts/379/)
+- [文化庁「大宰府跡」](https://kunishitei.bunka.go.jp/heritage/detail/401/2599)・[文化遺産オンライン「肥前国庁跡」](https://online.bunka.go.jp/heritages/detail/139594)
+- [国土交通省「古代の関」](https://www.mlit.go.jp/road/michi-re/5-1.htm)・[近畿地方整備局の畿内・七道解説](https://www.kkr.mlit.go.jp/plan/maga/yume/pdf/no157.pdf#page=3)
+
+地図の代表座標は史跡・遺跡周辺を示す。指定境界や発掘区の測量座標ではない。施設の年代が未確認の箇所は国府・駅制度が地図に現れる年代の目安として扱い、個々の設置年とは区別する。全国の駅家全件の同定・測量図の転写は今後の作業。
