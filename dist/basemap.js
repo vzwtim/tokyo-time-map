@@ -3,9 +3,8 @@
 const basemapTiles = new Map();
 let basemapPending = 0;
 
-function drawGeographicBasemap(project, pixelsPerKm, emphasis = .30) {
-  const zoomLevel = Math.min(16, Math.round(Math.log2(360 * KM_LON * pixelsPerKm / 256)));
-  if (zoomLevel < 5) return;
+function drawGeographicBasemap(project, pixelsPerKm, emphasis = .17) {
+  const zoomLevel = Math.max(5, Math.min(16, Math.round(Math.log2(360 * KM_LON * pixelsPerKm / 256))));
 
   const tiles = 2 ** zoomLevel;
   const [left, top] = project([0, 0]);
@@ -23,6 +22,41 @@ function drawGeographicBasemap(project, pixelsPerKm, emphasis = .30) {
   const maxX = Math.floor(tileX(Math.min(154, lonAt(W))));
   const minY = Math.floor(tileY(Math.min(47, latAt(0))));
   const maxY = Math.floor(tileY(Math.max(20, latAt(H))));
+  const snap = value => Math.round(value * dpr) / dpr;
+  function drawTile(level, x, y, tile, cropX = 0, cropY = 0, divisions = 1) {
+    basemapTiles.delete(tile.key);
+    basemapTiles.set(tile.key, tile);
+    const unit = 2 ** (zoomLevel - level);
+    const [x0, y0] = project(geoXY([tileLon(x * unit), tileLat(y * unit)]));
+    const [x1, y1] = project(geoXY([tileLon((x + 1) * unit), tileLat((y + 1) * unit)]));
+    const size = tile.image.naturalWidth / divisions;
+    ctx.drawImage(tile.image, cropX * size, cropY * size, size, size,
+      snap(x0), snap(y0), snap(x1) - snap(x0), snap(y1) - snap(y0));
+    painted = true;
+  }
+  function cachedTile(level, x, y) {
+    const tile = basemapTiles.get(level + '/' + x + '/' + y);
+    return tile?.ready ? tile : null;
+  }
+  function drawFallback(x, y) {
+    for (let level = zoomLevel - 1; level >= 5; level--) {
+      const divisions = 2 ** (zoomLevel - level);
+      const tile = cachedTile(level, Math.floor(x / divisions), Math.floor(y / divisions));
+      if (tile) {
+        drawTile(zoomLevel, x, y, tile, x % divisions, y % divisions, divisions);
+        return;
+      }
+    }
+    // When zooming out, reuse the finer tiles in their own geographic bounds.
+    const level = zoomLevel + 1;
+    for (let row = y * 2; row < y * 2 + 2; row++) {
+      for (let col = x * 2; col < x * 2 + 2; col++) {
+        const tile = cachedTile(level, col, row);
+        if (tile) drawTile(level, col, row, tile);
+      }
+    }
+  }
+
   let painted = false;
   ctx.save();
   ctx.globalAlpha = emphasis;
@@ -33,27 +67,25 @@ function drawGeographicBasemap(project, pixelsPerKm, emphasis = .30) {
       let tile = basemapTiles.get(key);
       if (!tile && basemapPending < 8) {
         const image = new Image();
-        tile = { image, ready: false };
+        tile = { key, image, ready: false, pending: true };
         basemapTiles.set(key, tile);
         basemapPending++;
         image.onload = image.onerror = () => {
+          tile.pending = false;
           tile.ready = image.naturalWidth > 0;
           basemapPending--;
           requestDraw();
         };
         image.src = 'https://cyberjapandata.gsi.go.jp/xyz/hillshademap/' + key + '.png';
       }
-      if (!tile?.ready) continue;
-      basemapTiles.delete(key);
-      basemapTiles.set(key, tile);
-      const [x0, y0] = project(geoXY([tileLon(x), tileLat(y)]));
-      const [x1, y1] = project(geoXY([tileLon(x + 1), tileLat(y + 1)]));
-      const snap = value => Math.round(value * dpr) / dpr;
-      ctx.drawImage(tile.image, snap(x0), snap(y0), snap(x1) - snap(x0), snap(y1) - snap(y0));
-      painted = true;
+      if (tile?.ready) drawTile(zoomLevel, x, y, tile);
+      else drawFallback(x, y);
     }
   }
   ctx.restore();
-  while (basemapTiles.size > 96) basemapTiles.delete(basemapTiles.keys().next().value);
+  for (const [key, tile] of basemapTiles) {
+    if (basemapTiles.size <= 96) break;
+    if (!tile.pending) basemapTiles.delete(key);
+  }
   if (painted) $('basemapCredit').hidden = false;
 }

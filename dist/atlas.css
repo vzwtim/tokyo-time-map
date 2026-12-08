@@ -511,16 +511,14 @@ body {padding-bottom:var(--atlas-nav-h)}
 
 #basemapCredit, #coastlineCredit {
   position:absolute;
-  left:8px;
-  bottom:calc(var(--actual-sheet-height, 0px) + 6px);
+  left:5px;
+  bottom:calc(var(--actual-sheet-height, 0px) + 3px);
   z-index:2;
-  padding:2px 6px;
-  border-radius:4px;
-  background:#fffffff0;
-  color:#354449;
-  font-size:10px;
-  line-height:1.5;
+  background:transparent;
+  color:#59656b;
+  font-size:9px;
+  line-height:1.25;
 }
 
-#coastlineCredit {bottom:calc(var(--actual-sheet-height, 0px) + 25px)}
+#coastlineCredit {bottom:calc(var(--actual-sheet-height, 0px) + 15px)}
 #coastlineCredit a {color:inherit}

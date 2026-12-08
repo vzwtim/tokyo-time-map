@@ -105,7 +105,7 @@ function drawRegionalLines(projection){
 function visible(p,margin=50){return p[0]>-margin&&p[0]<W+margin&&p[1]>-margin&&p[1]<H+margin;}
 function requestDraw(){if(!frame)frame=requestAnimationFrame(draw);}
 let settledWorld, settledWorldRevision;
-function draw(now){frame=0;$('basemapCredit').hidden=true;$('coastlineCredit').hidden=true;advanceWheelZoom(now);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(mapView!=='rail'){if(typeof drawAtlasOverlay==='function')drawAtlasOverlay();return;}ctx.fillStyle='#f1efe7';ctx.fillRect(0,0,W,H);const ease=progress(now),scale=17*zoom,depth=viewDepth(now),projection=sceneProjection(now);
+function draw(now){frame=0;$('basemapCredit').hidden=true;$('coastlineCredit').hidden=true;advanceWheelZoom(now);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);if(mapView!=='rail'){if(typeof drawAtlasOverlay==='function')drawAtlasOverlay();return;}ctx.fillStyle='#fffefa';ctx.fillRect(0,0,W,H);const ease=progress(now),scale=17*zoom,depth=viewDepth(now),projection=sceneProjection(now);
  if (settledWorldRevision!==modelRevision) {
   settledWorld=points.map(p=>p.target);
   settledWorldRevision=modelRevision;
@@ -114,13 +114,13 @@ function draw(now){frame=0;$('basemapCredit').hidden=true;$('coastlineCredit').h
  lastScreen=world.map(p=>projection(p));
  if(rentLayer&&layerMode)rentLayer.prepare(stationIndex.map(i=>world[i]),modelRevision+':'+(animation?animation.start:'settled')+':'+walkCorrection,now,!!animation,walkCorrection);
  if(regionCoast.length){
-  ctx.fillStyle='#dbe7e4';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#e6eeef';ctx.fillRect(0,0,W,H);
   ctx.beginPath();
   for(const ids of regionCoast)appendPath(ids,true,zoom<.12?.85:0);
-  ctx.fillStyle='#f1efe7';ctx.fill();ctx.strokeStyle='#aabfb6';ctx.lineWidth=.9;ctx.stroke();
+  ctx.fillStyle='#fffefa';ctx.fill();ctx.strokeStyle='#aabfb6';ctx.lineWidth=.9;ctx.stroke();
  }
  // Geographic grid omitted: route and time rings provide orientation.
- if(!regionCoast.length){path(coast,true);ctx.fillStyle='#dbe7e4';ctx.fill();ctx.strokeStyle='#c7d8d2';ctx.lineWidth=.9;ctx.stroke();}
+ if(!regionCoast.length){path(coast,true);ctx.fillStyle='#e6eeef';ctx.fill();ctx.strokeStyle='#c7d8d2';ctx.lineWidth=.9;ctx.stroke();}
  for(const park of parks){path(park.ids,true);ctx.fillStyle='#dce3d4';ctx.fill();}
  for(const river of rivers){path(river.ids);ctx.strokeStyle='#c6dcd6';ctx.lineWidth=river.name==='荒川'?4:2.5;ctx.lineJoin='round';ctx.stroke();}
  if(mix===0&&ease===1&&depth===0&&typeof drawGeographicBasemap==='function') {
