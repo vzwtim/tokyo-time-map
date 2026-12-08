@@ -188,6 +188,7 @@ function drawAtlasOverlay() {
   }
   if (historic) {
     if (story) {
+      drawAncientRoadHistory(story,scale);
       if (typeof oldRoadData !== 'undefined' && oldRoadData) drawRoadHistoryNetwork(story,scale,oldRoadData,bounds);
     } else if(typeof drawRoadLines==='function')drawRoadLines(bounds,scale);
   }

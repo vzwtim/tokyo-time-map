@@ -7,10 +7,10 @@ const roadHistoryStories = [
     sites:[]
   },
   {
-    year:700, era:'古代', title:'東山道と神坂峠', center:[137.64,35.52], span:32,
-    text:'古代の官道は、美濃と信濃の境で標高約1,600mの神坂峠を越えた。702年の記事に出る岐蘇山道と峠の関係には解釈があり、この記事だけで木曽谷の経路を確定できない。近世の木曽路は馬籠・妻籠へ続き、山越えの位置の違いがわかる。',
-    sites:[['神坂峠',137.667,35.454],['馬籠宿（近世）',137.56604,35.52563],['妻籠宿（近世）',137.59569,35.57760]],
-    route:'R002', source:'https://online.bunka.go.jp/db/heritages/detail/138354'
+    year:700, era:'古代', title:'七道の駅路と東山道', center:[137.64,35.52], span:32,
+    text:'七道の官道が各地を結んだ。東山道は近江から美濃・信濃・上野・下野を経て陸奥へ向かう。神坂峠と群馬県太田市の駅路遺構が道筋を知る手がかりになる。点線は確認した地域や地点を結ぶ概略。',
+    sites:[['神坂峠',137.667,35.454],['太田・東山道駅路の調査地域',139.27,36.31]],
+    source:'ancient-road-sources.md'
   },
   {
     year:771, era:'771年', title:'武蔵の官道が東海道へ', center:[139.48,35.78], span:34,
@@ -138,6 +138,51 @@ const historyDeclines = {
   R002:{year:1893, bounds:[138.63,36.32,138.73,36.39]}
 };
 
+// Regional reference corridors, not surveyed centerlines. See ancient-road-sources.md.
+const ancientRoadCorridors = [
+  ['東山道', [[135.80,34.98],[136.09,35.00],[136.47,35.35],[136.53,35.38],[136.91,35.43],
+    [137.37,35.45],[137.667,35.454],[137.75,35.44],[137.82,35.52],[138.13,36.23],
+    [138.26,36.38],[138.56,36.37],[139.04,36.36],[139.27,36.31],[139.45,36.33],
+    [139.84,36.40],[140.21,37.12],[140.45,37.76],[140.82,38.18],[140.99,38.31]]],
+  ['東海道', [[135.80,34.98],[136.33,34.88],[136.56,34.87],[136.88,35.04],
+    [137.40,34.77],[138.39,34.98],[138.91,35.12],[139.08,35.22],[139.43,35.33]]],
+  ['北陸道', [[135.80,34.98],[136.07,35.15],[136.06,35.64],[136.20,36.07],
+    [136.65,36.55],[137.15,36.72],[137.85,37.04],[138.24,37.15]]],
+  ['山陰道', [[135.74,35.02],[135.56,35.02],[135.12,35.30],[134.80,35.51],
+    [134.23,35.50],[133.99,35.51],[133.11,35.43]]],
+  ['山陽道', [[135.74,34.32],[135.52,34.68],[135.16,34.69],[134.69,34.83],
+    [133.92,34.66],[133.36,34.49],[132.46,34.39],[131.47,34.17],[130.94,33.95]]],
+  ['南海道', [[135.74,34.32],[135.17,34.23],[134.55,34.07],[134.34,34.19],
+    [134.05,34.29],[133.64,34.12],[133.17,33.98]]],
+  ['西海道', [[130.94,33.95],[130.80,33.79],[130.53,33.51],[130.45,33.33],
+    [130.63,32.83],[130.66,32.49],[130.56,31.86]]]
+];
+
+function drawAncientRoadHistory(story, scale) {
+  if (story.year < 700 || story.year >= 1601) return;
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.setLineDash([6/scale,4/scale]);
+  const medieval = story.year >= 1192;
+  for (const [name, points] of ancientRoadCorridors) {
+    const highlighted = !medieval && name === '東山道';
+    ctx.strokeStyle = highlighted ? '#235d74' : '#66828d';
+    ctx.lineWidth = (highlighted ? 2.6 : 1.4)/scale;
+    ctx.globalAlpha = highlighted ? 1 : medieval ? .20 : .65;
+    ctx.beginPath();
+    atlasPath(ctx,points.map(geoXY));
+    ctx.stroke();
+  }
+  // The geometry is a schematic connection; the 771 change is administrative.
+  ctx.strokeStyle = story.year < 771 ? '#235d74' : '#857680';
+  ctx.globalAlpha = medieval ? .18 : story.year < 771 ? .9 : .45;
+  ctx.lineWidth = 1.8/scale;
+  ctx.beginPath();
+  atlasPath(ctx,[[139.14,36.26],[139.24,36.14],[139.48,35.79],[139.466,35.694],[139.479,35.668]].map(geoXY));
+  ctx.stroke();
+  ctx.restore();
+}
+
 function drawRoadHistoryNetwork(story, scale, roads, viewport) {
   const routes = new Set(historyRoutePhases.filter(([year])=>year<=story.year).flatMap(([,ids])=>ids));
   const introduced = new Set(historyRoutePhases.find(([year])=>year===story.year)?.[1]);
@@ -247,6 +292,11 @@ historySlider.oninput = () => showRoadHistory(Number(historySlider.value));
 $('roadHistoryClose').onclick = () => {closeRoadHistory(); historyOpen.focus();};
 
 function drawRoadHistorySites(project) {
+  if (activeRoadHistory.year >= 700 && activeRoadHistory.year < 1192) {
+    atlasDot(project(geoXY([138.25,36.42])), {
+      label:'東山道', color:'#235d74', radius:3.5, priority:true
+    });
+  }
   const sites = activeRoadHistory.sites;
   for (const [label, lon, lat] of sites) {
     atlasDot(project(geoXY([lon, lat])), {label, color:'#9a4835', radius:5, priority:true});
