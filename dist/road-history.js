@@ -1,0 +1,106 @@
+'use strict';
+
+const roadHistoryStories = [
+  {
+    era:'古代', title:'東山道と神坂峠', center:[137.64,35.52], span:32,
+    text:'古代の官道は、美濃と信濃の境で標高約1,600mの神坂峠を越えた。702年の記事に出る岐蘇山道と峠の関係には解釈があり、この記事だけで木曽谷の経路を確定できない。近世の木曽路は馬籠・妻籠へ続き、山越えの位置の違いがわかる。',
+    sites:[['神坂峠',137.667,35.454],['馬籠宿（近世）',137.56604,35.52563],['妻籠宿（近世）',137.59569,35.57760]],
+    route:'R002', source:'https://online.bunka.go.jp/db/heritages/detail/138354'
+  },
+  {
+    era:'771年', title:'武蔵の官道が東海道へ', center:[139.48,35.78], span:34,
+    text:'武蔵国府へ向かうため、東山道本線から南に分かれる支路が使われた。往復の不便を理由に771年、武蔵国は東海道に所属替えとなった。国分寺周辺で発掘された道路跡は、当時の支路を知る手がかりになる。',
+    sites:[['東山道武蔵路跡（国分寺）',139.466,35.694],['武蔵国府跡（府中）',139.479,35.668]],
+    source:'https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/004/239/explanatory_sheet.no.8.2025.pdf.pdf#page=1'
+  },
+  {
+    era:'886年', title:'鈴鹿峠に開かれた道', center:[136.34,34.90], span:27,
+    text:'伊勢と近江をつなぐ阿須波道は、『日本三代実録』に886年の開通が記される。近世には鈴鹿峠の東側に坂下宿が置かれ、峠へ向かう旅人を支えた。開通の記録と後世の宿場の発展を、同じ山越えの周辺で追える。',
+    sites:[['鈴鹿峠',136.334,34.881],['坂下宿（近世）',136.359,34.885]], route:'R001',
+    source:'https://www.city.kameyama.mie.jp/docs/2021033000056/file_contents/kyokasinnseityuu.pdf#page=87'
+  },
+  {
+    era:'鎌倉期', title:'鎌倉へ向かう上の道', center:[139.49,35.51], span:65,
+    text:'鎌倉を中心とする交通網では、町田・府中を経て上野や信濃方面へ延びる上の道が使われたとされる。武蔵国分尼寺跡付近には上道の名残とされる切通しが残る。古代の武蔵路と同じ地域を通るが、成立時期も交通の中心も異なる。',
+    sites:[['鎌倉',139.55,35.32],['府中',139.48,35.67],['伝鎌倉街道（国分寺）',139.461,35.696]],
+    source:'https://www.city.kokubunji.tokyo.jp/shisetsu/kouen/1005196/1004228.html'
+  },
+  {
+    era:'1602年', title:'木曽谷に宿場が連なる', center:[137.70,35.72], span:62,
+    text:'中山道では1602年に伝馬制が導入された。木曽谷の宿場は人や荷を次の宿へ継ぐ拠点となった。古代の神坂峠と、馬籠・妻籠・木曽福島を経る近世の幹線を見比べられる。',
+    sites:[['神坂峠（古代）',137.667,35.454],['馬籠宿',137.56604,35.52563],['妻籠宿',137.59569,35.57760],['福島宿',137.69,35.85]],
+    route:'R002', source:'https://www.mlit.go.jp/road/michi-re/3-3.htm'
+  },
+  {
+    era:'1618年', title:'箱根の山上に宿ができる', center:[139.07,35.19], span:27,
+    text:'東海道の伝馬制が始まったのは1601年。箱根宿は17年後に新設され、小田原宿と三島宿から住民が移された。山越えの途中に、継ぎ立てや宿泊を担う拠点が加わった。',
+    sites:[['小田原宿',139.16,35.25],['箱根宿',139.02635,35.19045],['三島宿',138.91,35.12]],
+    route:'R001', source:'https://www.ktr.mlit.go.jp/yokohama/tokaido/02_tokaido/04_qa/index2/a0219.htm'
+  },
+  {
+    era:'1647〜1867年', title:'例幣使が通った脇往還', center:[139.43,36.49], span:95,
+    text:'日光への例幣使の定例派遣は1647年から1867年まで続いた。使節は中山道の倉賀野で分岐し、楡木で日光道中と合流した。1867年は使節派遣の終了年で、道の利用が止まった年とは区別する。',
+    sites:[['倉賀野・分岐',139.04868,36.29635],['楡木・合流',139.75132,36.50634],['日光',139.60,36.75]],
+    route:'R303', source:'https://www.city.tochigi.lg.jp/uploaded/attachment/5701.pdf#page=1'
+  },
+  {
+    era:'1883年 → 1893年', title:'碓氷峠は新道から鉄道へ', center:[138.70,36.35], span:20,
+    text:'1883年に碓氷峠の新道が開通し、1893年には信越線が全通した。安中市が公開する『碓氷郡志』は、鉄道が通った後の旧道・新道の衰退を記している。短い期間に、人が峠を越える手段が二度変わった。',
+    sites:[['坂本宿',138.71773,36.34975],['軽井沢宿',138.63421,36.35721],['横川駅',138.737,36.337]],
+    route:'R002', source:'https://www.city.annaka.lg.jp/uploaded/attachment/7596.pdf#page=32'
+  },
+  {
+    era:'1884年', title:'大内宿から大川沿いの新道へ', center:[139.88,37.35], span:32,
+    text:'会津西街道は大内峠を越えて大内宿を通った。1884年に大川沿いの新日光街道が開通すると、大内宿は幹線の往来から外れて宿駅の機能を失った。大内宿と湯野上の位置を見比べると、新旧ルートの通る谷の違いが見える。',
+    sites:[['大内宿',139.8612,37.3339],['湯野上・新道側',139.895,37.303]],
+    route:'R222', source:'https://www.jstage.jst.go.jp/article/tga/74/1/74_1/_pdf#page=3'
+  }
+];
+
+const historyPanel = $('roadHistoryPanel');
+const historyOpen = $('roadHistoryOpen');
+const historySelect = $('roadHistorySelect');
+let activeRoadHistory = null;
+
+for (const [index, entry] of roadHistoryStories.entries()) {
+  historySelect.add(new Option(entry.era + ' · ' + entry.title, index));
+}
+
+function showRoadHistory(index) {
+  const entry = roadHistoryStories[index];
+  activeRoadHistory = entry;
+  historyPanel.hidden = false;
+  historyOpen.setAttribute('aria-expanded', 'true');
+  historySelect.value = index;
+  $('roadHistoryText').textContent = entry.text;
+  $('roadHistorySource').href = entry.source;
+  $('roadHistoryPrevious').disabled = index === 0;
+  $('roadHistoryNext').disabled = index === roadHistoryStories.length - 1;
+  zoom = Math.min(2, Math.max(.06, Math.min(W, H) / (17 * entry.span)));
+  centerAtlasPoint(geoXY(entry.center));
+}
+
+function closeRoadHistory() {
+  if (!activeRoadHistory) return;
+  activeRoadHistory = null;
+  historyPanel.hidden = true;
+  historyOpen.setAttribute('aria-expanded', 'false');
+  requestDraw();
+}
+
+historyOpen.onclick = () => activeRoadHistory ? closeRoadHistory() : showRoadHistory(Number(historySelect.value));
+$('roadQuery').addEventListener('focus', closeRoadHistory);
+$('roadOrigin').addEventListener('click', closeRoadHistory);
+$('roadWalk').addEventListener('click', closeRoadHistory);
+$('roadHorse').addEventListener('click', closeRoadHistory);
+$('roadCycling').addEventListener('click', closeRoadHistory);
+historySelect.onchange = () => showRoadHistory(Number(historySelect.value));
+$('roadHistoryPrevious').onclick = () => showRoadHistory(Number(historySelect.value) - 1);
+$('roadHistoryNext').onclick = () => showRoadHistory(Number(historySelect.value) + 1);
+$('roadHistoryClose').onclick = () => {closeRoadHistory(); historyOpen.focus();};
+
+function drawRoadHistorySites(project) {
+  for (const [label, lon, lat] of activeRoadHistory.sites) {
+    atlasDot(project(geoXY([lon, lat])), {label, color:'#9a4835', radius:5, priority:true});
+  }
+}
