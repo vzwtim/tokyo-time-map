@@ -188,11 +188,11 @@ function drawAtlasOverlay() {
   }
   if (historic) {
     if (story) {
-      drawAncientRoadHistory(story,scale);
       if (typeof oldRoadData !== 'undefined' && oldRoadData) drawRoadHistoryNetwork(story,scale,oldRoadData,bounds);
+      drawAncientRoadHistory(story,scale,oldRoadData);
     } else {
-      if (ancientRoadOverlayVisible()) drawAncientRoadHistory({year:757},scale);
       if (typeof drawRoadLines==='function') drawRoadLines(bounds,scale);
+      if (ancientRoadOverlayVisible()) drawAncientRoadHistory({year:927},scale,oldRoadData);
     }
   }
   else {
@@ -206,6 +206,7 @@ function drawAtlasOverlay() {
     } else if(typeof drawRoadStops==='function'){
       drawRoadStops(bounds,project);
       if (ancientRoadOverlayVisible()) {
+        if (zoom >= 3/17) drawAncientDetailSites(project,927);
         if (zoom >= .13) drawAncientGovernmentSites(927,project);
         else drawAncientRoadOverviewLabels(project);
       }
