@@ -79,12 +79,12 @@ function retainAtlasCamera(from, to) {
 function renderAtlasView(view, moveFocus = false) {
   if(view==='rail'&&!railModelReady)updateModel(false);
   if (view !== mapView) {
+    if (mapView === 'roads' && typeof closeRoadHistory === 'function') closeRoadHistory();
     finishActiveSheetMotion();
     retainAtlasCamera(mapView, view);
   }
   if (!$('stationPlanner').hidden) closePlanner();
   mapView = view;
-  if (view !== 'roads' && typeof closeRoadHistory === 'function') closeRoadHistory();
   if(view!=='roads'&&typeof closeRoadVideo==='function'){closeRoadVideo();$('roadVideoCards').hidden=true;}
   $('railView').dataset.view = view;
   $('rentDock').hidden = view !== 'rail';
@@ -152,10 +152,16 @@ function drawAtlasOverlay() {
   const geographic=getGeographicPaths(mapView!=='roads');
   if (typeof DecompressionStream === 'function') loadAtlasCoastline();
   const {water, green}=geographic;
-  const land = coastlinePaths?.modern ?? geographic.land;
+  const historic = mapView === 'roads';
+  const story = historic && typeof activeRoadHistory !== 'undefined' && activeRoadHistory;
+  if (story && coastlinePaths && coastlinePaths.year !== story.year) {
+    coastlinePaths.year = story.year;
+    coastlinePaths.historical = story.year >= 2025 ? coastlinePaths.modern
+      : coastAtYear(coastlinePaths.base, coastlinePaths.reclaimed, story.year);
+  }
+  const land = (story ? coastlinePaths?.historical : coastlinePaths?.modern) ?? geographic.land;
   atlasHits = [];
   atlasLabels = [];
-  const historic = mapView === 'roads';
   ctx.fillStyle = historic ? '#d4e2e4' : '#e6eeef';ctx.fillRect(0,0,W,H);
   ctx.save();
   ctx.transform(scale,0,0,scale,dx,dy);
@@ -172,18 +178,17 @@ function drawAtlasOverlay() {
   ctx.restore();
   ctx.save();
   ctx.setTransform(pixelTransform);
-  if (historic && coastlinePaths && scale >= 2) {
+  if (historic && coastlinePaths && (scale >= 2 || story)) {
     ctx.fillStyle = '#e6e0d3';
-    for (const area of coastlinePaths.reclaimed) ctx.fill(area.path,'evenodd');
+    for (const area of coastlinePaths.reclaimed) {
+      if (!story || story.year >= 2025 || (area.endYear !== null && story.year >= area.endYear)) {
+        ctx.fill(area.path,'evenodd');
+      }
+    }
   }
-  const story = historic && typeof activeRoadHistory !== 'undefined' && activeRoadHistory;
   if (historic) {
     if (story) {
-      const road = typeof oldRoadData !== 'undefined' && oldRoadData?.find(item => item.id === story.route);
-      if (road) {
-        ctx.strokeStyle = '#a8785d';ctx.lineWidth = 1.6/scale;
-        ctx.setLineDash([5/scale, 3/scale]);ctx.stroke(road.shape);
-      }
+      if (typeof oldRoadData !== 'undefined' && oldRoadData) drawRoadHistoryNetwork(story,scale,oldRoadData);
     } else if(typeof drawRoadLines==='function')drawRoadLines(bounds,scale);
   }
   else {

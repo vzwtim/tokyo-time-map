@@ -44,6 +44,11 @@ const roadHistoryStories = [
     route:'R303', source:'https://www.city.tochigi.lg.jp/uploaded/attachment/5701.pdf#page=1'
   },
   {
+    year:1806, era:'江戸後期', title:'全国の幹線と地方街道',
+    text:'五街道に、奥羽・北陸・山陽・九州などの地方街道を重ねた。各線は近世の参考位置で、同じ年に同じ交通量があったことを示すものではない。',
+    sites:[], source:'https://codh.rois.ac.jp/historical-gis/edo-road/'
+  },
+  {
     year:1883, era:'1883年', title:'碓氷峠に新道が開通', center:[138.70,36.35], span:20,
     text:'1883年に碓氷峠の新道が開通した。旧中山道が越えた坂本から軽井沢へ、新しい道路が通じた。次に鉄道が開通すると、峠を越える交通は再び変わる。',
     sites:[['坂本宿',138.71773,36.34975],['軽井沢宿',138.63421,36.35721],['横川駅',138.737,36.337]],
@@ -60,7 +65,18 @@ const roadHistoryStories = [
     text:'1893年に信越線が全通した。安中市が公開する『碓氷郡志』は、鉄道開通後に旧道・新道の往来が減ったことを記している。横川駅と旧中山道の坂本宿を見比べると、交通の拠点が移った場所がわかる。',
     sites:[['横川駅',138.737,36.337],['坂本宿',138.71773,36.34975],['軽井沢宿',138.63421,36.35721]],
     route:'R002', source:'https://www.city.annaka.lg.jp/uploaded/attachment/7596.pdf#page=32'
-  }
+  },
+  ...[
+    [1974,'若洲の埋立期間が終了','若洲',139.83315,35.62303],
+    [1986,'中央防波堤内側の埋立期間が終了','中央防波堤内側',139.80168,35.60269],
+    [2025,'現在の東京湾岸','中央防波堤外側',139.81162,35.59288]
+  ].map(([year,title,label,lon,lat])=>({
+    year, era:year+'年', title, center:[139.81,35.61], span:12,
+    text:'東京湾の資料確認済み3区域を切り替える。他の海岸線は現在の参考形状。整備途中の輪郭は表示していない。',
+    sites:[[label,lon,lat]],
+    source:'https://www.kankyo.metro.tokyo.lg.jp/inquiry/faq/resource/chubou/rekishi/answer_01_04/'
+  }))
+
 ];
 
 const historyPanel = $('roadHistoryPanel');
@@ -69,6 +85,39 @@ const historySlider = $('roadHistorySlider');
 const historyYear = $('roadHistoryYear');
 const historyTitle = $('roadHistoryTitle');
 let activeRoadHistory = null;
+let historyCamera = null;
+
+const historyRoutePhases = [
+  [1602,['R001','R002']],
+  [1618,['R003']],
+  [1647,['R004','R005','R303']],
+  [1806,['R200','R201','R400','R503','R600','R700','R701','R810','R816','R900','R901','R222','R312']]
+];
+
+function drawRoadHistoryNetwork(story, scale, roads) {
+  const routes = new Set(historyRoutePhases.filter(([year])=>year<=story.year).flatMap(([,ids])=>ids));
+  ctx.lineWidth = 1.4/scale;
+  for (const road of roads) {
+    if (!routes.has(road.id)) continue;
+    const selected = story.route === road.id;
+    ctx.strokeStyle = selected ? '#994b33' : '#8e796a';
+    ctx.globalAlpha = selected ? 1 : .58;
+    ctx.stroke(road.shape);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function showNationalRoadHistory() {
+  zoom = Math.min(W / (26*90.4), H / (22*111.195)) / 17;
+  centerAtlasPoint(geoXY([137,35.5]));
+}
+
+function focusRoadHistoryStory() {
+  const {center, span} = activeRoadHistory;
+  if (!center) return;
+  zoom = Math.min(2, Math.max(.06, Math.min(W, H) / (17 * span)));
+  centerAtlasPoint(geoXY(center));
+}
 
 historySlider.max = roadHistoryStories.length - 1;
 
@@ -77,19 +126,27 @@ function showRoadHistory(index) {
   historyYear.textContent = entry.era;
   historySlider.setAttribute('aria-valuetext', entry.era + ' ' + entry.title);
   if (activeRoadHistory === entry) return;
+  const opening = !activeRoadHistory;
+  if (opening) historyCamera = {zoom, pan:[...pan]};
   activeRoadHistory = entry;
   historyPanel.hidden = false;
   historyOpen.setAttribute('aria-expanded', 'true');
   historyTitle.textContent = entry.title;
   $('roadHistoryText').textContent = entry.text;
   $('roadHistorySource').href = entry.source;
-  zoom = Math.min(2, Math.max(.06, Math.min(W, H) / (17 * entry.span)));
-  centerAtlasPoint(geoXY(entry.center));
+  $('roadHistoryFocus').disabled = !entry.center;
+  if (opening) showNationalRoadHistory();
+  else requestDraw();
 }
 
 function closeRoadHistory() {
   if (!activeRoadHistory) return;
   activeRoadHistory = null;
+  if (mapView === 'roads' && historyCamera) {
+    ({zoom, pan} = historyCamera);
+    wheelZoom = null;
+  }
+  historyCamera = null;
   historyPanel.hidden = true;
   historyOpen.setAttribute('aria-expanded', 'false');
   requestDraw();
@@ -101,11 +158,14 @@ $('roadOrigin').addEventListener('click', closeRoadHistory);
 $('roadWalk').addEventListener('click', closeRoadHistory);
 $('roadHorse').addEventListener('click', closeRoadHistory);
 $('roadCycling').addEventListener('click', closeRoadHistory);
+$('roadHistoryFocus').onclick = focusRoadHistoryStory;
+$('roadHistoryNation').onclick = showNationalRoadHistory;
 historySlider.oninput = () => showRoadHistory(Number(historySlider.value));
 $('roadHistoryClose').onclick = () => {closeRoadHistory(); historyOpen.focus();};
 
 function drawRoadHistorySites(project) {
-  for (const [label, lon, lat] of activeRoadHistory.sites) {
+  const sites = activeRoadHistory.sites;
+  for (const [label, lon, lat] of sites) {
     atlasDot(project(geoXY([lon, lat])), {label, color:'#9a4835', radius:5, priority:true});
   }
 }

@@ -2,12 +2,25 @@
 
 const basemapTiles = new Map();
 let basemapPending = 0;
+let basemapCamera = '';
+let basemapIdle = false;
+let basemapIdleTimer;
 
 function drawGeographicBasemap(project, pixelsPerKm, emphasis = .17) {
-  const zoomLevel = Math.max(5, Math.min(9, Math.floor(Math.log2(360 * KM_LON * pixelsPerKm / 256))));
-
-  const tiles = 2 ** zoomLevel;
   const [left, top] = project([0, 0]);
+  const camera = [left, top, pixelsPerKm, W, H].join(':');
+  if (camera !== basemapCamera) {
+    basemapCamera = camera;
+    basemapIdle = false;
+    clearTimeout(basemapIdleTimer);
+    basemapIdleTimer = setTimeout(() => {
+      basemapIdle = true;
+      requestDraw();
+    }, 220);
+  }
+  const nativeZoom = Math.floor(Math.log2(360 * KM_LON * pixelsPerKm / 256));
+  const zoomLevel = Math.max(5, Math.min(basemapIdle ? 11 : 9, nativeZoom));
+  const tiles = 2 ** zoomLevel;
   const lonAt = x => 139.7 + (x - left) / (pixelsPerKm * KM_LON);
   const latAt = y => 35.69 - (y - top) / (pixelsPerKm * KM_LAT);
   const tileX = lon => (lon + 180) / 360 * tiles;
