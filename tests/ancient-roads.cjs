@@ -71,3 +71,17 @@ const evidence = JSON.parse(fs.readFileSync(dist('ancient-road-audit.json'), 'ut
 assert.ok(evidence.some(row => row.method === 'source_alignment' && row.route === '山陰道' && row.source));
 assert.ok(evidence.filter(row => row.method === 'alternative').every(row => row.source));
 console.log('PASS: ancient-road connectivity, alternate routes, survey-based styling, and dated route changes.');
+const audit = JSON.parse(fs.readFileSync(dist('ancient-road-audit.json'), 'utf8'));
+const yama = audit.siteAudit.sites.find(site => site.name.includes('飯坂'));
+assert.equal(audit.siteAudit.year,927);
+assert.equal(yama.nearestLine,'山陽道');
+assert.ok(yama.distanceMeters > 0 && yama.distanceMeters < 200);
+assert.ok(audit.segments.some(row => row.method === 'source_alignment' && row.basis?.includes('八反坪')));
+assert.ok(audit.segments.some(row => row.method === 'source_alignment' && row.basis?.includes('飯坂')));
+vm.runInContext(`
+  const earlyYama = ancientRoadSites.find(r => r[0].includes('八反坪'));
+  const lateYama = ancientRoadSites.find(r => r[0].includes('飯坂'));
+  assert.equal(earlyYama[4],lateYama[3]);
+  assert.ok(!samePoint(earlyYama[1],lateYama[1]));
+  assert.equal(ancientRoadSites.find(r => r[0] === '店屋駅家')[3],771);
+`, context);
