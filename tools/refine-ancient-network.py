@@ -308,13 +308,18 @@ def protected_edges(rows,rules):
         {"route":"東海道","year":886,"points":[[136.33083,34.90805],[136.35671,34.887357]]},
     ])
     documented = {}
-    for corridor in rules["documentedCorridors"]:
-        route = corridor["route"]
-        year = corridor["year"]
-        for row,(name,_,start,_,points) in enumerate(rows):
-            if (name,start)==(route,year):
+    for group, method in (("documentedCorridors", "documented_overlap"),
+                          ("sourceCorridors", "source_alignment")):
+        for corridor in rules[group]:
+            for row,(name,_,start,_,points) in enumerate(rows):
+                if (name,start)!=(corridor["route"],corridor["year"]):
+                    continue
+                if corridor["from"] not in points or corridor["to"] not in points:
+                    continue
                 first,last = points.index(corridor["from"]),points.index(corridor["to"])
-                documented.update({(row,i):corridor for i in range(first,last)})
+                if first >= last:
+                    raise ValueError(f"Reversed source corridor: {corridor}")
+                documented.update({(row,i):(method,corridor) for i in range(first,last)})
     for limits in local:
         for row, (name, _, year, _, points) in enumerate(rows):
             if name != limits["route"] or year != limits["year"]:
@@ -340,9 +345,10 @@ def refine(rows, terrain, rules):
     fixed,documented = protected_edges(rows,rules)
     output, report = [], []
     for row,(name,kind,start,fade,points) in enumerate(rows):
-        if kind=="water":
+        route_source = rules["routeSources"].get(name,{})
+        if kind in ("water","alternative","corridor"):
             output.append([name,kind,start,fade,points])
-            report.append({"route":name,"start":start,"from":points[0],"to":points[-1],"method":"water"})
+            report.append({"route":name,"start":start,"from":points[0],"to":points[-1],"method":kind,**route_source})
             continue
         pixels = as_pixels(points)
         roads = [road for road_id in rules["roads"].get(name,[])
@@ -352,7 +358,8 @@ def refine(rows, terrain, rules):
             shared = None
             corridor = documented.get((row,index))
             if corridor:
-                path,method = [a,b],"documented_overlap"
+                method,details = corridor
+                path = [a,b]
             elif (row,index) in fixed:
                 path,method = [a,b],"local_source"
             else:
@@ -372,7 +379,7 @@ def refine(rows, terrain, rules):
             if shared is None:
                 coords = rounded(path)
                 coords[0],coords[-1] = points[index],points[index+1]
-                label = {"unresolved":"uncertain","documented_overlap":"overlap"}.get(method,"inferred")
+                label = {"unresolved":"uncertain","documented_overlap":"overlap","source_alignment":"source"}.get(method,"inferred")
                 emit(label,coords)
             else:
                 positions = rounded(shared)
@@ -381,9 +388,9 @@ def refine(rows, terrain, rules):
                 emit("inferred",[positions[-1],points[index+1]] if positions[-1]!=points[index+1] else [])
                 method = "overlap_candidate"
             evidence = {"route":name,"start":start,"from":points[index],"to":points[index+1],
-                        "method":method}
+                        "method":method,**route_source}
             if corridor:
-                evidence.update(laterRoad=corridor["laterRoad"],source=corridor["source"])
+                evidence.update({k:details[k] for k in ("laterRoad","source","basis") if k in details})
             if shared is not None:
                 evidence["laterRoad"] = road_name
                 evidence["overlap"] = [positions[0],positions[-1]]

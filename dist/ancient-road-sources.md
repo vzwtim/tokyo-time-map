@@ -117,3 +117,17 @@
 | 山陽道 | 印南野は長坂寺遺跡と福里の古代路、加古川側の駅家推定地を手掛かりに、台地を直線的に通る西国街道の一部を共用候補とした。長門の小月・王喜周辺は干潟側から陸側に引き直した。[兵庫県古代官道関連遺跡調査報告書 第25図](https://sitereports.nabunken.go.jp/20186)・[明石市「古代山陽道（福里地点）」](https://www.city.akashi.lg.jp/bunka/b_shinkou_ka/kanko-bunka/bunkazai/kodaisanyoudouhukusato.html) |
 | 南海道 | 伊予東部は余木崎の海岸道・山田井沿いの山越道の両説を踏まえ、川之江・三島・寒川周辺を陸上でつないだ。讃岐国府周辺の近世街道への自動照合は除外。[愛媛県史「伊予の古道」](https://www.i-manabi.jp/system/regionals/regionals/ecode:2/49/view/6506)・[香川県埋蔵文化財センター研究紀要](https://sitereports.nabunken.go.jp/100000) |
 | 西海道 | 水城の西門・東門前には、市道に踏襲された別々の直線官道がある。大宰府近傍の長崎街道・薩摩街道への自動照合は除外した。肥前路の直線的な地割の痕跡も近世の宿場順からは独立して扱った。[太宰府市「官道」](https://www.dazaifu-japan-heritage.jp/bunkazai/detail.php?cId=332)・[木下良「近年における古代道研究の成果と課題」](https://www.jstage.jst.go.jp/article/jjhg1948/40/4/40_4_336/_pdf/-char/ja) |
+
+## 発掘図で位置を絞った区間と経路の変遷
+
+紫は調査図・遺構の位置や方位から道筋を絞った近似線。線の端点が発掘範囲を示すわけではなく、遺構前後の接続は推定を含む。
+
+| 区間 | この版の根拠と精度 |
+| --- | --- |
+| 東海道・相模―上総／武蔵―下総 | 神奈川県の遺跡展図録と港区史を参照し、771年以前の浦賀水道の渡海と、771年以降の武蔵経由を年代で切り替えた。走水・富津は両岸の接続を示す代表点で、古代の船着場には諸説がある。[神奈川県「古代交通のネットワーク」](https://www.pref.kanagawa.jp/documents/95200/hp-r5-isekiten-zuroku.pdf#page=18)・[港区史](https://adeac.jp/minato-city/texthtml/d110010/mp100010-110010/ht001140) |
+| 東海道・曲金北 | 全国遺跡報告総覧の代表座標と、側溝に平行する北から東へ約51度の方位を別の発掘報告から照合した。中心の位置と方向を示す短い近似線。[曲金北遺跡](https://sitereports.nabunken.go.jp/13245)・[上土遺跡・岳美遺跡 第96図](https://sitereports.nabunken.go.jp/21643) |
+| 東山道・武蔵路 | 所沢市立南陵中学校校庭の東の上遺跡から国分寺へ、代表点を通る直線軸を採用した。府中の国府中心への接続と、所沢より北側の線は推定。[所沢市「東の上遺跡」](https://www.city.tokorozawa.saitama.jp/iitokoro/enjoy/bunkakyoyo/bunkazai/shishiteibunkazai/siseki/bunzai_20100416165910041.html)・[東山道武蔵路発掘調査概報](https://sitereports.nabunken.go.jp/48232) |
+| 東山道・碓氷越え | 入山道説と碓氷峠旧道説を研究図の借宿―横川区間から概略転記し、同じ線種で表示した。位置は図と地形・遺跡を照合した概略で、どちらが古代に使われたかは未確定。入山峠遺跡の座標は国立情報学研究所CODH作成「日本歴史地名大系」（doi:10.20676/00000456、CC BY 4.0）。[中田輝男「古代東山道の碓氷峠における経路選択」図1](https://www.jstage.jst.go.jp/article/ejgeo/21/1/21_56/_article/-char/ja/)・[入山峠遺跡](https://geoshape.ex.nii.ac.jp/nrct-poi/resource/20/200000039000.html) |
+| 北陸道・観法寺 | 金沢市の観法寺遺跡で幅約8m、長さ約100mの道路遺構が検出されている。総覧の代表点に合わせて周辺の経路を西へ補正した。紫線は遺跡へ接続する近似で、延長を考古学的に確定したものではない。[観法寺遺跡](https://sitereports.nabunken.go.jp/91097) |
+| 山陰道・青谷 | 調査図を地形図と照合し、養郷―青谷横木―善田―青谷上寺地の曲がり方を概略転記した。遺跡間も含む図示の復元線なので全区間が発掘済みという扱いにはしていない。[鳥取県・発掘調査成果発表資料 図「遺跡位置図」](https://www.pref.tottori.lg.jp/secure/1240030/%E6%88%90%E6%9E%9C%E7%99%BA%E8%A1%A8%E4%BC%9A%E9%85%8D%E5%B8%83%E8%B3%87%E6%96%99%EF%BC%8820%E6%97%A5%EF%BC%89.pdf#page=3) |
+| 南海道・土佐への三期 | 711年ごろの伊予・宇和島方面・幡多経由は、具体的な陸海の区別を含めて不明なため方面の参考線。718年からは阿波からの海岸回り。796〜797年の延暦新道は大岡・山背・笹ヶ峰・丹治川・吾椅方面を経る北山越えとして描いた。細部は推定。797年を駅制切り替えの目安に採用。[四国横断自動車道建設に伴う埋蔵文化財・史跡分布調査](https://sitereports.nabunken.go.jp/10535)・[愛媛県生涯学習センター「土佐北街道」](https://i-manabi.jp/system/regionals/regionals/ecode:1/3/view/542) |
