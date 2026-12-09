@@ -27,21 +27,36 @@ const roadHistoryStories = [
     source:'ancient-road-sources.md'
   },
   {
+    year:711, era:'711年ごろ', title:'土佐へは伊予・幡多を経由', center:[133.13,33.61], span:245,
+    text:'土佐へは讃岐から伊予に入り、宇和島方面と幡多を経由したとされる。点線は経由方面の目安。個々の陸路・水路は未確定。',
+    sites:[], source:'https://sitereports.nabunken.go.jp/10535'
+  },
+  {
+    year:718, era:'718年', title:'阿波から土佐へ、養老新道', center:[134.12,33.75], span:175,
+    text:'伊予回りの長い経路に代わり、阿波から太平洋側を経て土佐に入る官道が開かれた。地点を結ぶ線は推定。',
+    sites:[], source:'https://sitereports.nabunken.go.jp/10535'
+  },
+  {
     year:757, era:'8世紀中ごろ', title:'五畿内と七道、駅家と国府',
     center:[135.63,34.65], span:95,
     text:'山城・大和・河内・和泉・摂津が五畿内。七道には公用の使者に馬を供給する駅家があり、各国の行政拠点には国府が置かれた。江戸の宿場とは役割も時代も異なる。',
     sites:[], source:'ancient-road-sources.md'
   },
   {
-    year:771, era:'771年', title:'武蔵の官道が東海道へ', center:[139.48,35.78], span:34,
-    text:'武蔵国府へ向かうため、東山道本線から南に分かれる支路が使われた。往復の不便を理由に771年、武蔵国は東海道に所属替えとなった。国分寺周辺で発掘された道路跡は、当時の支路を知る手がかりになる。',
+    year:771, era:'771年', title:'武蔵の官道が東海道へ', center:[139.75,35.55], span:155,
+    text:'東海道は相模から走水で海を渡り、上総へ通じていた。771年に武蔵国が東海道へ移り、相模から武蔵・下総を経由する道筋が主要経路になった。渡海地点と陸路の詳細は推定。',
     sites:[['東山道武蔵路跡（国分寺）',139.469342,35.697736],['武蔵国府跡（府中）',139.479,35.668]],
-    source:'https://www.city.kokubunji.tokyo.jp/_res/projects/default_project/_page_/001/004/239/explanatory_sheet.no.8.2025.pdf.pdf#page=1'
+    source:'https://www.pref.kanagawa.jp/documents/95200/hp-r5-isekiten-zuroku.pdf#page=18'
   },
   {
     year:794, era:'794年', title:'平安京への遷都', center:[135.75,34.94], span:75,
     text:'都が平安京に移る。羅城門から伸びる山陰道・山陽道・東山道の京都側を描き分け、平城京側の接続は薄く残す。',
     sites:[], source:'ancient-road-sources.md'
+  },
+  {
+    year:797, era:'796〜797年', title:'四国山地を越える延暦新道', center:[133.62,33.80], span:92,
+    text:'伊予の大岡駅から山背駅・笹ヶ峰を越えて土佐国府へ向かう北山越えが整えられた。796年に開通とする資料と797年の駅制改定を挙げる資料があり、地図は797年を切り替えの目安とした。',
+    sites:[], source:'https://i-manabi.jp/system/regionals/regionals/ecode:1/3/view/542'
   },
   {
     year:803, era:'803年', title:'陸奥の駅路を志波城へ', center:[140.98,39.03], span:135,
@@ -235,6 +250,7 @@ const kinaiProvinceLabels = [
 const projectedAncientSites = ancientRoadSites.map(([name,location,kind,start,end]) =>
   ({name,point:geoXY(location),kind,start,end}));
 const ancientNetworkCache = new WeakMap();
+const ancientSectionColors = {overlap:'#24675e',source:'#624574',alternative:'#516b88'};
 let ancientReferencePaths;
 
 function createAncientNetworkPaths(roads) {
@@ -289,11 +305,12 @@ function drawAncientRoadHistory(story, scale, roads, viewport) {
     if (right < viewport[0] || left > viewport[2] || bottom < viewport[1] || top > viewport[3]) continue;
     const faded = story.year >= (section.fade ?? 1192);
     const water = section.kind === 'water';
-    const unresolved = section.kind === 'uncertain';
-    ctx.strokeStyle = section.kind === 'overlap' ? '#24675e' : '#385c70';
-    ctx.lineWidth = (section.branch ? 1 : section.width)/scale;
-    ctx.globalAlpha = faded ? .24 : water || unresolved ? .46 : section.branch ? .55 : .82;
-    ctx.setLineDash(water ? [2/scale,3/scale] : unresolved ? [1/scale,3/scale] : []);
+    const uncertain = section.kind === 'uncertain' || section.kind === 'corridor' || section.kind === 'alternative';
+    const source = section.kind === 'source';
+    ctx.strokeStyle = ancientSectionColors[section.kind] ?? '#385c70';
+    ctx.lineWidth = (source ? 1.65 : section.branch ? 1 : section.width)/scale;
+    ctx.globalAlpha = faded ? .24 : water || uncertain ? .55 : source ? .93 : section.branch ? .64 : .82;
+    ctx.setLineDash(water ? [2/scale,3/scale] : uncertain ? [4/scale,4/scale] : []);
     ctx.stroke(section.path);
     if (section.sharedPath) {
       ctx.strokeStyle = '#24675e';
