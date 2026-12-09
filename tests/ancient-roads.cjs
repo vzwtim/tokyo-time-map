@@ -17,7 +17,7 @@ const context = vm.createContext({
     }
   }
 });
-for (const file of ['ancient-road-network.js', 'ancient-road-refined.js']) {
+for (const file of ['ancient-road-network.js', 'ancient-road-refined.js', 'ancient-road-index.js']) {
   vm.runInContext(fs.readFileSync(dist(file), 'utf8'), context);
 }
 const history = fs.readFileSync(dist('road-history.js'), 'utf8');
@@ -85,3 +85,38 @@ vm.runInContext(`
   assert.ok(!samePoint(earlyYama[1],lateYama[1]));
   assert.equal(ancientRoadSites.find(r => r[0] === '店屋駅家')[3],771);
 `, context);
+
+vm.runInContext(`
+  const sourceGroupCounts = {
+    畿内:[10,15], 東海道:[10,73], 東山道:[7,24], 北陸道:[7,7],
+    山陰道:[5,11], 山陽道:[2,14], 南海道:[2,6], 西海道:[10,12]
+  };
+  assert.equal(ancientIndexRoutes.length,53);
+  assert.equal(ancientIndexSites.length,162);
+  for (const [group,[routes,sites]] of Object.entries(sourceGroupCounts)) {
+    assert.equal(ancientIndexRoutes.filter(row => row[0] === group).length,routes);
+    assert.equal(ancientIndexSites.filter(row => row[0] === group).length,sites);
+    assert.ok(ancientIndexSources[group]);
+  }
+  for (const [,title,names] of ancientIndexRoutes) {
+    for (const name of names) assert.ok(byRoute(name).length,title);
+  }
+  for (const [,title,names] of ancientIndexSites) {
+    for (const name of names) assert.equal(ancientRoadSites.filter(site => site[0] === name).length,1,title);
+  }
+  for (const family of ['河曲駅家','坂本駅家','野磨駅家']) {
+    const [a,b] = ancientRoadSites.filter(site => site[0].startsWith(family));
+    assert.ok(!samePoint(a[1],b[1]));
+  }
+  const suzaku = byRoute('下ツ道')[0];
+  const suzakuMarker = ancientRoadSites.find(site => site[0] === '平城京朱雀門');
+  assert.ok(samePoint(suzaku[4][0],suzakuMarker[1]));
+  const route = byRoute('越後出羽路')[0];
+  show(927);
+  assert.equal(strokeFor(route).dash.length,2);
+  highlightedAncientRoutes.add('越後出羽路');
+  show(927);
+  assert.equal(strokeFor(route).alpha,1);
+  highlightedAncientRoutes.clear();
+`, context);
+console.log('PASS: 53 listed roads and 162 site references resolve, with duplicate names distinguished.');

@@ -565,3 +565,31 @@ body {padding-bottom:var(--atlas-nav-h)}
   border-bottom:2px dashed #477b91;
   background:#eef6f8;
 }
+
+.ancient-index-dialog {
+  width:min(27rem, calc(100% - 2rem));
+  box-sizing:border-box;
+  padding:1rem;
+  border:1px solid #c8d5d9;
+  border-radius:12px;
+  background:#fcfcf8;
+  color:#213f50;
+}
+.ancient-index-dialog::backdrop {background:#203f4e55}
+.ancient-index-dialog form {display:grid;gap:.75rem}
+.ancient-index-dialog header,
+.ancient-index-footer {display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.ancient-index-dialog h2 {font-size:1.05rem;margin:0}
+.ancient-index-dialog label {display:grid;gap:.25rem;font-size:.875rem}
+.ancient-index-dialog button,
+.ancient-index-dialog select {
+  min-height:2.5rem;
+  min-width:0;
+  padding:0 .6rem;
+  border:1px solid #b0c4cb;
+  border-radius:6px;
+  background:white;
+  color:inherit;
+  font:inherit;
+}
+#ancientIndexFocus:enabled {background:#28556c;color:white}

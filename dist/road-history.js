@@ -252,6 +252,8 @@ const projectedAncientSites = ancientRoadSites.map(([name,location,kind,start,en
 const ancientNetworkCache = new WeakMap();
 const ancientSectionColors = {overlap:'#24675e',source:'#624574',alternative:'#516b88'};
 let ancientReferencePaths;
+let highlightedAncientRoutes = new Set();
+let highlightedAncientSites = new Set();
 
 function createAncientNetworkPaths(roads) {
   return ancientRefinedSections.map(([name,kind,start,fade,coordinates]) => {
@@ -272,7 +274,7 @@ function createAncientNetworkPaths(roads) {
     const xs = points.map(point => point[0]);
     const ys = points.map(point => point[1]);
     return {
-      path,sharedPath,kind,start,fade,branch:name.includes('・'),
+      name,path,sharedPath,kind,start,fade,branch:name.includes('・'),
       width:name.startsWith('山陽道') ? 1.55 : 1.2,
       bounds:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
     };
@@ -291,7 +293,7 @@ function drawAncientRoadHistory(story, scale, roads, viewport) {
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.strokeStyle = '#385c70';
-  if (story.year < 700) {
+  if (story.year < 700 && !getAncientNetworkPaths(roads).some(section => section.start <= story.year)) {
     ctx.beginPath();
     ctx.lineWidth = 1.35/scale;
     atlasPath(ctx,[[135.53,34.68],[135.51,34.57],[135.69,34.51],[135.80,34.51],[135.82,34.48]].map(geoXY));
@@ -299,17 +301,23 @@ function drawAncientRoadHistory(story, scale, roads, viewport) {
     ctx.restore();
     return;
   }
-  for (const section of getAncientNetworkPaths(roads)) {
-    if (story.year < section.start) continue;
+  const network = getAncientNetworkPaths(roads);
+  const sections = highlightedAncientRoutes.size ? [
+    ...network.filter(section => !highlightedAncientRoutes.has(section.name)),
+    ...network.filter(section => highlightedAncientRoutes.has(section.name))
+  ] : network;
+  for (const section of sections) {
+    const highlighted = highlightedAncientRoutes.has(section.name);
+    if (!highlighted && story.year < section.start) continue;
     const [left,top,right,bottom] = section.bounds;
     if (right < viewport[0] || left > viewport[2] || bottom < viewport[1] || top > viewport[3]) continue;
     const faded = story.year >= (section.fade ?? 1192);
     const water = section.kind === 'water';
     const uncertain = section.kind === 'uncertain' || section.kind === 'corridor' || section.kind === 'alternative';
     const source = section.kind === 'source';
-    ctx.strokeStyle = ancientSectionColors[section.kind] ?? '#385c70';
-    ctx.lineWidth = (source ? 1.65 : section.branch ? 1 : section.width)/scale;
-    ctx.globalAlpha = faded ? .24 : water || uncertain ? .55 : source ? .93 : section.branch ? .64 : .82;
+    ctx.strokeStyle = highlighted ? '#143b64' : (ancientSectionColors[section.kind] ?? '#385c70');
+    ctx.lineWidth = (highlighted ? 2.5 : source ? 1.65 : section.branch ? 1 : section.width)/scale;
+    ctx.globalAlpha = highlighted ? 1 : faded ? .24 : water || uncertain ? .55 : source ? .93 : section.branch ? .64 : .82;
     ctx.setLineDash(water ? [2/scale,3/scale] : uncertain ? [4/scale,4/scale] : []);
     ctx.stroke(section.path);
     if (section.sharedPath) {
@@ -331,15 +339,25 @@ function drawAncientSites(year, project) {
       atlasDot(project(geoXY(location)),{label:name,color:'#385c70',radius:1.6,subtle:true});
     }
   }
-  const colors = {国府:'#72566d',候補:'#63757d',史跡:'#3c6461'};
-  for (const site of projectedAncientSites) {
-    if (year < site.start) continue;
+  const colors = {国府:'#72566d',候補:'#63757d',史跡:'#3c6461',案内:'#786e83',地点:'#63757d'};
+  const sites = highlightedAncientSites.size ? [
+    ...projectedAncientSites.filter(site => !highlightedAncientSites.has(site.name)),
+    ...projectedAncientSites.filter(site => highlightedAncientSites.has(site.name))
+  ] : projectedAncientSites;
+  for (const site of sites) {
+    const highlighted = highlightedAncientSites.has(site.name);
+    if (activeRoadHistory && year < site.start) continue;
+    if (!activeRoadHistory && year < site.start && zoom < .13 && !highlighted) continue;
     const point = project(site.point);
     if (!visible(point,12)) continue;
     const named = zoom >= (site.kind === '候補' ? .29 : .14);
     ctx.globalAlpha = year >= (site.end ?? 1192) ? .48 : site.kind === '候補' ? .72 : .83;
-    const label = named ? site.name + (site.kind === '候補' ? '（推定）' : '') : null;
-    atlasDot(point,{label,color:colors[site.kind],radius:site.kind === '候補' ? 1.35 : 1.9,subtle:true});
+    const qualifier = site.kind === '候補' ? '（推定）' : site.kind === '案内' ? '（現代の目印）' : '';
+    const label = named || highlighted ? site.name + qualifier : null;
+    if (highlighted) ctx.globalAlpha = 1;
+    atlasDot(point,{label,color:highlighted ? '#154472' : colors[site.kind],
+      radius:highlighted ? 4 : site.kind === '候補' ? 1.35 : 1.9,
+      subtle:!highlighted,priority:highlighted});
   }
   if (year >= 757 && year < 1601 && zoom >= .13) {
     ctx.globalAlpha = .68;
@@ -354,11 +372,75 @@ const ancientRoadToggle = $('ancientRoadToggle');
 ancientRoadToggle.onclick = () => {
   const visible = ancientRoadToggle.getAttribute('aria-pressed') === 'true';
   ancientRoadToggle.setAttribute('aria-pressed', String(!visible));
+  if (visible) clearAncientIndexFocus();
   requestDraw();
 };
 
 function ancientRoadOverlayVisible() {
   return ancientRoadToggle.getAttribute('aria-pressed') === 'true';
+}
+
+const ancientIndexDialog = $('ancientIndexDialog');
+const ancientIndexGroup = $('ancientIndexGroup');
+const ancientIndexRoute = $('ancientIndexRoute');
+const ancientIndexSite = $('ancientIndexSite');
+const ancientIndexFocus = $('ancientIndexFocus');
+
+function clearAncientIndexFocus() {
+  highlightedAncientRoutes.clear();
+  highlightedAncientSites.clear();
+}
+
+if (ancientIndexDialog) {
+  for (const group of Object.keys(ancientIndexSources)) {
+    ancientIndexGroup.add(new Option(group, group));
+  }
+  const populate = (select, rows, placeholder) => {
+    select.replaceChildren(new Option(placeholder, ''));
+    for (const [index,[group,name]] of rows.entries()) {
+      if (group === ancientIndexGroup.value) select.add(new Option(name, String(index)));
+    }
+  };
+  ancientIndexGroup.onchange = () => {
+    populate(ancientIndexRoute, ancientIndexRoutes, '街道を選ぶ');
+    populate(ancientIndexSite, ancientIndexSites, '地点を選ぶ');
+    $('ancientIndexSource').href = ancientIndexSources[ancientIndexGroup.value];
+    ancientIndexFocus.disabled = true;
+  };
+  ancientIndexRoute.onchange = () => {
+    ancientIndexSite.value = '';
+    ancientIndexFocus.disabled = !ancientIndexRoute.value;
+  };
+  ancientIndexSite.onchange = () => {
+    ancientIndexRoute.value = '';
+    ancientIndexFocus.disabled = !ancientIndexSite.value;
+  };
+  $('ancientIndexOpen').onclick = () => ancientIndexDialog.showModal();
+  ancientIndexFocus.onclick = () => {
+    closeRoadHistory();
+    clearAncientIndexFocus();
+    ancientRoadToggle.setAttribute('aria-pressed', 'true');
+    const site = ancientIndexSite.value;
+    const route = ancientIndexRoute.value;
+    if (!site && !route) return;
+    if (site) highlightedAncientSites = new Set(ancientIndexSites[Number(site)][2]);
+    else highlightedAncientRoutes = new Set(ancientIndexRoutes[Number(route)][2]);
+    const coordinates = site
+      ? ancientRoadSites.filter(([name]) => highlightedAncientSites.has(name)).map(([,point]) => point)
+      : ancientRefinedSections.filter(([name]) => highlightedAncientRoutes.has(name)).flatMap(section => section[4]);
+    const projected = coordinates.map(geoXY);
+    const xs = projected.map(([x]) => x);
+    const ys = projected.map(([,y]) => y);
+    const left = Math.min(...xs), right = Math.max(...xs);
+    const top = Math.min(...ys), bottom = Math.max(...ys);
+    const width = Math.max(1, W - 72);
+    const height = Math.max(1, H - 190);
+    zoom = Math.min(site ? 1.6 : .85, width / (17 * Math.max(1, right-left)),
+      height / (17 * Math.max(1, bottom-top)));
+    centerAtlasPoint([(left+right)/2,(top+bottom)/2]);
+    ancientIndexDialog.close();
+  };
+  ancientIndexGroup.onchange();
 }
 
 function drawRoadHistoryNetwork(story, scale, roads, viewport) {
@@ -424,7 +506,10 @@ function showRoadHistory(index) {
   historySlider.setAttribute('aria-valuetext', entry.era + ' ' + entry.title);
   if (activeRoadHistory === entry) return;
   const opening = !activeRoadHistory;
-  if (opening) historyCamera = {zoom, pan:[...pan]};
+  if (opening) {
+    clearAncientIndexFocus();
+    historyCamera = {zoom, pan:[...pan]};
+  }
   activeRoadHistory = entry;
   historyPanel.hidden = false;
   historyOpen.setAttribute('aria-expanded', 'true');
