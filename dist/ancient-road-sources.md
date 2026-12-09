@@ -152,3 +152,11 @@
 - 櫟本の和爾下神社は、全国遺跡報告総覧の[和爾下神社本殿](https://heritagemap.nabunken.go.jp/statistic/98019803-%E5%92%8C%E7%88%BE%E4%B8%8B%E7%A5%9E%E7%A4%BE%E6%9C%AC%E6%AE%BF.html)の位置を採用。一遍水と保福寺峠の前後関係は[日本山岳会の現地記録](https://kodo.jac1.or.jp/kodo120_detail/66_hohukuzi/)を参照し、一遍水は周辺位置を表示した。
 - 京都駅北口の羅城門復元模型は現代の見学地点として掲載。史跡の羅城門址と区別した。[明日の京都 文化遺産プラットフォーム](https://tomorrows-kyoto.jp/rajomon-model/)
 - 筑前豊前路の多米駅家周辺は勝山大久保説の方面を示した。[行橋市史「豊前路と大宰府路の連絡路」](https://adeac.jp/yukuhashi-city/texthtml/d100010/mp000000-000010/ht1025106050)
+
+## 年代バーでの整備期の扱い
+
+七道の幹線・支路は区間ごとに整備された。個別の整備年を特定できないネットワークは、7世紀末から8世紀初頭の概観として表示する。7世紀後半の段階では、初期野磨駅家と東山道武蔵路の調査で位置を絞れる区間を点線で先に示す。武蔵路の年代には8世紀前半も含まれ、点線は整備期の幅を示している。開通年を断定できる区間は個別の変遷に表示する。
+
+- [国土交通省「七道駅路」](https://www.mlit.go.jp/road/michi-re/1-1.htm)
+- [国分寺市「東山道武蔵路跡」](https://www.city.kokubunji.tokyo.jp/culture-sports-tourism/machi/1002881.html)
+- [文化遺産オンライン「初期野磨駅家跡出土遺物」](https://online.bunka.go.jp/heritages/detail/209747)

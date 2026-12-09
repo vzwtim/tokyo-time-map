@@ -31,6 +31,19 @@ vm.runInContext(`
   const samePoint = (a,b) => a[0] === b[0] && a[1] === b[1];
   const strokeFor = section => strokes.find(stroke =>
     stroke.points.length === section[4].length && stroke.points.every((point,i) => samePoint(point,section[4][i])));
+  const earlyYamaRoad = byRoute('山陽道').find(r => r[1] === 'source' && samePoint(r[4][0], [134.3238,34.84703]));
+  const earlyMusashiRoad = byRoute('東山道・武蔵路').find(r => r[1] === 'source');
+  show(646);
+  assert.equal(strokeFor(earlyYamaRoad),undefined);
+  assert.equal(strokeFor(earlyMusashiRoad),undefined);
+  show(685);
+  assert.equal(strokeFor(earlyYamaRoad).dash.length,2);
+  assert.equal(strokeFor(earlyMusashiRoad).dash.length,2);
+  assert.equal(strokeFor(byRoute('北陸道')[0]),undefined);
+  show(700);
+  assert.equal(strokeFor(earlyMusashiRoad).dash.length,0);
+  assert.ok(strokeFor(byRoute('北陸道')[0]));
+
   const crossing = byRoute('東海道・浦賀渡海').find(r => r[1] === 'water');
   const musashi = byRoute('東海道・武蔵経由');
   assert.equal(crossing[3],771);
