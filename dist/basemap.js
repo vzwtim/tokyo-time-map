@@ -36,7 +36,9 @@ function drawGeographicBasemap(project, pixelsPerKm, emphasis = .17) {
   const minY = Math.floor(tileY(Math.min(47, latAt(0))));
   const maxY = Math.floor(tileY(Math.max(20, latAt(H))));
   const snap = value => Math.round(value * dpr) / dpr;
+  const drawnKeys = new Set();
   function drawTile(level, x, y, tile, cropX = 0, cropY = 0, divisions = 1) {
+    drawnKeys.add(tile.key);
     basemapTiles.delete(tile.key);
     basemapTiles.set(tile.key, tile);
     const unit = 2 ** (zoomLevel - level);
@@ -106,7 +108,8 @@ function drawGeographicBasemap(project, pixelsPerKm, emphasis = .17) {
   ctx.restore();
   for (const [key, tile] of basemapTiles) {
     if (basemapTiles.size <= 96) break;
-    if (!tile.pending) basemapTiles.delete(key);
+    if (tile.pending || drawnKeys.has(key)) continue;
+    basemapTiles.delete(key);
   }
   if (painted) $('basemapCredit').hidden = false;
 }
