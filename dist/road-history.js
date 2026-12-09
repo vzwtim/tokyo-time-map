@@ -21,8 +21,22 @@ const roadHistoryStories = [
     source:'https://japan-heritage.bunka.go.jp/ja/culturalproperties/result/3102/'
   },
   {
-    year:700, era:'古代', title:'七道の駅路と東山道', center:[137.64,35.52], span:32,
-    text:'七道の官道が各地を結んだ。東山道は近江から美濃・信濃・上野・下野を経て陸奥へ向かう。神坂峠と群馬県太田市の駅路遺構が道筋を知る手がかりになる。七道の推定経路を細線で示す。神坂峠や保福寺峠などは古道の資料と標高を照合し、峠の鞍部を通る線を描く。',
+    year:646, era:'646年の記録', title:'駅馬・伝馬が史料に現れる',
+    center:[135.65,34.55], span:70,
+    text:'『日本書紀』の改新の詔には駅馬と伝馬が記される。詔の記述には後の制度が反映されたという見方もある。この時点の全国の路線は特定できない。',
+    sites:[], source:'https://www.pref.kagoshima.jp/ab23/reimeikan/siroyu/documents/6757_20230504160658-1.pdf#page=2'
+  },
+  {
+    year:685, era:'7世紀後半', title:'各地で駅路の整備が進む',
+    center:[134.32349,34.84677], span:24,
+    text:'天智・天武期ごろに本格的な整備が進んだ。播磨の初期野磨駅家は7世紀後半にさかのぼる。武蔵路の整備は7世紀後半から8世紀前半とされる。地図では両地域の発掘調査で位置を絞れる区間と地点を示す。',
+    sites:[['初期野磨駅家跡・八反坪',134.32349,34.84677],['東山道武蔵路跡・国分寺',139.469342,35.697736]],
+    source:'ancient-road-sources.md'
+  },
+  {
+    year:700, era:'7世紀末〜8世紀初頭', title:'整備が進む七道の駅路網',
+    center:[137.64,35.52], span:32,
+    text:'七道の幹線・支路の概観。区間ごとに整備された時期は異なり、開通時期を絞れない区間も多い。地図は整備期の広がりをまとめて示す。東山道では神坂峠や太田の駅路遺構が道筋を知る手がかりになる。',
     sites:[['神坂峠',137.63194,35.47194],['太田・東山道駅路の調査地域',139.27,36.31]],
     source:'ancient-road-sources.md'
   },
@@ -32,9 +46,22 @@ const roadHistoryStories = [
     sites:[], source:'https://sitereports.nabunken.go.jp/10535'
   },
   {
+    year:712, era:'712年', title:'越後から出羽国が分かれる',
+    center:[139.42,38.22], span:160,
+    text:'708年に越後国に置かれた出羽郡を母体として、712年に出羽国が成立した。地図はこの段階で越後と出羽の連絡を点線で示す。道筋と開通年は推定を含む。',
+    sites:[], source:'https://archaeology.jp/info/conventions/1097'
+  },
+  {
     year:718, era:'718年', title:'阿波から土佐へ、養老新道', center:[134.12,33.75], span:175,
     text:'伊予回りの長い経路に代わり、阿波から太平洋側を経て土佐に入る官道が開かれた。地点を結ぶ線は推定。',
     sites:[], source:'https://sitereports.nabunken.go.jp/10535'
+  },
+  {
+    year:724, era:'724年', title:'多賀城が築かれる',
+    center:[140.9889,38.3069], span:65,
+    text:'陸奥国府が置かれた多賀城の創建。東山道が向かう陸奥の拠点として表示する。724年は多賀城の創建年。',
+    sites:[['多賀城・陸奥国府',140.9889,38.3069]],
+    source:'https://www.city.tagajo.miyagi.jp/bunkazai/kurashi/shisetsu/shisetsu/bunkazai/002.html'
   },
   {
     year:757, era:'8世紀中ごろ', title:'五畿内と七道、駅家と国府',
@@ -273,8 +300,12 @@ function createAncientNetworkPaths(roads) {
     if (sharedPath) atlasPath(sharedPath,shared);
     const xs = points.map(point => point[0]);
     const ys = points.map(point => point[1]);
+    const earlyEvidence = kind === 'source' && (
+      name === '東山道・武蔵路' ||
+      (name === '山陽道' && coordinates.some(([lon,lat]) => lon === 134.3238 && lat === 34.84703))
+    );
     return {
-      name,path,sharedPath,kind,start,fade,branch:name.includes('・'),
+      name,path,sharedPath,kind,start,fade,earlyEvidence,branch:name.includes('・'),
       width:name.startsWith('山陽道') ? 1.55 : 1.2,
       bounds:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
     };
@@ -308,7 +339,8 @@ function drawAncientRoadHistory(story, scale, roads, viewport) {
   ] : network;
   for (const section of sections) {
     const highlighted = highlightedAncientRoutes.has(section.name);
-    if (!highlighted && story.year < section.start) continue;
+    const early = story.year >= 685 && story.year < section.start && section.earlyEvidence;
+    if (!highlighted && !early && story.year < section.start) continue;
     const [left,top,right,bottom] = section.bounds;
     if (right < viewport[0] || left > viewport[2] || bottom < viewport[1] || top > viewport[3]) continue;
     const faded = story.year >= (section.fade ?? 1192);
@@ -317,8 +349,8 @@ function drawAncientRoadHistory(story, scale, roads, viewport) {
     const source = section.kind === 'source';
     ctx.strokeStyle = highlighted ? '#143b64' : (ancientSectionColors[section.kind] ?? '#385c70');
     ctx.lineWidth = (highlighted ? 2.5 : source ? 1.65 : section.branch ? 1 : section.width)/scale;
-    ctx.globalAlpha = highlighted ? 1 : faded ? .24 : water || uncertain ? .55 : source ? .93 : section.branch ? .64 : .82;
-    ctx.setLineDash(water ? [2/scale,3/scale] : uncertain ? [4/scale,4/scale] : []);
+    ctx.globalAlpha = highlighted ? 1 : early ? .58 : faded ? .24 : water || uncertain ? .55 : source ? .93 : section.branch ? .64 : .82;
+    ctx.setLineDash(water ? [2/scale,3/scale] : uncertain || early ? [4/scale,4/scale] : []);
     ctx.stroke(section.path);
     if (section.sharedPath) {
       ctx.strokeStyle = '#24675e';
