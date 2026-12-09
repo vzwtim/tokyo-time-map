@@ -89,7 +89,7 @@ def tiles_for(first, last):
 def fetch(rows):
     needed = set()
     for _, kind, _, _, points in rows:
-        if kind == "water":
+        if kind in ("water", "alternative", "corridor"):
             continue
         points = as_pixels(points)
         for a,b in zip(points, points[1:]):
