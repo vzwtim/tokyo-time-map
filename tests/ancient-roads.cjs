@@ -157,9 +157,9 @@ const callbacks = new Map();
 let id = 0;
 const controls = vm.createContext({
   assert, ancientRoadSites: [], geoXY: p => p,
-  W: 1000, H: 720, zoom: 1, pan: [6, 11], wheelZoom: null, mapView: 'roads',
+  W: 1000, H: 720, zoom: 1, pan: [6, 11], wheelZoom: null, mapView: 'roads', warp: {base:[130,32]},
   document: {addEventListener() {}},
-  requestDraw() {}, centerAtlasPoint() {},
+  requestDraw() {},
   requestAnimationFrame(callback) { callbacks.set(++id,callback); return id; },
   cancelAnimationFrame(token) { callbacks.delete(token); },
   $(name) {
@@ -174,7 +174,12 @@ const controls = vm.createContext({
     return elements.get(name);
   }
 });
-vm.runInContext(history,controls);
+vm.runInContext(`
+  function centerAtlasPoint(point) {
+    wheelZoom = null;
+    pan = point.map((value,axis) => -(value-warp.base[axis])*17*zoom);
+  }
+` + history,controls);
 vm.runInContext(`
   historyOpen.onclick();
   assert.equal(activeRoadHistory,roadHistoryStories[0]);
@@ -187,25 +192,55 @@ vm.runInContext(`
   assert.equal(historyTransition,undefined);
 
   seekRoadHistory(5*historyFramesPerScene-1);
+  const manualPan = pan.join(',');
+  const manualZoom = zoom;
   historyNext.onclick();
+  assert.equal(pan.join(','),manualPan);
+  assert.equal(zoom,manualZoom);
   assert.equal(activeRoadHistory.year,700);
   assert.equal(historyTitle.textContent,activeRoadHistory.title);
   assert.equal(historyTransition,undefined);
   historyPrev.onclick();
   assert.equal(activeRoadHistory.year,685);
   assert.equal(historyTransition.year,700);
+  assert.equal(pan.join(','),manualPan);
+  assert.equal(zoom,manualZoom);
 
+  // A local camera stays fixed under manual playback, even at a scene boundary.
+  focusRoadHistoryStory();
+  const localPan = pan.join(',');
+  const localZoom = zoom;
   historyPlay.onclick();
   assert.ok(historyPlayback);
   assert.equal(historyPlay.title,'一時停止');
   assert.equal(historyPlay.clips['.play-icon'],true);
   playRoadHistory(100);
+  assert.equal(pan.join(','),localPan);
+  assert.equal(zoom,localZoom);
   playRoadHistory(180);
   assert.ok(historyFrame > 5*historyFramesPerScene-1);
+  assert.notEqual(pan.join(','),localPan);
+  assert.ok(zoom < localZoom);
+  const paused = {pan:pan.join(','),zoom};
+  historyPrev.onclick();
+  assert.equal(historyPlayback,0);
+  assert.equal(historyShot,null);
+  assert.equal(pan.join(','),paused.pan);
+  assert.equal(zoom,paused.zoom);
+
+  historyPlay.onclick();
+  for (let time=240; time<=1000 && historyFrame < 5*historyFramesPerScene; time+=40) playRoadHistory(time);
+  const national = nationalRoadHistoryView();
+  assert.ok(Math.abs(zoom-national.zoom) < .0001);
+  assert.ok(historyShot.end === 6*historyFramesPerScene);
+  const scrubPan = pan.join(',');
+  const scrubZoom = zoom;
   historySlider.value = lastHistoryFrame;
   historySlider.oninput();
   assert.equal(historyPlayback,0);
   assert.equal(historyPlay.title,'最初から再生');
+  assert.equal(pan.join(','),scrubPan);
+  assert.equal(zoom,scrubZoom);
   assert.ok(historyNext.disabled);
   historyPlay.onclick();
   assert.equal(historyFrame,0);
@@ -217,4 +252,4 @@ vm.runInContext(`
   assert.equal(zoom,1);
   assert.equal(pan.join(','),'6,11');
 `,controls);
-console.log('PASS: road growth and decline interpolate, frame controls and seeking pause playback, and closing restores the map.');
+console.log('PASS: road growth and decline interpolate, auto playback pans and zooms, frame controls hold the view, and closing restores the map.');

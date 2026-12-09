@@ -34,7 +34,7 @@ const roadHistoryStories = [
     source:'ancient-road-sources.md'
   },
   {
-    year:700, era:'7世紀末〜8世紀初頭', title:'整備が進む七道の駅路網',
+    year:700, era:'7世紀末〜8世紀初頭', title:'整備が進む七道の駅路網', overview:true,
     center:[137.64,35.52], span:32,
     text:'七道の幹線・支路の概観。区間ごとに整備された時期は異なり、開通時期を絞れない区間も多い。地図は整備期の広がりをまとめて示す。東山道では神坂峠や太田の駅路遺構が道筋を知る手がかりになる。',
     sites:[['神坂峠',137.63194,35.47194],['太田・東山道駅路の調査地域',139.27,36.31]],
@@ -227,6 +227,7 @@ let historyFrame = 0;
 let historyTransition;
 let historyPlayback = 0;
 let historyPlaybackTime;
+let historyShot;
 
 const historyRoutePhases = [
   [1601,['R001']],
@@ -591,16 +592,58 @@ function drawRoadHistoryNetwork(story, scale, roads, viewport, transition) {
   ctx.globalAlpha = 1;
 }
 
+function nationalRoadHistoryView() {
+  return {
+    center:geoXY([137,35.5]),
+    zoom:Math.min(W / (26*90.4), H / (22*111.195)) / 17
+  };
+}
+
+function roadHistoryDetailView({center,span}) {
+  return {
+    center:geoXY(center),
+    zoom:Math.min(2, Math.max(.06, Math.min(W, H) / (17 * span)))
+  };
+}
+
+function applyRoadHistoryView(view) {
+  zoom = view.zoom;
+  centerAtlasPoint(view.center);
+}
+
 function showNationalRoadHistory() {
-  zoom = Math.min(W / (26*90.4), H / (22*111.195)) / 17;
-  centerAtlasPoint(geoXY([137,35.5]));
+  applyRoadHistoryView(nationalRoadHistoryView());
 }
 
 function focusRoadHistoryStory() {
-  const {center, span} = activeRoadHistory;
-  if (!center) return;
-  zoom = Math.min(2, Math.max(.06, Math.min(W, H) / (17 * span)));
-  centerAtlasPoint(geoXY(center));
+  if (activeRoadHistory.center) applyRoadHistoryView(roadHistoryDetailView(activeRoadHistory));
+}
+
+function startRoadHistoryShot(frame) {
+  const index = Math.floor(frame/historyFramesPerScene)+1;
+  const scene = roadHistoryStories[index];
+  if (!scene) return null;
+  const center = pan.map((shift,axis) => warp.base[axis]-shift/(17*zoom));
+  const target = !scene.center || scene.overview ? nationalRoadHistoryView() : roadHistoryDetailView(scene);
+  const distance = Math.hypot(target.center[0]-center[0],target.center[1]-center[1]);
+  const pullback = .48*Math.min(1,distance*17*Math.min(zoom,target.zoom)/Math.min(W,H));
+  return {frame,end:index*historyFramesPerScene,center,zoom,target,pullback};
+}
+
+function moveRoadHistoryCamera(frame) {
+  if (!historyShot) return;
+  if (frame >= historyShot.end) {
+    applyRoadHistoryView(historyShot.target);
+    historyShot = startRoadHistoryShot(historyShot.end);
+    if (!historyShot) return;
+  }
+  const {frame:start,end,center,zoom:fromZoom,target,pullback} = historyShot;
+  const time = Math.min(1,(frame-start)/((end-start)*.9));
+  const eased = time*time*(3-2*time);
+  applyRoadHistoryView({
+    center:center.map((value,axis) => value+(target.center[axis]-value)*eased),
+    zoom:fromZoom*(target.zoom/fromZoom)**eased*(1-4*pullback*eased*(1-eased))
+  });
 }
 
 historySlider.max = lastHistoryFrame;
@@ -659,6 +702,7 @@ function pauseRoadHistory() {
   if (historyPlayback) cancelAnimationFrame(historyPlayback);
   historyPlayback = 0;
   historyPlaybackTime = undefined;
+  historyShot = null;
   syncHistoryPlayback();
 }
 
@@ -666,12 +710,14 @@ function playRoadHistory(time) {
   const elapsed = historyPlaybackTime === undefined ? 0 : Math.min(80,time-historyPlaybackTime);
   historyPlaybackTime = time;
   seekRoadHistory(historyFrame+elapsed*historyFramesPerScene/historySceneDuration);
+  moveRoadHistoryCamera(historyFrame);
   if (historyFrame < lastHistoryFrame) historyPlayback = requestAnimationFrame(playRoadHistory);
   else pauseRoadHistory();
 }
 
 function stepRoadHistory(direction) {
   pauseRoadHistory();
+  wheelZoom = null;
   const frame = direction > 0 ? Math.floor(historyFrame) : Math.ceil(historyFrame);
   seekRoadHistory(frame+direction);
 }
@@ -682,6 +728,8 @@ historyPlay.onclick = () => {
     return;
   }
   if (historyFrame === lastHistoryFrame) seekRoadHistory(0);
+  wheelZoom = null;
+  historyShot = startRoadHistoryShot(historyFrame);
   historyPlayback = requestAnimationFrame(playRoadHistory);
   syncHistoryPlayback();
 };
@@ -715,11 +763,26 @@ $('roadOrigin').addEventListener('click', closeRoadHistory);
 $('roadWalk').addEventListener('click', closeRoadHistory);
 $('roadHorse').addEventListener('click', closeRoadHistory);
 $('roadCycling').addEventListener('click', closeRoadHistory);
-$('roadHistoryFocus').onclick = focusRoadHistoryStory;
-$('roadHistoryNation').onclick = showNationalRoadHistory;
+$('roadHistoryFocus').onclick = () => {
+  pauseRoadHistory();
+  focusRoadHistoryStory();
+};
+$('roadHistoryNation').onclick = () => {
+  pauseRoadHistory();
+  showNationalRoadHistory();
+};
+function pauseRoadHistoryForCamera() {
+  if (historyPlayback) pauseRoadHistory();
+}
+$('map').addEventListener('pointerdown',pauseRoadHistoryForCamera);
+$('map').addEventListener('wheel',pauseRoadHistoryForCamera,{passive:true});
+for (const id of ['zoomIn','zoomOut','reset','locateMe']) {
+  $(id).addEventListener('click',pauseRoadHistoryForCamera);
+}
 historySlider.addEventListener('pointerdown',pauseRoadHistory);
 historySlider.oninput = () => {
   pauseRoadHistory();
+  wheelZoom = null;
   seekRoadHistory(Number(historySlider.value));
 };
 document.addEventListener('visibilitychange',() => {
