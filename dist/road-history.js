@@ -217,6 +217,16 @@ const historyYear = $('roadHistoryYear');
 const historyTitle = $('roadHistoryTitle');
 let activeRoadHistory = null;
 let historyCamera = null;
+const historyFramesPerScene = 12;
+const historySceneDuration = 2200;
+const lastHistoryFrame = (roadHistoryStories.length - 1) * historyFramesPerScene;
+const historyPlay = $('roadHistoryPlay');
+const historyPrev = $('roadHistoryPrev');
+const historyNext = $('roadHistoryNext');
+let historyFrame = 0;
+let historyTransition;
+let historyPlayback = 0;
+let historyPlaybackTime;
 
 const historyRoutePhases = [
   [1601,['R001']],
@@ -282,7 +292,34 @@ let ancientReferencePaths;
 let highlightedAncientRoutes = new Set();
 let highlightedAncientSites = new Set();
 
+function historyProgress(year, transition, threshold) {
+  if (year >= threshold) return 1;
+  return transition && transition.year >= threshold ? transition.amount : 0;
+}
+
+function historyPathMetrics(points) {
+  const lengths = [0];
+  for (let i = 1; i < points.length; i++) {
+    lengths.push(lengths[i-1] + Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));
+  }
+  return {points,lengths,length:lengths.at(-1)};
+}
+
+function appendHistoryPath(path, {points,lengths,length}, limit) {
+  if (limit <= 0 || points.length < 2) return;
+  if (limit >= length) {
+    atlasPath(path, points);
+    return;
+  }
+  let end = 1;
+  while (lengths[end] < limit) end++;
+  const from = points[end-1], to = points[end];
+  const part = (limit-lengths[end-1])/(lengths[end]-lengths[end-1]);
+  atlasPath(path,[...points.slice(0,end),from.map((value,axis) => value+(to[axis]-value)*part)]);
+}
+
 function createAncientNetworkPaths(roads) {
+  const routeLengths = new Map();
   return ancientRefinedSections.map(([name,kind,start,fade,coordinates]) => {
     const trace = ancientSharedTraces.find(item => item.name === name &&
       [item.from,item.to].every(([lon,lat]) => coordinates.some(([x,y]) => x === lon && y === lat)));
@@ -304,8 +341,14 @@ function createAncientNetworkPaths(roads) {
       name === '東山道・武蔵路' ||
       (name === '山陽道' && coordinates.some(([lon,lat]) => lon === 134.3238 && lat === 34.84703))
     );
+    const metrics = historyPathMetrics(points);
+    const key = name + ':' + start;
+    if (!routeLengths.has(key)) routeLengths.set(key,{total:0});
+    const reveal = routeLengths.get(key);
+    const offset = reveal.total;
+    reveal.total += metrics.length;
     return {
-      name,path,sharedPath,kind,start,fade,earlyEvidence,branch:name.includes('・'),
+      name,path,sharedPath,kind,start,fade,earlyEvidence,metrics,reveal,offset,branch:name.includes('・'),
       width:name.startsWith('山陽道') ? 1.55 : 1.2,
       bounds:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
     };
@@ -318,20 +361,11 @@ function getAncientNetworkPaths(roads) {
   return ancientNetworkCache.get(roads);
 }
 
-function drawAncientRoadHistory(story, scale, roads, viewport) {
-  if (story.year < 613) return;
+function drawAncientRoadHistory(story, scale, roads, viewport, transition) {
+  if (story.year < 613 && (!transition || transition.year < 613)) return;
   ctx.save();
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  ctx.strokeStyle = '#385c70';
-  if (story.year < 700 && !getAncientNetworkPaths(roads).some(section => section.start <= story.year)) {
-    ctx.beginPath();
-    ctx.lineWidth = 1.35/scale;
-    atlasPath(ctx,[[135.53,34.68],[135.51,34.57],[135.69,34.51],[135.80,34.51],[135.82,34.48]].map(geoXY));
-    ctx.stroke();
-    ctx.restore();
-    return;
-  }
   const network = getAncientNetworkPaths(roads);
   const sections = highlightedAncientRoutes.size ? [
     ...network.filter(section => !highlightedAncientRoutes.has(section.name)),
@@ -339,34 +373,46 @@ function drawAncientRoadHistory(story, scale, roads, viewport) {
   ] : network;
   for (const section of sections) {
     const highlighted = highlightedAncientRoutes.has(section.name);
-    const early = story.year >= 685 && story.year < section.start && section.earlyEvidence;
-    if (!highlighted && !early && story.year < section.start) continue;
+    const early = story.year < section.start && section.earlyEvidence;
+    const appeared = highlighted ? 1 : historyProgress(story.year,transition,early ? 685 : section.start);
+    if (appeared <= 0) continue;
     const [left,top,right,bottom] = section.bounds;
     if (right < viewport[0] || left > viewport[2] || bottom < viewport[1] || top > viewport[3]) continue;
-    const faded = story.year >= (section.fade ?? 1192);
+    const faded = historyProgress(story.year,transition,section.fade ?? 1192);
     const water = section.kind === 'water';
     const uncertain = section.kind === 'uncertain' || section.kind === 'corridor' || section.kind === 'alternative';
     const source = section.kind === 'source';
     ctx.strokeStyle = highlighted ? '#143b64' : (ancientSectionColors[section.kind] ?? '#385c70');
     ctx.lineWidth = (highlighted ? 2.5 : source ? 1.65 : section.branch ? 1 : section.width)/scale;
-    ctx.globalAlpha = highlighted ? 1 : early ? .58 : faded ? .24 : water || uncertain ? .55 : source ? .93 : section.branch ? .64 : .82;
-    ctx.setLineDash(water ? [2/scale,3/scale] : uncertain || early ? [4/scale,4/scale] : []);
-    ctx.stroke(section.path);
-    if (section.sharedPath) {
-      ctx.strokeStyle = '#24675e';
-      ctx.lineWidth = 1.65/scale;
-      ctx.globalAlpha = faded ? .36 : 1;
-      ctx.stroke(section.sharedPath);
+    const styleAlpha = early ? .58 : water || uncertain ? .55 : source ? .93 : section.branch ? .64 : .82;
+    const confirmed = early ? historyProgress(story.year,transition,section.start) : 0;
+    ctx.globalAlpha = highlighted ? 1 : styleAlpha+(.24-styleAlpha)*faded + confirmed*.35;
+    ctx.setLineDash(water ? [2/scale,3/scale] : uncertain || (early && confirmed < .8) ? [4/scale,4/scale] : []);
+    const limit = early ? section.metrics.length*appeared : section.reveal.total*appeared-section.offset;
+    if (appeared < 1 && limit <= 0) continue;
+    if (appeared === 1 || limit >= section.metrics.length) {
+      ctx.stroke(section.path);
+      if (section.sharedPath) {
+        ctx.strokeStyle = '#24675e';
+        ctx.lineWidth = 1.65/scale;
+        ctx.globalAlpha = 1-.64*faded;
+        ctx.stroke(section.sharedPath);
+      }
+    } else {
+      const stroke = new Path2D();
+      appendHistoryPath(stroke,section.metrics,limit);
+      ctx.stroke(stroke);
     }
   }
   ctx.restore();
 }
 
-function drawAncientSites(year, project) {
-  if (year < 700) return;
+function drawAncientSites(year, project, transition) {
+  const networkVisible = historyProgress(year,transition,700);
+  if (!networkVisible) return;
   ctx.save();
   if (zoom < .13) {
-    ctx.globalAlpha = year >= 1192 ? .47 : .88;
+    ctx.globalAlpha = networkVisible*(.88-.41*historyProgress(year,transition,1192));
     for (const [name,location] of ancientRoadLabels) {
       atlasDot(project(geoXY(location)),{label:name,color:'#385c70',radius:1.6,subtle:true});
     }
@@ -378,12 +424,15 @@ function drawAncientSites(year, project) {
   ] : projectedAncientSites;
   for (const site of sites) {
     const highlighted = highlightedAncientSites.has(site.name);
-    if (activeRoadHistory && year < site.start) continue;
+    const appeared = activeRoadHistory ? historyProgress(year,transition,site.start) : 1;
+    if (appeared <= 0) continue;
     if (!activeRoadHistory && year < site.start && zoom < .13 && !highlighted) continue;
     const point = project(site.point);
     if (!visible(point,12)) continue;
     const named = zoom >= (site.kind === '候補' ? .29 : .14);
-    ctx.globalAlpha = year >= (site.end ?? 1192) ? .48 : site.kind === '候補' ? .72 : .83;
+    const alpha = site.kind === '候補' ? .72 : .83;
+    const faded = historyProgress(year,transition,site.end ?? 1192);
+    ctx.globalAlpha = networkVisible*appeared*(alpha+(.48-alpha)*faded);
     const qualifier = site.kind === '候補' ? '（推定）' : site.kind === '案内' ? '（現代の目印）' : '';
     const label = named || highlighted ? site.name + qualifier : null;
     if (highlighted) ctx.globalAlpha = 1;
@@ -475,20 +524,43 @@ if (ancientIndexDialog) {
   ancientIndexGroup.onchange();
 }
 
-function drawRoadHistoryNetwork(story, scale, roads, viewport) {
-  const routes = new Set(historyRoutePhases.filter(([year])=>year<=story.year).flatMap(([,ids])=>ids));
-  const introduced = new Set(historyRoutePhases.find(([year])=>year===story.year)?.[1]);
+const roadHistoryStarts = new Map(historyRoutePhases.flatMap(([year,ids]) => ids.map(id => [id,year])));
+const historyRoadMetrics = new WeakMap();
+
+function historyRoadStroke(road, progress) {
+  if (progress === 1) {
+    ctx.stroke(road.shape);
+    return;
+  }
+  if (!historyRoadMetrics.has(road)) historyRoadMetrics.set(road,road.paths.map(historyPathMetrics));
+  const pieces = historyRoadMetrics.get(road);
+  let remaining = progress*pieces.reduce((sum,piece) => sum+piece.length,0);
+  const stroke = new Path2D();
+  for (const piece of pieces) {
+    appendHistoryPath(stroke,piece,remaining);
+    remaining -= piece.length;
+    if (remaining <= 0) break;
+  }
+  ctx.stroke(stroke);
+}
+
+function drawRoadHistoryNetwork(story, scale, roads, viewport, transition) {
   for (const road of roads) {
-    if (!routes.has(road.id)) continue;
-    const selected = story.route === road.id || introduced.has(road.id);
+    const start = roadHistoryStarts.get(road.id);
+    const appeared = historyProgress(story.year,transition,start);
+    if (!appeared) continue;
+    const highlighted = entry => Number(entry.route === road.id || entry.year === start);
+    const selected = highlighted(story)*(1-(transition?.amount ?? 0)) +
+      (transition ? highlighted(transition)*transition.amount : 0);
     const decline = historyDeclines[road.id];
-    const style = () => {
-      ctx.strokeStyle = selected ? '#994b33' : '#8e796a';
-      ctx.lineWidth = (selected ? 2.2 : 1.4)/scale;
-      ctx.globalAlpha = selected ? 1 : .58;
-      ctx.stroke(road.shape);
+    const faded = decline ? historyProgress(story.year,transition,decline.year) : 0;
+    const style = (opacity = 1) => {
+      ctx.strokeStyle = selected >= .5 ? '#994b33' : '#8e796a';
+      ctx.lineWidth = (1.4+.8*selected)/scale;
+      ctx.globalAlpha = opacity*(.58+.42*selected);
+      historyRoadStroke(road,appeared);
     };
-    if (!decline || story.year < decline.year) {
+    if (!faded) {
       style();
       continue;
     }
@@ -508,8 +580,9 @@ function drawRoadHistoryNetwork(story, scale, roads, viewport) {
     ctx.restore();
     ctx.save();
     ctx.clip(affected);
+    if (faded < 1) style(1-faded);
     ctx.strokeStyle = '#78695e';
-    ctx.globalAlpha = .85;
+    ctx.globalAlpha = .46*faded;
     ctx.lineWidth = 1.65/scale;
     ctx.setLineDash([3/scale,3/scale]);
     ctx.stroke(road.shape);
@@ -530,13 +603,38 @@ function focusRoadHistoryStory() {
   centerAtlasPoint(geoXY(center));
 }
 
-historySlider.max = roadHistoryStories.length - 1;
+historySlider.max = lastHistoryFrame;
 
-function showRoadHistory(index) {
+function syncHistoryPlayback() {
+  const playing = Boolean(historyPlayback);
+  const label = playing ? '一時停止' : historyFrame === lastHistoryFrame ? '最初から再生' : '再生';
+  if (historyPlay.title !== label) {
+    historyPlay.title = label;
+    historyPlay.setAttribute('aria-label',label);
+    historyPlay.querySelector('.play-icon').toggleAttribute('hidden',playing);
+    historyPlay.querySelector('.pause-icon').toggleAttribute('hidden',!playing);
+  }
+}
+
+function seekRoadHistory(position) {
+  historyFrame = Math.max(0,Math.min(lastHistoryFrame,position));
+  const index = Math.floor(historyFrame/historyFramesPerScene);
   const entry = roadHistoryStories[index];
-  historyYear.textContent = entry.era;
-  historySlider.setAttribute('aria-valuetext', entry.era + ' ' + entry.title);
-  if (activeRoadHistory === entry) return;
+  const fraction = historyFrame/historyFramesPerScene-index;
+  const next = roadHistoryStories[index+1];
+  // Smooth out movement between the dated scenes. The slider and buttons use
+  // playback frames, not interpolated calendar dates.
+  historyTransition = next && fraction > 0 ? {
+    year:next.year, route:next.route, sites:next.sites, amount:fraction*fraction*(3-2*fraction)
+  } : undefined;
+  historySlider.value = Math.round(historyFrame);
+  historyPrev.disabled = historyFrame === 0;
+  historyNext.disabled = historyFrame === lastHistoryFrame;
+  syncHistoryPlayback();
+  if (activeRoadHistory === entry) {
+    requestDraw();
+    return;
+  }
   const opening = !activeRoadHistory;
   if (opening) {
     clearAncientIndexFocus();
@@ -545,7 +643,9 @@ function showRoadHistory(index) {
   activeRoadHistory = entry;
   historyPanel.hidden = false;
   historyOpen.setAttribute('aria-expanded', 'true');
+  historyYear.textContent = entry.era;
   historyTitle.textContent = entry.title;
+  historySlider.setAttribute('aria-valuetext', entry.era + ' ' + entry.title);
   $('roadHistoryText').textContent = entry.text;
   const source = $('roadHistorySource');
   source.hidden = !entry.source;
@@ -555,9 +655,44 @@ function showRoadHistory(index) {
   else requestDraw();
 }
 
+function pauseRoadHistory() {
+  if (historyPlayback) cancelAnimationFrame(historyPlayback);
+  historyPlayback = 0;
+  historyPlaybackTime = undefined;
+  syncHistoryPlayback();
+}
+
+function playRoadHistory(time) {
+  const elapsed = historyPlaybackTime === undefined ? 0 : Math.min(80,time-historyPlaybackTime);
+  historyPlaybackTime = time;
+  seekRoadHistory(historyFrame+elapsed*historyFramesPerScene/historySceneDuration);
+  if (historyFrame < lastHistoryFrame) historyPlayback = requestAnimationFrame(playRoadHistory);
+  else pauseRoadHistory();
+}
+
+function stepRoadHistory(direction) {
+  pauseRoadHistory();
+  const frame = direction > 0 ? Math.floor(historyFrame) : Math.ceil(historyFrame);
+  seekRoadHistory(frame+direction);
+}
+
+historyPlay.onclick = () => {
+  if (historyPlayback) {
+    pauseRoadHistory();
+    return;
+  }
+  if (historyFrame === lastHistoryFrame) seekRoadHistory(0);
+  historyPlayback = requestAnimationFrame(playRoadHistory);
+  syncHistoryPlayback();
+};
+historyPrev.onclick = () => stepRoadHistory(-1);
+historyNext.onclick = () => stepRoadHistory(1);
+
 function closeRoadHistory() {
   if (!activeRoadHistory) return;
+  pauseRoadHistory();
   activeRoadHistory = null;
+  historyTransition = undefined;
   if (mapView === 'roads' && historyCamera) {
     ({zoom, pan} = historyCamera);
     wheelZoom = null;
@@ -573,8 +708,7 @@ historyOpen.onclick = () => {
     closeRoadHistory();
     return;
   }
-  historySlider.value = 0;
-  showRoadHistory(0);
+  seekRoadHistory(0);
 };
 $('roadQuery').addEventListener('focus', closeRoadHistory);
 $('roadOrigin').addEventListener('click', closeRoadHistory);
@@ -583,13 +717,29 @@ $('roadHorse').addEventListener('click', closeRoadHistory);
 $('roadCycling').addEventListener('click', closeRoadHistory);
 $('roadHistoryFocus').onclick = focusRoadHistoryStory;
 $('roadHistoryNation').onclick = showNationalRoadHistory;
-historySlider.oninput = () => showRoadHistory(Number(historySlider.value));
+historySlider.addEventListener('pointerdown',pauseRoadHistory);
+historySlider.oninput = () => {
+  pauseRoadHistory();
+  seekRoadHistory(Number(historySlider.value));
+};
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden && historyPlayback) pauseRoadHistory();
+});
 $('roadHistoryClose').onclick = () => {closeRoadHistory(); historyOpen.focus();};
 
 function drawRoadHistorySites(project) {
-  const sites = activeRoadHistory.sites;
-  for (const [label, lon, lat] of sites) {
-    atlasDot(project(geoXY([lon, lat])), {label, color:'#9a4835', radius:5, priority:true});
-  }
-  drawAncientSites(activeRoadHistory.year,project);
+  const {year,sites} = activeRoadHistory;
+  drawAncientSites(year,project,historyTransition);
+  const amount = historyTransition?.amount ?? 0;
+  ctx.save();
+  const draw = (locations, alpha) => {
+    if (alpha <= 0) return;
+    ctx.globalAlpha = alpha;
+    for (const [label, lon, lat] of locations) {
+      atlasDot(project(geoXY([lon, lat])), {label, color:'#9a4835', radius:5, priority:true});
+    }
+  };
+  draw(sites,1-amount);
+  if (amount) draw(historyTransition.sites,amount);
+  ctx.restore();
 }

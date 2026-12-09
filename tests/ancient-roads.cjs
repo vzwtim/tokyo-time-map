@@ -133,3 +133,88 @@ vm.runInContext(`
   highlightedAncientRoutes.clear();
 `, context);
 console.log('PASS: 53 listed roads and 162 site references resolve, with duplicate names distinguished.');
+
+vm.runInContext(`
+  const g = byRoute('越後出羽路')[0];
+  strokes.length = 0;
+  drawAncientRoadHistory({year:711},1,null,[128,30,142,41],{year:712,amount:.5});
+  const growing = strokes.find(stroke => samePoint(stroke.points[0],g[4][0]));
+  assert.ok(growing);
+  assert.ok(!samePoint(growing.points.at(-1),g[4].at(-1)));
+  show(712);
+  assert.ok(strokeFor(g));
+
+  const sea = byRoute('東海道・浦賀渡海').find(row => row[1] === 'water');
+  show(757);
+  const oldAlpha = strokeFor(sea).alpha;
+  strokes.length = 0;
+  drawAncientRoadHistory({year:757},1,null,[128,30,142,41],{year:771,amount:.5});
+  assert.ok(strokeFor(sea).alpha < oldAlpha && strokeFor(sea).alpha > .24);
+`, context);
+
+const elements = new Map();
+const callbacks = new Map();
+let id = 0;
+const controls = vm.createContext({
+  assert, ancientRoadSites: [], geoXY: p => p,
+  W: 1000, H: 720, zoom: 1, pan: [6, 11], wheelZoom: null, mapView: 'roads',
+  document: {addEventListener() {}},
+  requestDraw() {}, centerAtlasPoint() {},
+  requestAnimationFrame(callback) { callbacks.set(++id,callback); return id; },
+  cancelAnimationFrame(token) { callbacks.delete(token); },
+  $(name) {
+    if (name === 'ancientIndexDialog') return null;
+    if (!elements.has(name)) {
+      elements.set(name,{
+        hidden: true, title:'', attributes: {}, clips: {},
+        addEventListener() {}, setAttribute(key,value) { this.attributes[key] = value; },
+        querySelector(key) { return {toggleAttribute: (_,hidden) => { this.clips[key] = hidden; }}; }
+      });
+    }
+    return elements.get(name);
+  }
+});
+vm.runInContext(history,controls);
+vm.runInContext(`
+  historyOpen.onclick();
+  assert.equal(activeRoadHistory,roadHistoryStories[0]);
+  assert.ok(historyPrev.disabled);
+  historyNext.onclick();
+  assert.equal(historyFrame,1);
+  assert.ok(historyTransition.amount > 0 && historyTransition.amount < 1);
+  historyPrev.onclick();
+  assert.equal(historyFrame,0);
+  assert.equal(historyTransition,undefined);
+
+  seekRoadHistory(5*historyFramesPerScene-1);
+  historyNext.onclick();
+  assert.equal(activeRoadHistory.year,700);
+  assert.equal(historyTitle.textContent,activeRoadHistory.title);
+  assert.equal(historyTransition,undefined);
+  historyPrev.onclick();
+  assert.equal(activeRoadHistory.year,685);
+  assert.equal(historyTransition.year,700);
+
+  historyPlay.onclick();
+  assert.ok(historyPlayback);
+  assert.equal(historyPlay.title,'一時停止');
+  assert.equal(historyPlay.clips['.play-icon'],true);
+  playRoadHistory(100);
+  playRoadHistory(180);
+  assert.ok(historyFrame > 5*historyFramesPerScene-1);
+  historySlider.value = lastHistoryFrame;
+  historySlider.oninput();
+  assert.equal(historyPlayback,0);
+  assert.equal(historyPlay.title,'最初から再生');
+  assert.ok(historyNext.disabled);
+  historyPlay.onclick();
+  assert.equal(historyFrame,0);
+  closeRoadHistory();
+  assert.equal(historyPlayback,0);
+  assert.equal(historyTransition,undefined);
+  assert.equal(activeRoadHistory,null);
+  assert.ok(historyPanel.hidden);
+  assert.equal(zoom,1);
+  assert.equal(pan.join(','),'6,11');
+`,controls);
+console.log('PASS: road growth and decline interpolate, frame controls and seeking pause playback, and closing restores the map.');

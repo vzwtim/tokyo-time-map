@@ -188,8 +188,8 @@ function drawAtlasOverlay() {
   }
   if (historic) {
     if (story) {
-      if (typeof oldRoadData !== 'undefined' && oldRoadData) drawRoadHistoryNetwork(story,scale,oldRoadData,bounds);
-      drawAncientRoadHistory(story,scale,oldRoadData,bounds);
+      if (typeof oldRoadData !== 'undefined' && oldRoadData) drawRoadHistoryNetwork(story,scale,oldRoadData,bounds,historyTransition);
+      drawAncientRoadHistory(story,scale,oldRoadData,bounds,historyTransition);
     } else {
       if (typeof drawRoadLines==='function') drawRoadLines(bounds,scale);
       if (ancientRoadOverlayVisible()) drawAncientRoadHistory({year:927},scale,oldRoadData,bounds);
