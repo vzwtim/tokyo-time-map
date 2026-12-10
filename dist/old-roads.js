@@ -18,7 +18,7 @@ const cyclingEpisodes=[
   ['R002','高宮','三条大橋','vdv1KIftjIU',{高宮:'0:50', 愛知川:'1:17', 武佐:'2:16', 守山:'3:44', 草津:'4:21', 大津:'6:48', 三条大橋:'8:28'}],
   ['R004','宇都宮','白河','2v_vI3E9cts',{}],
 ];
-let roadCycling=false;
+let roadCycling=new URLSearchParams(location.search).get('cycling')==='1';
 const cyclingByHub=new Map();
 const riddenRoads=new Set(['R001','R002','R003','R005','R303','R312']);
 const riddenSections=[['R004','日本橋','白河'],['R222','今市','大内']];
@@ -306,6 +306,8 @@ for(const [id,speed] of [['roadWalk',4],['roadHorse',8]])$(id).onclick=()=>{
   if(roadStart)roadOptionsChanged();
 };
 $('setRoadOrigin').onclick=()=>{if(roadDestination)setRoadStart(roadDestination);};
+$('roadCycling').setAttribute('aria-pressed',roadCycling);
+$('roadCyclingNote').hidden=!roadCycling;
 $('roadCycling').onclick=()=>{
   roadCycling=!roadCycling;
   $('roadCycling').setAttribute('aria-pressed',roadCycling);
