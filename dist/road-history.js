@@ -606,6 +606,25 @@ function roadHistoryDetailView({center,span}) {
   };
 }
 
+function roadHistoryPlaybackView(scene) {
+  if (!scene.center || scene.overview) return nationalRoadHistoryView();
+
+  const [x,y] = geoXY(scene.center);
+  const radius = Math.max(125, scene.span*1.12)/2;
+  let west = x-radius, east = x+radius, north = y-radius, south = y+radius;
+  for (const [,lon,lat] of scene.sites) {
+    const [siteX,siteY] = geoXY([lon,lat]);
+    west = Math.min(west,siteX);
+    east = Math.max(east,siteX);
+    north = Math.min(north,siteY);
+    south = Math.max(south,siteY);
+  }
+  return {
+    center:[(west+east)/2,(north+south)/2],
+    zoom:Math.min(W*.86/(east-west), H*.74/(south-north))/17
+  };
+}
+
 function applyRoadHistoryView(view) {
   zoom = view.zoom;
   centerAtlasPoint(view.center);
@@ -624,7 +643,7 @@ function startRoadHistoryShot(frame) {
   const scene = roadHistoryStories[index];
   if (!scene) return null;
   const center = pan.map((shift,axis) => warp.base[axis]-shift/(17*zoom));
-  const target = !scene.center || scene.overview ? nationalRoadHistoryView() : roadHistoryDetailView(scene);
+  const target = roadHistoryPlaybackView(scene);
   const distance = Math.hypot(target.center[0]-center[0],target.center[1]-center[1]);
   const pullback = .48*Math.min(1,distance*17*Math.min(zoom,target.zoom)/Math.min(W,H));
   return {frame,end:index*historyFramesPerScene,center,zoom,target,pullback};

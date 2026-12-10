@@ -252,4 +252,27 @@ vm.runInContext(`
   assert.equal(zoom,1);
   assert.equal(pan.join(','),'6,11');
 `,controls);
+vm.runInContext(`
+  // Use the scale of the production map for frame coverage on wide and narrow screens.
+  geoXY = ([lon,lat]) => [lon*90.4,-lat*111.195];
+  const cameraScenes = [ -3500, 685, 771, 1618, 1883, 2025 ];
+  for (const [width,height] of [[1360,760],[390,700],[740,350]]) {
+    W = width;
+    H = height;
+    for (const year of cameraScenes) {
+      const scene = roadHistoryStories.find(item => item.year === year);
+      const view = roadHistoryPlaybackView(scene);
+      const scale = 17*view.zoom;
+      assert.ok(width/scale >= 125 && height/scale >= 125,year);
+      assert.ok(view.zoom < roadHistoryDetailView(scene).zoom,year);
+      for (const [,lon,lat] of scene.sites) {
+        const [x,y] = geoXY([lon,lat]);
+        assert.ok(Math.abs(x-view.center[0])*scale <= width*.43+1e-6,year);
+        assert.ok(Math.abs(y-view.center[1])*scale <= height*.37+1e-6,year);
+      }
+    }
+    const overview = roadHistoryPlaybackView(roadHistoryStories.find(item => item.overview));
+    assert.equal(overview.zoom,nationalRoadHistoryView().zoom);
+  }
+`, controls);
 console.log('PASS: road growth and decline interpolate, auto playback pans and zooms, frame controls hold the view, and closing restores the map.');
