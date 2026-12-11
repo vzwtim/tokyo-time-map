@@ -202,6 +202,8 @@ function drawAtlasOverlay() {
   if (mapView === 'roads') {
     if (story) {
       $('roadVideoCards').hidden=true;
+      $('roadPhotoCards').hidden=true;
+      if(typeof closeRoadPhoto==='function')closeRoadPhoto();
       drawRoadHistorySites(project);
     } else if(typeof drawRoadStops==='function'){
       drawRoadStops(bounds,project);

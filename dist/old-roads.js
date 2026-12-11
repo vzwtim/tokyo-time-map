@@ -129,6 +129,7 @@ function renderCyclingVideos(){
   const videos=roadCycling&&stop?(cyclingByHub.get(stop.hub)??[]):[];
   list.replaceChildren();
   list.hidden=!videos.length;
+  if(typeof renderRoadStopPhotos==='function')renderRoadStopPhotos();
   for(const {video,chapter,road,first,last} of [...videos].sort((a,b)=>Number(!!b.chapter)-Number(!!a.chapter))){
     const link=document.createElement('a');
     const seconds=chapter?.split(':').reduce((total,part)=>total*60+Number(part),0);
@@ -168,6 +169,7 @@ function setRoadStart(stop,recenter=true) {
   if(recenter)centerAtlasPoint(stop.point);
 }
 function selectRoadStop(stop,center=false) {
+  if(typeof closeRoadPhoto==='function')closeRoadPhoto();
   roadDestination=stop;
   updateRoadTrip();
   $('roadSheetBody').scrollTop=0;
@@ -361,10 +363,12 @@ $('railView').addEventListener('pointerdown',event=>{
 
 const roadVideoPins=new Map();
 function closeRoadVideo(){
+  if(typeof closeRoadPhoto==='function')closeRoadPhoto();
   $('roadVideoPlayer').hidden=true;
   $('roadVideoFrame').replaceChildren();
 }
 function openRoadVideo(episode,chapter){
+  if(typeof closeRoadPhoto==='function')closeRoadPhoto();
   const seconds=chapter?chapter.split(':').reduce((sum,part)=>sum*60+Number(part),0):0;
   const title=episode.road+' '+episode.first+'〜'+episode.last;
   $('roadVideoTitle').textContent=title;
@@ -383,17 +387,17 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeRoadVid
 function renderRoadMapVideos(project){
   const holder=$('roadVideoCards');
   holder.hidden=!roadCycling||mapView!=='roads';
-  if(holder.hidden)return;
+  if(holder.hidden){if(typeof renderRoadMapPhotos==='function')renderRoadMapPhotos(project,[]);return;}
   const occupied=[],shown=new Set();
   const bottom=H-Math.max(48,$('roadDock').offsetHeight);
   for(const episode of cyclingMapEpisodes){
     if(shown.size===4)break;
     // Use a visible post within the interval; retain the same geographic anchor while panning.
-    const candidates=episode.stops.map(stop=>({stop,point:project(stop.point)})).filter(({point:[x,y]})=>x>44&&x<W-74&&y>160&&y<bottom-34);
+    const candidates=episode.stops.map(stop=>({stop,point:project(stop.point)})).filter(({point:[x,y]})=>x>50&&x<W-78&&y>174&&y<bottom-34);
     const candidate=candidates[Math.floor(candidates.length/2)];
     if(!candidate)continue;
     const [x,y]=candidate.point;
-    const box=[x-38,y-62,x+38,y-8];
+    const box=[x-47,y-75,x+47,y-8];
     if(occupied.some(b=>box[0]<b[2]+12&&box[2]>b[0]-12&&box[1]<b[3]+12&&box[3]>b[1]-12))continue;
     occupied.push(box);shown.add(episode.video);
     let button=roadVideoPins.get(episode.video);
@@ -406,7 +410,8 @@ function renderRoadMapVideos(project){
       button.append(image,play,label);button.onclick=()=>openRoadVideo(episode);
       holder.append(button);roadVideoPins.set(episode.video,button);
     }
-    button.hidden=false;button.style.transform='translate('+Math.round(x-38)+'px,'+Math.round(y-62)+'px)';
+    button.hidden=false;button.style.transform='translate('+Math.round(x-47)+'px,'+Math.round(y-75)+'px)';
   }
   for(const [id,button] of roadVideoPins)button.hidden=!shown.has(id);
+  if(typeof renderRoadMapPhotos==='function')renderRoadMapPhotos(project,occupied);
 }

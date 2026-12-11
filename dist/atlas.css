@@ -472,10 +472,10 @@ body {padding-bottom:var(--atlas-nav-h)}
 
 /* Small geographic video previews, loaded only for visible completed intervals. */
 .road-video-pins {position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-.road-video-pin {position:absolute;top:0;left:0;width:76px;padding:0;border:2px solid #fff;border-radius:8px;background:#fff;color:#203c35;box-shadow:0 2px 8px #18372b40;pointer-events:auto;cursor:pointer;overflow:hidden;text-align:center}
-.road-video-pin img {display:block;width:72px;height:40px;object-fit:cover;background:#dce7df}
+.road-video-pin {position:absolute;top:0;left:0;width:94px;padding:0;border:2px solid #fff;border-radius:8px;background:#fff;color:#203c35;box-shadow:0 2px 8px #18372b40;pointer-events:auto;cursor:pointer;overflow:hidden;text-align:center}
+.road-video-pin img {display:block;width:90px;height:50px;object-fit:cover;background:#dce7df}
 .road-video-pin small {display:block;padding:2px 3px;font-size:9px;line-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.road-video-play {position:absolute;top:10px;left:25px;display:grid;place-items:center;width:24px;height:22px;border-radius:7px;background:#173f35dc;color:#fff;font-size:12px}
+.road-video-play {position:absolute;top:14px;left:32px;display:grid;place-items:center;width:24px;height:22px;border-radius:7px;background:#173f35dc;color:#fff;font-size:12px}
 .road-video-pin:focus-visible {outline:3px solid #246660;outline-offset:3px}
 .road-video-player {position:absolute;right:12px;top:120px;width:min(300px,calc(100% - 24px));z-index:8;border-radius:12px;background:#fff;box-shadow:0 4px 20px #17372a40;overflow:hidden}
 .road-video-heading {display:flex;align-items:center;gap:8px;padding:4px 8px 4px 12px}
@@ -633,3 +633,23 @@ body {padding-bottom:var(--atlas-nav-h)}
   font:inherit;
 }
 #ancientIndexFocus:enabled {background:#28556c;color:white}
+
+/* Photos stay secondary to video previews; only visible thumbnails are loaded. */
+.road-photo-pins {position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.road-photo-pin {position:absolute;top:0;left:0;width:48px;height:42px;padding:0;border:2px solid #fff;border-radius:6px;background:#fff;box-shadow:0 1px 5px #20372c30;pointer-events:auto;cursor:pointer;overflow:hidden}
+.road-photo-pin img {display:block;width:44px;height:38px;object-fit:cover;background:#dde4df}
+.road-photo-badge {position:absolute;right:0;bottom:0;min-width:15px;padding:0 2px;background:#23372bce;color:#fff;border-radius:4px 0 0 0;font-size:10px;line-height:15px}
+.road-photo-pin:focus-visible {outline:3px solid #246660;outline-offset:3px}
+.road-photo-player {width:min(340px,calc(100% - 24px))}
+.road-photo-image {display:block;width:100%;height:auto;max-height:min(38vh,320px);object-fit:contain;background:#17261f;touch-action:pan-y}
+.road-photo-navigation {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;color:#5b6861;font-size:12px}
+.road-photo-navigation button {width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#263c35;font-size:25px;cursor:pointer}
+.road-photo-navigation button:disabled {opacity:.25;cursor:default}
+.road-photo-player>a {padding-top:0}
+.road-stop-photos {margin:6px 0}
+.road-photo-link {display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:12px;cursor:pointer;overflow:hidden}
+.road-photo-link img {width:52px;height:42px;object-fit:cover}
+#railView:not([data-view="roads"]) :is(.road-photo-pins,.road-photo-player) {display:none}
+
+.road-photo-badge svg {display:block;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5}
+.road-photo-player .road-video-heading strong {font-size:13px}

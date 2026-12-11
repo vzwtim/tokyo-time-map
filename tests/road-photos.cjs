@@ -1,0 +1,57 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),data=JSON.parse(fs.readFileSync(path.join(root,'dist/road-photos.json')));
+const ids=new Set();
+for(const group of data.groups){
+ assert.match(group.album,/^https:\/\/photos\.app\.goo\.gl\//);
+ assert.ok(group.photos.length&&group.geo.every(Number.isFinite));
+ for(const photo of group.photos){
+  assert.ok(!ids.has(photo.id));ids.add(photo.id);
+  assert.ok(photo.width>0&&photo.width<=1280&&photo.height>0&&photo.height<=960);
+  assert.match(photo.date,/^2024-02-\d\d$/);
+  for(const key of ['source','thumb']){
+   assert.match(photo[key],/^media\/roads\/tokaido\/[\w-]+\.webp$/);
+   const file=fs.readFileSync(path.join(root,'dist',photo[key]));
+   assert.equal(file.toString('ascii',0,4),'RIFF');assert.equal(file.toString('ascii',8,12),'WEBP');
+   assert.ok(!file.includes(Buffer.from('EXIF')),'Published photo must not contain original GPS/EXIF');
+  }
+ }
+}
+assert.equal(ids.size,43);
+class Element{
+ constructor(){this.hidden=false;this.children=[];this.attributes={};this.style={};this.disabled=false;this.offsetHeight=48;}
+ append(...children){this.children.push(...children);} replaceChildren(...children){this.children=[...children];}
+ getAttribute(k){return this.attributes[k];}setAttribute(k,v){this.attributes[k]=v;}removeAttribute(k){delete this.attributes[k];}
+ addEventListener(){}get firstChild(){return this.children[0];}get lastChild(){return this.children.at(-1);}
+}
+const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id);};
+let requests=0,draws=0,videoCloses=0;
+const context=vm.createContext({assert,console,Map,Set,fetch:async()=>{requests++;return {ok:true,json:async()=>data};},
+ $:get,geoXY:x=>x,requestDraw:()=>draws++,closeRoadVideo:()=>videoCloses++,
+ document:{createElement:()=>new Element(),addEventListener(){}},roadCycling:false,roadStart:null,roadDestination:null,mapView:'roads',W:390,H:790});
+vm.runInContext(fs.readFileSync(path.join(root,'dist/road-photos.js'),'utf8'),context);
+(async()=>{
+ vm.runInContext('loadRoadPhotos()',context);assert.equal(requests,0,'No album load before cycling is enabled');
+ await vm.runInContext('roadCycling=true;loadRoadPhotos();roadPhotoRequest',context);
+ assert.equal(requests,1);assert.equal(draws,1);
+ await vm.runInContext('loadRoadPhotos();roadPhotoRequest',context);assert.equal(requests,1,'One cached metadata request');
+ vm.runInContext(`
+ const groups=roadPhotoGroups.slice(0,3).map((group,i)=>({...group,id:'group-'+i,point:[150+i*20,320]}));
+ const none=layoutRoadPhotoPins(groups,x=>x,{width:390,height:790,bottom:742,occupied:[[95,235,215,335]]});
+ assert.equal(none.length,0,'Photos cannot cover video reservations');
+ const clustered=layoutRoadPhotoPins(groups,x=>x,{width:390,height:790,bottom:742});
+ assert.equal(clustered.length,1);assert.equal(clustered[0].groups.length,3,'Nearby photos share one marker');
+ const scattered=groups.map((g,i)=>({...g,point:[80+i*100,210+i*160]}));
+ assert.equal(layoutRoadPhotoPins(scattered,x=>x,{width:390,height:790,bottom:742,limit:2}).length,2);
+ assert.equal(layoutRoadPhotoPins([{...groups[0],point:[150,760]}],x=>x,{width:390,height:790,bottom:742}).length,0,'No photo marker under bottom sheet');
+ const pair=roadPhotoGroups.find(g=>g.photos.length>1);
+ openRoadPhoto([pair]);assert.equal(roadPhotoGallery.index,0);
+ assert.equal($('roadPhotoPrevious').disabled,true);
+ stepRoadPhoto(1);assert.equal(roadPhotoGallery.index,1);assert.ok($('roadPhotoImage').src.endsWith('.webp'));
+ stepRoadPhoto(100);assert.equal(roadPhotoGallery.index,pair.photos.length-1);assert.equal($('roadPhotoNext').disabled,true);
+ closeRoadPhoto();assert.equal(roadPhotoGallery,null);assert.equal($('roadPhotoPlayer').hidden,true);
+ renderRoadMapPhotos(x=>x,[]);roadCycling=false;renderRoadMapPhotos(x=>x,[]);assert.equal($('roadPhotoCards').hidden,true);
+ `,context);
+ assert.equal(videoCloses,1);
+ console.log('PASS: 43 curated photos; metadata stripped; lazy loading; video-first reservations; clustered, limited pins; gallery navigation and cleanup.');
+})().catch(error=>{console.error(error);process.exitCode=1;});
