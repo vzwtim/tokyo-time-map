@@ -4,10 +4,13 @@ let roadPhotoGroups=null,roadPhotoRequest=null,roadPhotoGallery=null;
 const roadPhotoPins=new Map();
 function loadRoadPhotos(){
   if(roadPhotoGroups||roadPhotoRequest||!roadCycling)return;
-  roadPhotoRequest=fetch('road-photos.json?v=4').then(response=>{
+  roadPhotoRequest=fetch('road-photos.json?v=5').then(response=>{
     if(!response.ok)throw Error('photos');return response.json();
   }).then(data=>{
-    roadPhotoGroups=data.groups.map(group=>({...group,point:geoXY(group.geo)}));
+    roadPhotoGroups=data.groups.map(group=>({...group,point:group.geo?geoXY(group.geo):null}));
+    const koshu=roadPhotoGroups.filter(group=>group.road==='R003');
+    const gallery=$('koshuPhotoGallery');
+    gallery.onclick=()=>openRoadPhoto(koshu);
     renderRoadStopPhotos();requestDraw();
   }).catch(()=>{
     const list=$('roadPhotos');list.replaceChildren();
@@ -17,7 +20,7 @@ function loadRoadPhotos(){
   }).finally(()=>{roadPhotoRequest=null;});
 }
 function photoEntries(groups){
-  return groups.flatMap(group=>group.photos.map(photo=>({...photo,album:group.album,stop:group.stop}))).sort((a,b)=>(a.capturedAt??a.date??'').localeCompare(b.capturedAt??b.date??''));
+  return groups.flatMap(group=>group.photos.map(photo=>({...photo,album:group.album,stop:group.stop}))).sort((a,b)=>Number(!!b.favorite)-Number(!!a.favorite)||(a.capturedAt??a.date??'').localeCompare(b.capturedAt??b.date??''));
 }
 function closeRoadPhoto(){
   if(!roadPhotoGallery)return;
@@ -65,6 +68,7 @@ $('roadPhotoImage').addEventListener('pointerup',event=>{
 $('roadPhotoImage').addEventListener('pointercancel',()=>{roadPhotoTouch=null;});
 function renderRoadStopPhotos(){
   const list=$('roadPhotos');list.replaceChildren();list.hidden=true;
+  $('koshuPhotoGallery').hidden=!roadCycling||!roadPhotoGroups;
   if(!roadCycling)return;
   if(!roadPhotoGroups){loadRoadPhotos();return;}
   const stop=roadDestination??roadStart;if(!stop)return;
@@ -78,7 +82,7 @@ function renderRoadStopPhotos(){
 }
 // Videos reserve space first. Photos never displace them; nearby photos share one pin.
 function layoutRoadPhotoPins(groups,project,{width,height,bottom,occupied=[],limit=3,detail=false,visibleIds=roadPhotoPins}){
-  const candidates=groups.map(group=>({group,point:project(group.point)})).filter(({point:[x,y]})=>x>32&&x<width-76&&y>168&&y<bottom-16)
+  const candidates=groups.filter(group=>group.point).map(group=>({group,point:project(group.point)})).filter(({point:[x,y]})=>x>32&&x<width-76&&y>168&&y<bottom-16)
     .sort((a,b)=>Number(visibleIds.has(b.group.id))-Number(visibleIds.has(a.group.id))||(a.point[0]-width/2)**2+(a.point[1]-height/2)**2-((b.point[0]-width/2)**2+(b.point[1]-height/2)**2));
   const pins=[],used=new Set(),intersects=(a,b)=>a[0]<b[2]+18&&a[2]>b[0]-18&&a[1]<b[3]+18&&a[3]>b[1]-18;
   for(const {group,point:[x,y]} of candidates){

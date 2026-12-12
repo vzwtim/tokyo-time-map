@@ -5,7 +5,7 @@ const ids=new Set();
 for(const group of data.groups){
  if(group.road==='R003')assert.equal(group.album,null);
  else assert.match(group.album,/^https:\/\/photos\.app\.goo\.gl\//);
- assert.ok(group.photos.length&&group.geo.every(Number.isFinite));
+ assert.ok(group.photos.length&&(group.geo===null ? group.road==='R003'&&group.hub===null : group.geo.every(Number.isFinite)));
  for(const photo of group.photos){
   assert.ok(!ids.has(photo.id));ids.add(photo.id);
   assert.ok(photo.width>0&&photo.width<=1280&&photo.height>0&&photo.height<=960);
@@ -20,14 +20,15 @@ for(const group of data.groups){
   }
  }
 }
-assert.equal(ids.size,154);
+assert.equal(ids.size,169);
 assert.equal([...ids].filter(id=>id.startsWith('tokaido-')&&!id.startsWith('tokaido-extra-')).length,43,'Original Tokaido selection is preserved');
 const photosOnRoad=road=>data.groups.filter(g=>g.road===road).reduce((sum,g)=>sum+g.photos.length,0);
-assert.equal(photosOnRoad('R001'),94);assert.equal(photosOnRoad('R005'),39);assert.equal(photosOnRoad('R003'),21);
+assert.equal(photosOnRoad('R001'),94);assert.equal(photosOnRoad('R005'),39);assert.equal(photosOnRoad('R003'),36);
+assert.equal(data.groups.flatMap(g=>g.photos).filter(p=>p.favorite).length,12);
 const sourceRoads=JSON.parse(fs.readFileSync(path.join(root,'dist/old-roads.json')));
 for(const group of data.groups){
  const road=sourceRoads.find(r=>r[0]===group.road);
- assert.ok(road&&road[3].some(s=>s[5]===group.hub),'Photo gallery belongs to a real post on its own road');
+ assert.ok(road&&(group.geo===null||road[3].some(s=>s[5]===group.hub)),'Photo gallery belongs to a real post on its own road');
 }
 
 class Element{
@@ -59,6 +60,11 @@ vm.runInContext(fs.readFileSync(path.join(root,'dist/road-photos.js'),'utf8'),co
  const scattered=groups.map((g,i)=>({...g,point:[80+i*100,210+i*160]}));
  assert.equal(layoutRoadPhotoPins(scattered,x=>x,{width:390,height:790,bottom:742,limit:2}).length,2);
  assert.equal(layoutRoadPhotoPins([{...groups[0],point:[150,760]}],x=>x,{width:390,height:790,bottom:742}).length,0,'No photo marker under bottom sheet');
+ assert.equal($('koshuPhotoGallery').hidden,false);
+ $('koshuPhotoGallery').onclick();
+ assert.equal(roadPhotoGallery.photos.length,36);
+ assert.ok(roadPhotoGallery.photos.slice(0,12).every(photo=>photo.favorite));
+ closeRoadPhoto();
  const pair=roadPhotoGroups.find(g=>g.photos.length>1);
  openRoadPhoto([pair]);assert.equal(roadPhotoGallery.index,0);
  assert.equal($('roadPhotoPrevious').disabled,true);
@@ -67,6 +73,6 @@ vm.runInContext(fs.readFileSync(path.join(root,'dist/road-photos.js'),'utf8'),co
  assert.equal($('roadPhotoBackdrop').hidden,false);$('roadPhotoBackdrop').onclick();assert.equal($('roadPhotoBackdrop').hidden,true);assert.equal(roadPhotoGallery,null);assert.equal($('roadPhotoPlayer').hidden,true);
  renderRoadMapPhotos(x=>x,[]);roadCycling=false;renderRoadMapPhotos(x=>x,[]);assert.equal($('roadPhotoCards').hidden,true);
  `,context);
- assert.equal(videoCloses,1);
- console.log('PASS: 154 curated photos across Tokaido, Nikko, and Koshu; metadata stripped; lazy loading; video-first reservations; clustered, limited pins; gallery navigation and cleanup.');
+ assert.equal(videoCloses,2);
+ console.log('PASS: 169 curated photos across Tokaido, Nikko, and Koshu; metadata stripped; lazy loading; video-first reservations; clustered, limited pins; gallery navigation and cleanup.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

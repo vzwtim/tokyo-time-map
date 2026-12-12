@@ -163,6 +163,127 @@
       "file": "IMG20241102181640.jpg",
       "sha256": "333d91111ca7947343693f102f41ecce49913d83c26015bb7533ac57e16b2003",
       "caption": "甲府・夜の武田信玄公像"
+    },
+    {
+      "id": "koshu-companion-16",
+      "file": "1797053260394.jpg",
+      "sha256": "c5b1ca972730353b2e2a52f447ae6755404fab3a6d225718512ac939e6251b38",
+      "caption": "青空の下、坂道を走る",
+      "geo": null,
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-19",
+      "file": "1797053291787.jpg",
+      "sha256": "7f6a06e640600614bfa1a2c1d4f3b1b32ca3bd5d2c77a1a25d5bdf7c7fcdc140",
+      "caption": "自転車を押して林の旧道へ",
+      "geo": null,
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-20",
+      "file": "1797053304198.jpg",
+      "sha256": "c8ecc591f5366f2fe90168002996acbe518bb40898550edfd757e4d0e770729f",
+      "caption": "木漏れ日の中の案内板",
+      "geo": null,
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-30",
+      "file": "1797053398461.jpg",
+      "sha256": "a27a19a9e6cd751256ac24cda959a9fa78bc392157d724c7c7428923b7f918fe",
+      "caption": "市街地に入るころ",
+      "geo": null,
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-33",
+      "file": "1797053456152.jpg",
+      "sha256": "cdc97a73f495a5c498b809d20cdb0c990e0cec7cc84106841971ea63edac2bbc",
+      "caption": "夜の街を走る",
+      "geo": null,
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-34",
+      "file": "1797053461699.jpg",
+      "sha256": "d4552894ea807ca846f18d3a3fcb952368c830502f1ee01a473f711371e511ef",
+      "caption": "夜の市街地でひと休み",
+      "geo": null,
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-37",
+      "file": "1797053475853.jpg",
+      "sha256": "cd3119d79c8628a52683353edec4fdfad4a33083241a873ca10d1ed665a73e45",
+      "caption": "夜の広い交差点",
+      "geo": null,
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-40",
+      "file": "1797053514416.jpg",
+      "sha256": "b8c124823fe692fd858e701a9caafe5576d340b16ee83bd354350e5b94eb04b9",
+      "caption": "日本橋で旅の記念撮影",
+      "geo": [
+        139.77453,
+        35.68409
+      ],
+      "locationEvidence": "日本橋の橋詰と装飾灯、背後の建物を照合",
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-42",
+      "file": "1797053566806.jpg",
+      "sha256": "40a61621cb6f3ef368105690aec5082113444e5029072bddd3b7533a09fa5507",
+      "caption": "川沿いで空を見上げる",
+      "geo": null,
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-44",
+      "file": "1797053612497.jpg",
+      "sha256": "07e014bdc613e37148659cb3e973f5a2c3d4387076a22540632a1835700c16ff",
+      "caption": "山の向こうに富士山",
+      "geo": null,
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-45",
+      "file": "1797053654274.jpg",
+      "sha256": "f6eeb95ba9e27960c713f7c1c1c1c0fb6424a1fa5354a8aaea5a8a1c9204bf62",
+      "caption": "街道沿いの路地",
+      "geo": null,
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-46",
+      "file": "1797053702639.jpg",
+      "sha256": "127ded268d122413ede068ba9213db4f1a0df0e46794a089c848b980fa92d721",
+      "caption": "帰り道の駅",
+      "geo": null,
+      "favorite": true
+    },
+    {
+      "id": "koshu-companion-18",
+      "file": "1797053285678.jpg",
+      "sha256": "086ed12d6f9bf5ae7c06ab57ba9a6ddb585728b3ad3f7c3e99c008b9321637c3",
+      "caption": "自転車を停めて山並みを眺める",
+      "geo": null
+    },
+    {
+      "id": "koshu-companion-25",
+      "file": "1797053349371.jpg",
+      "sha256": "eed788060284b23d44eb60da076b8499ddf3384bc451e7326393c0be01c0e650",
+      "caption": "道中でそばと天ぷら",
+      "geo": null
+    },
+    {
+      "id": "koshu-companion-29",
+      "file": "1797053379638.jpg",
+      "sha256": "873210d6ccd8aa5e39fbe70c2cb5259150d596008e518d16ceac50c662836f93",
+      "caption": "林の中の古道をたどる",
+      "geo": null
     }
   ]
 }

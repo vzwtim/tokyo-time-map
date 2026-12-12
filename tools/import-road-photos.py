@@ -28,13 +28,16 @@ with ZipFile(args.archive) as z:
   raw=z.read(names[picked['file']]);assert hashlib.sha256(raw).hexdigest()==picked['sha256'],picked['file']
   image=Image.open(io.BytesIO(raw));exif=image.getexif();gps=exif.get_ifd(34853)
   geo=picked.get('geo')
-  if geo is None:
+  if 'geo' not in picked:
    assert gps.get(2) and gps.get(4),picked['file']
    geo=[degrees(gps[4])*(-1 if gps.get(3)=='W' else 1),degrees(gps[2])*(-1 if gps.get(1)=='S' else 1)]
-  else:
+  elif geo is not None:
    assert picked.get('locationEvidence'),picked['file']
-  nearest=min((project(geo,p) for p in road[2]),key=lambda q:q['error']);assert nearest['error']<2,picked['file']
-  stop=min(road[3],key=lambda s:km(geo,s[3:5]))
+  stop=None
+  if geo is not None:
+   nearest=min((project(geo,p) for p in road[2]),key=lambda q:q['error']);assert nearest['error']<2,picked['file']
+   stop=min(road[3],key=lambda s:km(geo,s[3:5]))
+   geo=[round(v,6) for v in nearest['point']]
   timestamp=exif.get_ifd(34665).get(36867) or exif.get(306)
   date=timestamp[:10].replace(':','-') if timestamp else None
   captured=date+'T'+timestamp[11:19] if timestamp else None
@@ -46,10 +49,10 @@ with ZipFile(args.archive) as z:
    target=out/(picked['id']+suffix+'.webp')
    if not target.exists():
     copy=image.copy();copy.thumbnail(size);copy.save(target,quality=quality,method=6,exif=b'')
-  photos.append({'id':picked['id'],'caption':picked['caption'],'date':date,'capturedAt':captured,'hub':stop[5],'stop':stop[0],'geo':[round(v,6) for v in nearest['point']],'source':'media/roads/'+slug+'/'+picked['id']+'.webp','thumb':'media/roads/'+slug+'/'+picked['id']+'-thumb.webp','width':view.width,'height':view.height})
+  photos.append({'id':picked['id'],'caption':picked['caption'],'date':date,'capturedAt':captured,'hub':stop[5] if stop else None,'stop':stop[0] if stop else None,'geo':geo,**({'favorite':True} if picked.get('favorite') else {}),'source':'media/roads/'+slug+'/'+picked['id']+'.webp','thumb':'media/roads/'+slug+'/'+picked['id']+'-thumb.webp','width':view.width,'height':view.height})
 groups=[]
 for photo in photos:
- group=next((g for g in groups if g['hub']==photo['hub'] and km(g['geo'],photo['geo'])<1.8),None)
+ group=next((g for g in groups if g['hub']==photo['hub'] and (photo['geo'] is None or km(g['geo'],photo['geo'])<1.8)),None)
  if not group:
   group={'id':photo['id'],'road':selection['road'],'hub':photo['hub'],'stop':photo['stop'],'geo':photo['geo'],'album':selection.get('album'),'photos':[]};groups.append(group)
  group['photos'].append(photo)
