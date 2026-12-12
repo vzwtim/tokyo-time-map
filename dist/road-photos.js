@@ -4,7 +4,7 @@ let roadPhotoGroups=null,roadPhotoRequest=null,roadPhotoGallery=null;
 const roadPhotoPins=new Map();
 function loadRoadPhotos(){
   if(roadPhotoGroups||roadPhotoRequest||!roadCycling)return;
-  roadPhotoRequest=fetch('road-photos.json?v=3').then(response=>{
+  roadPhotoRequest=fetch('road-photos.json?v=4').then(response=>{
     if(!response.ok)throw Error('photos');return response.json();
   }).then(data=>{
     roadPhotoGroups=data.groups.map(group=>({...group,point:geoXY(group.geo)}));
@@ -17,7 +17,7 @@ function loadRoadPhotos(){
   }).finally(()=>{roadPhotoRequest=null;});
 }
 function photoEntries(groups){
-  return groups.flatMap(group=>group.photos.map(photo=>({...photo,album:group.album,stop:group.stop}))).sort((a,b)=>(a.capturedAt??a.date).localeCompare(b.capturedAt??b.date));
+  return groups.flatMap(group=>group.photos.map(photo=>({...photo,album:group.album,stop:group.stop}))).sort((a,b)=>(a.capturedAt??a.date??'').localeCompare(b.capturedAt??b.date??''));
 }
 function closeRoadPhoto(){
   if(!roadPhotoGallery)return;
@@ -35,7 +35,7 @@ function updateRoadPhoto(){
   $('roadPhotoTitle').textContent=photo.caption;
   $('roadPhotoImage').width=photo.width;$('roadPhotoImage').height=photo.height;
   $('roadPhotoImage').alt=photo.caption;$('roadPhotoImage').src=photo.source;
-  $('roadPhotoMeta').textContent=photo.date.replaceAll('-','.')+' · '+(index+1)+' / '+photos.length;
+  $('roadPhotoMeta').textContent=(photo.date?photo.date.replaceAll('-','.')+' · ':'')+(index+1)+' / '+photos.length;
   const external=$('roadPhotoExternal');
   external.hidden=!photo.album;
   if(photo.album)external.href=photo.album;

@@ -27,14 +27,20 @@ with ZipFile(args.archive) as z:
  for picked in selection['photos']:
   raw=z.read(names[picked['file']]);assert hashlib.sha256(raw).hexdigest()==picked['sha256'],picked['file']
   image=Image.open(io.BytesIO(raw));exif=image.getexif();gps=exif.get_ifd(34853)
-  assert gps.get(2) and gps.get(4),picked['file']
-  geo=[degrees(gps[4])*(-1 if gps.get(3)=='W' else 1),degrees(gps[2])*(-1 if gps.get(1)=='S' else 1)]
+  geo=picked.get('geo')
+  if geo is None:
+   assert gps.get(2) and gps.get(4),picked['file']
+   geo=[degrees(gps[4])*(-1 if gps.get(3)=='W' else 1),degrees(gps[2])*(-1 if gps.get(1)=='S' else 1)]
+  else:
+   assert picked.get('locationEvidence'),picked['file']
   nearest=min((project(geo,p) for p in road[2]),key=lambda q:q['error']);assert nearest['error']<2,picked['file']
   stop=min(road[3],key=lambda s:km(geo,s[3:5]))
-  captured=str(exif.get_ifd(34665).get(36867) or exif.get(306))
-  date=captured[:10].replace(':','-')
-  captured=date+'T'+captured[11:19]
+  timestamp=exif.get_ifd(34665).get(36867) or exif.get(306)
+  date=timestamp[:10].replace(':','-') if timestamp else None
+  captured=date+'T'+timestamp[11:19] if timestamp else None
   image=ImageOps.exif_transpose(image).convert('RGB')
+  if crop:=picked.get('crop'):
+   image=image.crop(tuple(round(value*side) for value,side in zip(crop,image.size*2)))
   view=image.copy();view.thumbnail((1280,960))
   for suffix,size,quality in [('',(1280,960),78),('-thumb',(240,180),72)]:
    target=out/(picked['id']+suffix+'.webp')
