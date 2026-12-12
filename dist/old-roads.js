@@ -267,6 +267,7 @@ function drawRoadLines(bounds,scale) {
   }
   ctx.globalAlpha=1;
 }
+let roadStopLabelBand=0, visibleRoadLabels=new Set();
 function drawRoadStops(bounds,project) {
   if(!roadStart)return;
   const plotted=new Set();
@@ -278,26 +279,41 @@ function drawRoadStops(bounds,project) {
   focus(roadStart,5,'#d56234');
   if(roadDestination&&roadDestination.hub!==roadStart.hub)focus(roadDestination,5,transferColor);
   for(const step of roadTrip)if(!step.road&&!step.from.junction&&!plotted.has(step.from.hub))focus(step.from,4,transferColor);
-  const overview=zoom<.18;
-  const labelCells=new Set();
-  const cellWidth=zoom<.08?132:96;
-  const cellHeight=zoom<.08?76:48;
+  // Each band has separate enter and exit scales so pinch jitter cannot flip density.
+  if(roadStopLabelBand===0&&zoom>=.095)roadStopLabelBand=1;
+  if(roadStopLabelBand===1&&zoom<.067)roadStopLabelBand=0;
+  if(roadStopLabelBand===1&&zoom>=.205)roadStopLabelBand=2;
+  if(roadStopLabelBand===2&&zoom<.155)roadStopLabelBand=zoom<.067?0:1;
+  const candidates=[];
   for(const stop of roadNetwork.stops){
-    if(plotted.has(stop.hub)||(overview&&stop.kind==='waypoint'))continue;
+    if(plotted.has(stop.hub)||(roadStopLabelBand<2&&stop.kind==='waypoint'))continue;
     const [x,y]=roadDisplayPoint(stop);
     if(x<bounds[0]||x>bounds[2]||y<bounds[1]||y>bounds[3])continue;
     plotted.add(stop.hub);
     const hub=roadNetwork.groups.get(stop.hub).length>1;
+    const mainRoad=/^R00[1-5]$/.test(stop.road.id);
+    candidates.push({stop,hub,mainRoad,screen:project([x,y])});
+  }
+  // Draw previous labels first; Canvas collision checks then admit labels in the free space.
+  candidates.sort((a,b)=>Number(visibleRoadLabels.has(b.stop.hub))-Number(visibleRoadLabels.has(a.stop.hub))||
+    Number(b.hub)-Number(a.hub)||Number(b.mainRoad)-Number(a.mainRoad));
+  const labels=new Set(), labelCenters=[];
+  const bottom=H-Math.max(48,$('roadDock').offsetHeight);
+  const spacing=[[105,62],[76,40],[24,17]][roadStopLabelBand];
+  for(const {stop,hub,mainRoad,screen} of candidates){
+    const [sx,sy]=screen;
+    const inset=visibleRoadLabels.has(stop.hub)?5:18;
+    const label=(hub||mainRoad||roadStopLabelBand>0)&&sx>=inset&&sx<=W-inset&&sy>=107+inset&&sy<=bottom-inset&&
+      !labelCenters.some(([lx,ly])=>Math.abs(sx-lx)<spacing[0]&&Math.abs(sy-ly)<spacing[1]);
     const ridden=roadCycling&&riddenHubs.has(stop.hub);
     if(roadCycling&&!ridden)ctx.globalAlpha=.48;
-    const screen=project([x,y]);
-    const cell=Math.floor(screen[0]/cellWidth)+':'+Math.floor(screen[1]/cellHeight);
-    const label=!overview||(!labelCells.has(cell)&&(hub||zoom>=.08||stop.road.id.match(/^R00[1-5]$/)));
-    if (overview&&label) labelCells.add(cell);
-    atlasDot(screen,{label:label?stop.name:null,color:roadCycling?(ridden?'#145c4c':'#87938a'):stop.road.color,radius:hub?3.6:stop.kind==='waypoint'?1.7:zoom<.12?1.8:2.8,subtle:stop.kind==='waypoint',
+    const count=atlasLabels.length;
+    atlasDot(screen,{label:label?stop.name:null,color:roadCycling?(ridden?'#145c4c':'#87938a'):stop.road.color,radius:hub?3.6:stop.kind==='waypoint'?1.7:roadStopLabelBand===0?1.8:2.8,subtle:stop.kind==='waypoint',
       action:origin=>origin?setRoadStart(stop):selectRoadStop(stop)});
+    if(atlasLabels.length>count){labels.add(stop.hub);labelCenters.push(screen);}
     ctx.globalAlpha=1;
   }
+  visibleRoadLabels=labels;
 }
 function focusSelectedRoad(){
   if(!roadStart)return false;
@@ -361,7 +377,7 @@ $('railView').addEventListener('pointerdown',event=>{
   if(!event.target.closest('.road-search,#roadOrigin'))closeRoadSearch();
 });
 
-const roadVideoPins=new Map();
+const roadVideoPins=new Map(), roadVideoAnchors=new Map();
 function closeRoadVideo(){
   if(typeof closeRoadPhoto==='function')closeRoadPhoto();
   $('roadVideoPlayer').hidden=true;
@@ -390,15 +406,21 @@ function renderRoadMapVideos(project){
   if(holder.hidden){if(typeof renderRoadMapPhotos==='function')renderRoadMapPhotos(project,[]);return;}
   const occupied=[],shown=new Set();
   const bottom=H-Math.max(48,$('roadDock').offsetHeight);
-  for(const episode of cyclingMapEpisodes){
-    if(shown.size===4)break;
-    // Use a visible post within the interval; retain the same geographic anchor while panning.
-    const candidates=episode.stops.map(stop=>({stop,point:project(stop.point)})).filter(({point:[x,y]})=>x>50&&x<W-78&&y>174&&y<bottom-34);
-    const candidate=candidates[Math.floor(candidates.length/2)];
+  const episodes=[...cyclingMapEpisodes].sort((a,b)=>
+    Number(roadVideoAnchors.has(b.video))-Number(roadVideoAnchors.has(a.video)));
+  for(const episode of episodes){
+    if(shown.size===(W<600?2:4))break;
+    const previous=roadVideoAnchors.get(episode.video);
+    const candidates=episode.stops.map(stop=>({stop,point:project(stop.point)})).filter(({stop,point:[x,y]})=>{
+      const inset=stop===previous?6:24;
+      return x>47+inset&&x<W-47-inset&&y>172+inset&&y<bottom-inset;
+    });
+    const candidate=candidates.find(({stop})=>stop===previous)??candidates[Math.floor(candidates.length/2)];
     if(!candidate)continue;
     const [x,y]=candidate.point;
     const box=[x-47,y-75,x+47,y-8];
     if(occupied.some(b=>box[0]<b[2]+12&&box[2]>b[0]-12&&box[1]<b[3]+12&&box[3]>b[1]-12))continue;
+    roadVideoAnchors.set(episode.video,candidate.stop);
     occupied.push(box);shown.add(episode.video);
     let button=roadVideoPins.get(episode.video);
     if(!button){
@@ -412,6 +434,9 @@ function renderRoadMapVideos(project){
     }
     button.hidden=false;button.style.transform='translate('+Math.round(x-47)+'px,'+Math.round(y-75)+'px)';
   }
-  for(const [id,button] of roadVideoPins)button.hidden=!shown.has(id);
+  for(const [id,button] of roadVideoPins){
+    button.hidden=!shown.has(id);
+    if(button.hidden)roadVideoAnchors.delete(id);
+  }
   if(typeof renderRoadMapPhotos==='function')renderRoadMapPhotos(project,occupied);
 }
