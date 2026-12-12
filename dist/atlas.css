@@ -679,3 +679,6 @@ body {padding-bottom:var(--atlas-nav-h)}
 #livingAddPerson:not(:disabled),#livingCancelEdit {background:var(--mode-soft)}
 #livingPeople button:last-child {color:#8d443e}
 #livingPeopleEditor {padding-bottom:4px;margin-bottom:4px}
+
+#koshuPhotoGallery {padding:0 10px;margin:6px 0}
+#koshuPhotoGallery[hidden] {display:none}
