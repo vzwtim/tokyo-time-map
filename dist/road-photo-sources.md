@@ -4,24 +4,27 @@
 |---|---|---:|---|
 |東海道|2024年2月14日〜19日|94枚（初回43枚＋追加51枚）|[共有アルバム](https://photos.app.goo.gl/T938bzhp82bHQz6a6)|
 |日光街道|2024年5月4日〜5日|39枚|[共有アルバム](https://photos.app.goo.gl/U1qXkynwnjBj8dtr5)|
+|甲州街道|2024年11月2日|27枚|非公開|
 
-街並み・道標・石畳・社寺・川や海の景観・旅先の食事を中心に133枚を選んで掲載。似た構図の連写や人物が主役の写真は選定から外しています。
+街並み・道標・石畳・社寺・川や海の景観・旅先の食事を中心に160枚を選んで掲載。同じ構図の連写は絞り、街道や旅の様子が伝わる写真を選んでいます。
 
 - 撮影位置が残る写真を使用し、その付近の収録街道へ表示位置を寄せています。撮影地点そのものを正確に示すナビゲーションではありません。街道を離れた景観写真もあるため、写真の題名と撮影地点付近の宿場は一致しない場合があります。
 - 写真に埋め込まれたEXIF・位置情報は公開用画像から除去。原寸を置かず、地図用サムネイルと閲覧用のWebPに分けて軽量化しています。
 - 動画の表示を優先し、写真は動画に重ならない場所に配置。近接した写真はまとめ、スマホは最大2か所、広い画面は最大3か所です。宿場を選び、下の引き出しを開いても付近の写真を見られます。
 - 同じ場所の写真は撮影日時の順で閲覧できます。別アルバムの写真がまとまった場合も、選択中の写真の元アルバムへ移動できます。
-- 甲州街道は写真未登録です。
+- 甲州街道は撮影位置が残る下諏訪〜甲府の写真を掲載しています。
+- 宿場名が見える縮尺まで拡大すると、写真の小窓を地図上の位置と線で結びます。写真の拡大表示は枠外をタップすると閉じます。
 
 ## 更新
 
-手選別した元ファイル名・照合用ハッシュ・写真の題名は `tools/road-data/tokaido-photo-selection.json` と `tools/road-data/nikko-photo-selection.json` に記録しています。
+手選別した元ファイル名・照合用ハッシュ・写真の題名は `tools/road-data/tokaido-photo-selection.json` 、`tools/road-data/nikko-photo-selection.json`、`tools/road-data/koshu-photo-selection.json` に記録しています。
 
 Pillowとpillow-heifを導入後、次のコマンドで公開用画像と `dist/road-photos.json` を再生成できます。対象アルバムの登録だけを置き換え、他のアルバムと既存の公開画像を保持します。
 
 ```
 python tools/import-road-photos.py /path/to/tokaido.zip
 python tools/import-road-photos.py /path/to/nikko.zip --selection tools/road-data/nikko-photo-selection.json
+python tools/import-road-photos.py /path/to/koshu.zip --selection tools/road-data/koshu-photo-selection.json
 ```
 
 元のアルバムや原寸写真は変更しません。
