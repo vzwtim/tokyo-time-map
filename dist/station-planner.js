@@ -2,6 +2,7 @@
 
 const planner = $('stationPlanner');
 const plannerInput = $('plannerInput');
+const LIVING_PEOPLE_MAX = 6;
 const plannerPeople = {living:[],meeting:[]};
 let plannerDecisionId = null, householdRentPromise;
 let pendingPlannerId = null;
@@ -235,11 +236,12 @@ function openPlanner(kind) {
   clearPlannerSelection();
   plannerInput.setCustomValidity('');
   $('livingControls').hidden = !living;
+  $('livingPeopleEditor').hidden = !living;
   $('meetingControls').hidden = living;
   $('drinkPreferences').hidden = living;
   $('plannerFeedback').hidden=true;
   plannerDecisionId=null;
-  $('plannerStatus').textContent = '';
+  $('plannerStatus').textContent = living ? '2人分の職場の駅を入れると候補が表示されます。' : '';
   $('plannerResults').replaceChildren();
   $('sumuLink').hidden = !living;
   $('plannerNote').textContent = living ? '東京圏の掲載相場を使用 · 通勤時間は反対方向の経路を使った概算' : '所要時間は概算 · 新幹線を除く';
@@ -338,6 +340,10 @@ function selectPlannerCandidate(id,center=false,toggle=false) {
 }
 function updatePlannerSummary(){
   const row=plannerCandidates.find(entry=>entry.station.id===pickedPlannerId);
+  if (plannerMode === 'living') {
+    $('plannerMeta').textContent = plannerPeople.living.length + '人の職場の駅を確認・変更';
+    return;
+  }
   $('plannerMeta').textContent=row
     ?row.station.name+' · '+(plannerMode==='meeting'&&meetingOrder==='total'?'合計 '+Math.round(row.total):'最長 '+Math.round(row.longest))+'分'
     :'条件を調整';
@@ -426,34 +432,75 @@ function showPlannerMessage(message=''){
   $('plannerFeedback').hidden=!message;
 }
 function renderPlannerPeople(){
-  const ids=plannerPeople[plannerMode], list=$('plannerPeople');
+  const living = plannerMode === 'living';
+  const ids = plannerPeople[plannerMode];
+  const list = $(living ? 'livingPeople' : 'plannerPeople');
   list.replaceChildren();
   for(const [index,id] of ids.entries()){
-    const person=document.createElement('span'),button=document.createElement('button'),dot=document.createElement('i'),remove=document.createElement('button');
+    const person=document.createElement(living ? 'li' : 'span'),button=document.createElement('button'),dot=document.createElement('i'),remove=document.createElement('button');
     person.className='planner-person';
     person.classList.toggle('is-editing',index===plannerEditingIndex);
     button.type=remove.type='button';
     dot.style.background=plannerColor(index);dot.setAttribute('aria-hidden','true');
-    remove.textContent='×';
+    remove.textContent = living ? '削除' : '×';
     const name=STATIONS[id].name;
     button.setAttribute('aria-label',(index+1)+'人目の'+name+'を変更');
     remove.setAttribute('aria-label',(index+1)+'人目の'+name+'を外す');
-    button.append(dot,name);
-    button.onclick=()=>{
-      clearPlannerSelection();plannerEditingIndex=index;plannerInput.value='';
-      renderPlannerPeople();plannerInput.focus();
+    if (living) {
+      const label = document.createElement('span');
+      label.className = 'living-person-name';
+      label.append(dot, (index + 1) + '人目　' + (stationLabels[id] ?? name));
+      person.append(label);
+      button.textContent = index === plannerEditingIndex ? '変更中' : '変更';
+    } else button.append(dot, name);
+    button.onclick = () => focusPlannerInput(index);
+    remove.onclick = () => {
+      plannerEditingIndex = null;
+      plannerInput.value = '';
+      plannerInput.setCustomValidity('');
+      ids.splice(index, 1);
+      invalidatePlanner();
+      if (living) {
+        (list.children[Math.min(index, ids.length - 1)]?.querySelector('button') ?? $('livingAddPerson')).focus();
+      }
+      syncNomuRoom('remove', id);
     };
-    remove.onclick=()=>{plannerEditingIndex=null;ids.splice(index,1);invalidatePlanner();syncNomuRoom('remove',id);};
     person.append(button,remove);list.append(person);
   }
   $('plannerRun').disabled=ids.length<2;
   const number=plannerEditingIndex===null?ids.length+1:plannerEditingIndex+1;
   plannerInput.placeholder=number+'人目の'+(plannerMode==='living'?'職場の駅':'出発駅');
   plannerInput.setAttribute('aria-label',plannerInput.placeholder);
-  $('plannerCancelEdit').hidden=plannerEditingIndex===null;
-  $('plannerTools').dataset.complete=plannerMode==='living'&&ids.length>=2&&plannerEditingIndex===null;
+  $('plannerCancelEdit').hidden = living || plannerEditingIndex === null;
+  $('plannerTools').dataset.atLimit = living && ids.length >= LIVING_PEOPLE_MAX && plannerEditingIndex === null;
+  $('livingAddPerson').hidden = plannerEditingIndex !== null;
+  $('livingAddPerson').disabled = living && ids.length >= LIVING_PEOPLE_MAX;
+  $('livingAddPerson').textContent = ids.length >= LIVING_PEOPLE_MAX ? '上限' + LIVING_PEOPLE_MAX + '人' : '＋ ' + (ids.length + 1) + '人目を追加';
+  $('livingCancelEdit').hidden = plannerEditingIndex === null;
+  if (living) {
+    $('plannerMeta').textContent = ids.length ? ids.length + '人の職場の駅を確認・変更' : '職場の駅を追加';
+    if (plannerEditingIndex !== null) {
+      plannerInput.placeholder = (plannerEditingIndex + 1) + '人目の変更先を検索';
+      plannerInput.setAttribute('aria-label', plannerInput.placeholder);
+    }
+  }
   updatePlannerShare();
 }
+function focusPlannerInput(index = null) {
+  clearPlannerSelection();
+  plannerEditingIndex = index;
+  plannerInput.value = '';
+  plannerInput.setCustomValidity('');
+  showPlannerMessage('');
+  renderPlannerPeople();
+  plannerInput.focus();
+}
+$('livingAddPerson').onclick = () => focusPlannerInput();
+$('livingCancelEdit').onclick = () => {
+  const index = plannerEditingIndex;
+  cancelPlannerSelection();
+  $('livingPeople').children[index]?.querySelector('button')?.focus();
+};
 function invalidatePlanner(){
   clearPlannerSelection();
   plannerRevision++;
@@ -461,7 +508,8 @@ function invalidatePlanner(){
   plannerCandidates=[];
   pickedPlannerId=plannerDecisionId=null;
   $('plannerResults').replaceChildren();
-  $('plannerStatus').textContent='';
+  $('plannerStatus').textContent = plannerMode === 'living' && plannerPeople.living.length < 2
+    ? '2人分の職場の駅を入れると候補が表示されます。' : '';
   $('plannerMeta').textContent=plannerPeople[plannerMode].length?'あと1人の駅を追加':'出発駅を選ぶ';
   showPlannerMessage('');
   setPlannerLoading(false);
@@ -476,8 +524,8 @@ function clearPlannerSelection(){
 }
 function stagePlannerStation(id){
   if(!Number.isInteger(id)||!STATIONS[id])return;
-  if(plannerMode==='living'&&plannerPeople.living.length>=2&&plannerEditingIndex===null){
-    showPlannerMessage('変更する職場の駅をタップしてください。');
+  if (plannerMode === 'living' && plannerPeople.living.length >= LIVING_PEOPLE_MAX && plannerEditingIndex === null) {
+    showPlannerMessage('職場の駅は' + LIVING_PEOPLE_MAX + '人までです。下の「住む駅」から変更・削除できます。');
     return;
   }
   pendingPlannerId=id;
@@ -495,18 +543,11 @@ function stagePlannerStation(id){
 // 入力欄からの選択は確認を挟まず、そのまま追加する（タップ／Enterで確定）。
 function choosePlannerStation(id){
   if(!Number.isInteger(id)||!STATIONS[id])return;
-  if(plannerMode==='living'&&plannerPeople.living.length>=2&&plannerEditingIndex===null){
-    stagePlannerStation(id);
-    return;
-  }
   addPlannerStation(id);
 }
 function addPlannerStation(id){
   const people=plannerPeople[plannerMode];
-  if(plannerMode==='living'&&people.length>=2&&plannerEditingIndex===null){
-    showPlannerMessage('変更する職場の駅をタップしてください。');
-    return;
-  }
+  if (plannerMode === 'living' && people.length >= LIVING_PEOPLE_MAX && plannerEditingIndex === null) return;
   const replaced=plannerEditingIndex===null?null:people[plannerEditingIndex];
   if(plannerEditingIndex===null)people.push(id);
   else people[plannerEditingIndex]=id;
@@ -514,7 +555,7 @@ function addPlannerStation(id){
   clearPlannerSelection();
   plannerInput.value='';plannerInput.setCustomValidity('');plannerInput.blur();
   invalidatePlanner();
-  $('plannerPeople').scrollTop=$('plannerPeople').scrollHeight;
+  if (plannerMode === 'meeting') $('plannerPeople').scrollTop = $('plannerPeople').scrollHeight;
   if(replaced!==null&&replaced!==id)syncNomuRoom('remove',replaced).then(()=>syncNomuRoom('add',id));
   else syncNomuRoom('add',id);
 }
@@ -533,6 +574,7 @@ $('plannerConfirmAdd').onclick=()=>{
 function cancelPlannerSelection(){
   plannerEditingIndex=null;
   plannerInput.value='';
+  plannerInput.setCustomValidity('');
   clearPlannerSelection();
   renderPlannerPeople();
 }
@@ -590,7 +632,7 @@ async function updatePlannerCandidates(){
   plannerInput.blur();
   const revision = ++plannerRevision;
   $('plannerStatus').textContent = '候補を計算中…';
-  $('plannerMeta').textContent='候補を計算中…';
+  if (!living) $('plannerMeta').textContent = '候補を計算中…';
   $('plannerResults').replaceChildren();
   setPlannerLoading(true);
   try {
@@ -603,13 +645,13 @@ async function updatePlannerCandidates(){
   } catch {
     if (revision === plannerRevision) {
       $('plannerStatus').textContent = '候補を表示できませんでした。もう一度お試しください。';
-      $('plannerMeta').textContent='再計算してください';
+      if (!living) $('plannerMeta').textContent = '再計算してください';
     }
   } finally {
     if (revision === plannerRevision) {
       setPlannerLoading(false);
       $('plannerRun').hidden=!$('plannerStatus').textContent.includes('もう一度');
-      renderPlannerPeople();
+      if (!living) renderPlannerPeople();
     }
   }
 }

@@ -297,8 +297,7 @@
 #plannerTools {position:absolute;inset:0 0 auto 0;width:min(100%,480px);pointer-events:none;--planner-accent:var(--mode-ink)}
 #plannerTools {border-radius:24px;background:transparent;box-shadow:none}
 #railView:has(#plannerSelection:not([hidden])) #plannerForm {visibility:hidden}
-#plannerTools[data-complete="true"] #plannerForm {display:none}
-#plannerTools[data-complete="true"] .planner-tray {padding-top:8px}
+#plannerTools[data-at-limit="true"] #plannerForm {display:none}
 #atlasNav {
   position:fixed;inset:auto 0 0;z-index:20;display:flex;
   padding-bottom:env(safe-area-inset-bottom);
@@ -361,7 +360,8 @@ body {padding-bottom:var(--atlas-nav-h)}
 #plannerTools .planner-tray {
   display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 0 0;margin:0;pointer-events:none
 }
-#plannerTools .planner-tray:not(:has(.planner-person)) {display:none}
+#plannerTools .planner-tray:not(:has(.planner-person, #plannerRun:not([hidden]))),
+#plannerTools[data-mode="living"] #plannerPeople {display:none}
 .planner-people {
   display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;
   max-height:calc(100dvh - 240px);overflow-y:auto;scrollbar-width:none
@@ -653,3 +653,24 @@ body {padding-bottom:var(--atlas-nav-h)}
 
 .road-photo-badge svg {display:block;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5}
 .road-photo-player .road-video-heading strong {font-size:13px}
+
+#plannerTools #plannerCancelEdit:not([hidden]) {width:auto;padding-inline:8px;font-size:12px}
+#railView[data-view="living"] .planner-selection {bottom:calc(var(--actual-sheet-height) + 8px)}
+.living-people-head {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;
+}
+#livingPeople {list-style:none;margin:0;padding:0}
+#livingPeople .planner-person {
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
+  gap:4px;border-top:1px solid var(--line);padding-inline:5px;
+}
+#livingPeople .is-editing {background:var(--mode-soft)}
+.living-person-name {display:flex;align-items:center;gap:6px;font-size:13px;overflow-wrap:anywhere}
+#livingPeopleEditor button {
+  min-height:44px;padding:0 9px;border:0;border-radius:9px;background:transparent;
+  color:var(--mode-ink);font-size:12px;font-weight:650;cursor:pointer;
+}
+#livingPeopleEditor button:disabled {color:var(--muted);cursor:default}
+#livingAddPerson:not(:disabled),#livingCancelEdit {background:var(--mode-soft)}
+#livingPeople button:last-child {color:#8d443e}
+#livingPeopleEditor {padding-bottom:4px;margin-bottom:4px}
