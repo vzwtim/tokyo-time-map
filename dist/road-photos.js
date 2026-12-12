@@ -2,9 +2,10 @@
 
 let roadPhotoGroups=null,roadPhotoRequest=null,roadPhotoGallery=null;
 const roadPhotoPins=new Map();
+let roadPhotoDetail=false;
 function loadRoadPhotos(){
   if(roadPhotoGroups||roadPhotoRequest||!roadCycling)return;
-  roadPhotoRequest=fetch('road-photos.json?v=5').then(response=>{
+  roadPhotoRequest=fetch('road-photos.json?v=6').then(response=>{
     if(!response.ok)throw Error('photos');return response.json();
   }).then(data=>{
     roadPhotoGroups=data.groups.map(group=>({...group,point:group.geo?geoXY(group.geo):null}));
@@ -38,7 +39,7 @@ function updateRoadPhoto(){
   $('roadPhotoTitle').textContent=photo.caption;
   $('roadPhotoImage').width=photo.width;$('roadPhotoImage').height=photo.height;
   $('roadPhotoImage').alt=photo.caption;$('roadPhotoImage').src=photo.source;
-  $('roadPhotoMeta').textContent=(photo.date?photo.date.replaceAll('-','.')+' · ':'')+(index+1)+' / '+photos.length;
+  $('roadPhotoMeta').textContent=(photo.date?photo.date.replaceAll('-','.')+' · ':'')+(photo.estimatedLocation?'撮影地は推定 · ':'')+(index+1)+' / '+photos.length;
   const external=$('roadPhotoExternal');
   external.hidden=!photo.album;
   if(photo.album)external.href=photo.album;
@@ -82,20 +83,29 @@ function renderRoadStopPhotos(){
 }
 // Videos reserve space first. Photos never displace them; nearby photos share one pin.
 function layoutRoadPhotoPins(groups,project,{width,height,bottom,occupied=[],limit=3,detail=false,visibleIds=roadPhotoPins}){
-  const candidates=groups.filter(group=>group.point).map(group=>({group,point:project(group.point)})).filter(({point:[x,y]})=>x>32&&x<width-76&&y>168&&y<bottom-16)
+  const candidates=groups.filter(group=>group.point).map(group=>({group,point:project(group.point)})).filter(({group,point:[x,y]})=>{
+    const inset=visibleIds.has(group.id)?0:14;
+    return x>24+inset&&x<width-28-inset&&y>156+inset&&y<bottom-10-inset;
+  })
     .sort((a,b)=>Number(visibleIds.has(b.group.id))-Number(visibleIds.has(a.group.id))||(a.point[0]-width/2)**2+(a.point[1]-height/2)**2-((b.point[0]-width/2)**2+(b.point[1]-height/2)**2));
   const pins=[],used=new Set(),intersects=(a,b)=>a[0]<b[2]+18&&a[2]>b[0]-18&&a[1]<b[3]+18&&a[3]>b[1]-18;
   for(const {group,point:[x,y]} of candidates){
     if(used.has(group.id)||pins.length>=limit)continue;
+    const previous=visibleIds.get?.(group.id);
     const offsets=detail?[[16,-66],[-80,-66],[16,16],[-80,16]]:[[-24,-54]];
+    if(previous?.detail===detail)offsets.unshift(previous.offset);
     const w=detail?64:48,h=detail?46:42;
     const box=offsets.map(([dx,dy])=>[x+dx,y+dy,x+dx+w,y+dy+h]).find(b=>
       b[0]>=8&&b[2]<=width-8&&b[1]>=112&&b[3]<=bottom-8&&
       !occupied.some(other=>intersects(b,other))&&!pins.some(p=>intersects(b,p.box)));
     if(!box)continue;
-    const cluster=candidates.filter(c=>!used.has(c.group.id)&&Math.hypot(c.point[0]-x,c.point[1]-y)<(detail?30:86)).map(c=>c.group);
+    const cluster=candidates.filter(c=>{
+      if(used.has(c.group.id)||(c.group!==group&&visibleIds.has(c.group.id)))return false;
+      const wasGrouped=previous?.groups?.includes(c.group);
+      return Math.hypot(c.point[0]-x,c.point[1]-y)<(detail?30:86)+(wasGrouped?10:0);
+    }).map(c=>c.group);
     for(const g of cluster)used.add(g.id);
-    pins.push({id:group.id,groups:cluster,x:box[0],y:box[1],box,anchor:[x,y]});
+    pins.push({id:group.id,groups:cluster,x:box[0],y:box[1],box,anchor:[x,y],offset:[box[0]-x,box[1]-y]});
   }
   return pins;
 }
@@ -104,7 +114,8 @@ function renderRoadMapPhotos(project,occupied=[]){
   if(holder.hidden)return;
   if(!roadPhotoGroups){loadRoadPhotos();return;}
   const bottom=H-Math.max(48,$('roadDock').offsetHeight);
-  const detail=typeof zoom==='number'&&zoom>=.18;
+  if(typeof zoom==='number')roadPhotoDetail=roadPhotoDetail?zoom>=.155:zoom>=.205;
+  const detail=roadPhotoDetail;
   const pins=layoutRoadPhotoPins(roadPhotoGroups,project,{width:W,height:H,bottom,occupied,limit:W<600?2:3,detail});
   const shown=new Set(pins.map(pin=>pin.id));
   for(const [id,card] of roadPhotoPins){
@@ -123,6 +134,7 @@ function renderRoadMapPhotos(project,occupied=[]){
       card={button,image,badge,line};roadPhotoPins.set(id,card);
       button.onclick=()=>openRoadPhoto(card.groups);
     }
+    card.detail=detail;card.offset=pin.offset;
     const {button,image,badge,line}=card;
     const group=groups[0];
     const key=groups.map(g=>g.id).join('|');

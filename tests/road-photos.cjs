@@ -24,7 +24,10 @@ assert.equal(ids.size,169);
 assert.equal([...ids].filter(id=>id.startsWith('tokaido-')&&!id.startsWith('tokaido-extra-')).length,43,'Original Tokaido selection is preserved');
 const photosOnRoad=road=>data.groups.filter(g=>g.road===road).reduce((sum,g)=>sum+g.photos.length,0);
 assert.equal(photosOnRoad('R001'),94);assert.equal(photosOnRoad('R005'),39);assert.equal(photosOnRoad('R003'),36);
-assert.equal(data.groups.flatMap(g=>g.photos).filter(p=>p.favorite).length,12);
+const koshuPhotos=data.groups.filter(g=>g.road==='R003').flatMap(g=>g.photos);
+assert.equal(koshuPhotos.filter(p=>p.favorite).length,12);
+assert.equal(koshuPhotos.filter(p=>p.geo===null).length,4);
+assert.ok(koshuPhotos.filter(p=>p.estimatedLocation).every(p=>p.geo?.every(Number.isFinite)));
 const sourceRoads=JSON.parse(fs.readFileSync(path.join(root,'dist/old-roads.json')));
 for(const group of data.groups){
  const road=sourceRoads.find(r=>r[0]===group.road);
@@ -54,6 +57,14 @@ vm.runInContext(fs.readFileSync(path.join(root,'dist/road-photos.js'),'utf8'),co
  assert.equal(none.length,0,'Photos cannot cover video reservations');
  const clustered=layoutRoadPhotoPins(groups,x=>x,{width:390,height:790,bottom:742});
  assert.equal(clustered.length,1);assert.equal(clustered[0].groups.length,3,'Nearby photos share one marker');
+ const retained=new Map([['group-1',{detail:true,offset:[-80,-66],groups:[groups[1]]}]]);
+ const stable=layoutRoadPhotoPins(groups,x=>x,{width:390,height:790,bottom:742,detail:true,visibleIds:retained});
+ assert.equal(stable[0].id,'group-1','A visible photo retains priority while its anchor remains in view');
+ assert.equal(stable[0].offset[0],-80,'A photo retains its side of the anchor when it still fits');
+ zoom=.21;renderRoadMapPhotos(x=>x);assert.equal(roadPhotoDetail,true);
+ zoom=.18;renderRoadMapPhotos(x=>x);assert.equal(roadPhotoDetail,true);
+ zoom=.15;renderRoadMapPhotos(x=>x);assert.equal(roadPhotoDetail,false);
+ zoom=.18;renderRoadMapPhotos(x=>x);assert.equal(roadPhotoDetail,false);
  const detail=layoutRoadPhotoPins(groups,x=>x,{width:390,height:790,bottom:742,detail:true});
  assert.equal(detail[0].box[2]-detail[0].box[0],64);
  assert.equal(detail[0].anchor[1],320);

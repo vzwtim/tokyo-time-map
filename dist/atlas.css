@@ -71,24 +71,24 @@
 #oldRoadMap .old-stop text {
   fill:#24383a;stroke:#f9f7e9;stroke-width:3px;paint-order:stroke;font:650 12px system-ui,sans-serif;pointer-events:none;
 }
-.road-timetable button:hover {background:#e6eee5}
+.road-timetable :is(#roadStops,#roadSteps) button:hover {background:#e6eee5}
 .road-map-credit {position:absolute;left:9px;bottom:12px;padding:2px 6px;border-radius:4px;background:#fcfaf0dc;color:#455451;font-size:10px}
 .road-timetable {min-height:0;overflow:auto;overscroll-behavior:contain;border-left:1px solid #c5cdbc}
 #roadStatus {margin:0;color:var(--muted);font-size:12px}
 #roadStatus {padding:12px 14px}
 #roadStatus:empty {display:none}
 #roadStops {list-style:none;padding:6px 8px;margin:0}
-.road-timetable button {
+.road-timetable :is(#roadStops,#roadSteps) button {
   position:relative;display:grid;grid-template-columns:13px minmax(0,1fr) auto;align-items:center;
   gap:8px;width:100%;min-height:42px;padding:0 6px;border:0;border-radius:6px;
   text-align:left;background:transparent;
 }
-.road-timetable button[aria-pressed="true"] {background:#e3eee5}
-.road-timetable button i {z-index:1;place-self:center;width:10px;height:10px;background:var(--surface);border:2px solid var(--road-color);border-radius:50%}
+.road-timetable :is(#roadStops,#roadSteps) button[aria-pressed="true"] {background:#e3eee5}
+.road-timetable :is(#roadStops,#roadSteps) button i {z-index:1;place-self:center;width:10px;height:10px;background:var(--surface);border:2px solid var(--road-color);border-radius:50%}
 .road-timetable li:not(:last-child) button::after {
   position:absolute;content:"";top:50%;bottom:-50%;left:12px;border-left:1px solid var(--road-color);
 }
-.road-timetable button small {font-size:11px;color:var(--muted)}
+.road-timetable :is(#roadStops,#roadSteps) button small {font-size:11px;color:var(--muted)}
 .road-sources {margin-top:6px;font-size:11px;color:var(--muted)}
 .road-sources summary {width:max-content;padding:8px 0}
 .road-sources p {margin:0;padding-bottom:8px}
@@ -644,8 +644,8 @@ body {padding-bottom:var(--atlas-nav-h)}
 .road-photo-badge:empty {display:none}
 .road-photo-leader {position:absolute;top:0;left:0;height:1px;background:#245749;transform-origin:left center}
 .road-photo-leader::before {content:"";position:absolute;left:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#245749}
-.road-photo-backdrop {position:absolute;inset:0;z-index:7;background:#14261d22}
-.road-photo-player {width:min(340px,calc(100% - 24px))}
+.road-photo-backdrop {position:absolute;inset:0;z-index:11;background:#14261d22}
+.road-photo-player {z-index:12;width:min(340px,calc(100% - 24px))}
 .road-photo-image {display:block;width:100%;height:auto;max-height:min(38vh,320px);object-fit:contain;background:#17261f;touch-action:pan-y}
 .road-photo-navigation {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;color:#5b6861;font-size:12px}
 .road-photo-navigation button {width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#263c35;font-size:25px;cursor:pointer}
@@ -680,5 +680,12 @@ body {padding-bottom:var(--atlas-nav-h)}
 #livingPeople button:last-child {color:#8d443e}
 #livingPeopleEditor {padding-bottom:4px;margin-bottom:4px}
 
-#koshuPhotoGallery {padding:0 10px;margin:6px 0}
+#koshuPhotoGallery {min-height:44px;padding:0 12px;margin:6px 0;font-weight:650}
+.road-stop-photos:empty {display:none}
+.road-photo-link img {flex:none}
+@media (max-width:600px) {
+  #railView[data-view="roads"]:has(#roadDock[data-sheet-level="2"]) .map-navigation {top:108px;bottom:auto;flex-direction:row;gap:6px}
+  #railView[data-view="roads"]:has(#roadDock[data-sheet-level="2"]) .map-navigation .zoom {flex-direction:row}
+  #railView[data-view="roads"]:has(#roadDock[data-sheet-level="2"]) .map-navigation .zoom .map-icon + .map-icon {border-top:0;border-left:1px solid #e6e6e6}
+}
 #koshuPhotoGallery[hidden] {display:none}

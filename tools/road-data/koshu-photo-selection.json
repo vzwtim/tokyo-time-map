@@ -168,57 +168,95 @@
       "id": "koshu-companion-16",
       "file": "1797053260394.jpg",
       "sha256": "c5b1ca972730353b2e2a52f447ae6755404fab3a6d225718512ac939e6251b38",
-      "caption": "青空の下、坂道を走る",
-      "geo": null,
-      "favorite": true
+      "caption": "犬目宿西側の坂道",
+      "geo": [
+        139.0275,
+        35.626
+      ],
+      "favorite": true,
+      "locationEvidence": "同行者の連続カット。恋塚一里塚の案内と、犬目宿へ上る地形から西側の坂道付近と推定",
+      "keepLocation": true,
+      "estimatedLocation": true
     },
     {
       "id": "koshu-companion-19",
       "file": "1797053291787.jpg",
       "sha256": "7f6a06e640600614bfa1a2c1d4f3b1b32ca3bd5d2c77a1a25d5bdf7c7fcdc140",
-      "caption": "自転車を押して林の旧道へ",
-      "geo": null,
-      "favorite": true
+      "caption": "恋塚付近で自転車を押して古道へ",
+      "geo": [
+        139.025365,
+        35.625535
+      ],
+      "favorite": true,
+      "locationEvidence": "直後の同じ木立に恋塚一里塚案内が写るため周辺に配置",
+      "keepLocation": true,
+      "estimatedLocation": true
     },
     {
       "id": "koshu-companion-20",
       "file": "1797053304198.jpg",
       "sha256": "c8ecc591f5366f2fe90168002996acbe518bb40898550edfd757e4d0e770729f",
-      "caption": "木漏れ日の中の案内板",
-      "geo": null,
-      "favorite": true
+      "caption": "恋塚一里塚の案内板",
+      "geo": [
+        139.025365,
+        35.625535
+      ],
+      "favorite": true,
+      "locationEvidence": "写真の「恋塚一里塚」「旧犬目宿」「旧下鳥沢宿方面」と山梨県文化財ガイドの位置図を照合",
+      "keepLocation": true
     },
     {
       "id": "koshu-companion-30",
       "file": "1797053398461.jpg",
       "sha256": "a27a19a9e6cd751256ac24cda959a9fa78bc392157d724c7c7428923b7f918fe",
-      "caption": "市街地に入るころ",
-      "geo": null,
-      "favorite": true
+      "caption": "新宿へ向かう夜の甲州街道",
+      "geo": [
+        139.6858,
+        35.6863
+      ],
+      "favorite": true,
+      "locationEvidence": "路面の「新宿」と後続の新宿南口のカットから、新宿南口より西の区間に配置",
+      "keepLocation": true,
+      "estimatedLocation": true
     },
     {
       "id": "koshu-companion-33",
       "file": "1797053456152.jpg",
       "sha256": "cdc97a73f495a5c498b809d20cdb0c990e0cec7cc84106841971ea63edac2bbc",
-      "caption": "夜の街を走る",
-      "geo": null,
-      "favorite": true
+      "caption": "新宿南口・明治通りとの交差点",
+      "geo": [
+        139.7029,
+        35.6889
+      ],
+      "favorite": true,
+      "locationEvidence": "Victoria・L-Breath・JRAとNEWoManの並びをJRA案内図と照合",
+      "keepLocation": true
     },
     {
       "id": "koshu-companion-34",
       "file": "1797053461699.jpg",
       "sha256": "d4552894ea807ca846f18d3a3fcb952368c830502f1ee01a473f711371e511ef",
-      "caption": "夜の市街地でひと休み",
-      "geo": null,
-      "favorite": true
+      "caption": "新宿五丁目東交差点",
+      "geo": [
+        139.7082,
+        35.6926
+      ],
+      "favorite": true,
+      "locationEvidence": "角海老と背後のBYGS新宿ビルの看板を建物所在地・交差点の資料と照合",
+      "keepLocation": true
     },
     {
       "id": "koshu-companion-37",
       "file": "1797053475853.jpg",
       "sha256": "cd3119d79c8628a52683353edec4fdfad4a33083241a873ca10d1ed665a73e45",
-      "caption": "夜の広い交差点",
-      "geo": null,
-      "favorite": true
+      "caption": "皇居・平川門前の交差点",
+      "geo": [
+        139.75817,
+        35.690025
+      ],
+      "favorite": true,
+      "locationEvidence": "写真の「平川門 / Hirakawamon」と平川橋の位置を照合",
+      "keepLocation": true
     },
     {
       "id": "koshu-companion-40",
@@ -244,9 +282,15 @@
       "id": "koshu-companion-44",
       "file": "1797053612497.jpg",
       "sha256": "07e014bdc613e37148659cb3e973f5a2c3d4387076a22540632a1835700c16ff",
-      "caption": "山の向こうに富士山",
-      "geo": null,
-      "favorite": true
+      "caption": "犬目周辺から望む富士山",
+      "geo": [
+        139.0304,
+        35.6263
+      ],
+      "favorite": true,
+      "locationEvidence": "同行者カットの犬目周辺の稜線と、国交省・県の犬目地区からの富士山眺望資料から区間を推定",
+      "keepLocation": true,
+      "estimatedLocation": true
     },
     {
       "id": "koshu-companion-45",
@@ -268,8 +312,14 @@
       "id": "koshu-companion-18",
       "file": "1797053285678.jpg",
       "sha256": "086ed12d6f9bf5ae7c06ab57ba9a6ddb585728b3ad3f7c3e99c008b9321637c3",
-      "caption": "自転車を停めて山並みを眺める",
-      "geo": null
+      "caption": "犬目宿西側で自転車を停めて",
+      "geo": [
+        139.029,
+        35.6262
+      ],
+      "locationEvidence": "前後の犬目周辺のカットと、恋塚一里塚の案内から区間を推定",
+      "keepLocation": true,
+      "estimatedLocation": true
     },
     {
       "id": "koshu-companion-25",
@@ -282,8 +332,15 @@
       "id": "koshu-companion-29",
       "file": "1797053379638.jpg",
       "sha256": "873210d6ccd8aa5e39fbe70c2cb5259150d596008e518d16ceac50c662836f93",
-      "caption": "林の中の古道をたどる",
-      "geo": null
+      "caption": "小仏峠の旧道と茶屋跡付近",
+      "geo": [
+        139.2142,
+        35.6326
+      ],
+      "locationEvidence": "石碑とトタン屋根の茶屋跡、先行する相模湖側の案内板と後続の東京側の写真から峠付近と推定",
+      "keepLocation": true,
+      "estimatedLocation": true
     }
-  ]
+  ],
+  "groupRadiusKm": 0.45
 }
