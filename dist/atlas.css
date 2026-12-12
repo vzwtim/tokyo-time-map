@@ -637,21 +637,26 @@ body {padding-bottom:var(--atlas-nav-h)}
 /* Photos stay secondary to video previews; only visible thumbnails are loaded. */
 .road-photo-pins {position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .road-photo-pin {position:absolute;top:0;left:0;width:48px;height:42px;padding:0;border:2px solid #fff;border-radius:6px;background:#fff;box-shadow:0 1px 5px #20372c30;pointer-events:auto;cursor:pointer;overflow:hidden}
-.road-photo-pin img {display:block;width:44px;height:38px;object-fit:cover;background:#dde4df}
+.road-photo-pin[data-detail="true"] {width:64px;height:46px}
+.road-photo-pin img {display:block;width:100%;height:100%;object-fit:cover;background:#dde4df}
 .road-photo-badge {position:absolute;right:0;bottom:0;min-width:15px;padding:0 2px;background:#23372bce;color:#fff;border-radius:4px 0 0 0;font-size:10px;line-height:15px}
 .road-photo-pin:focus-visible {outline:3px solid #246660;outline-offset:3px}
+.road-photo-badge:empty {display:none}
+.road-photo-leader {position:absolute;top:0;left:0;height:1px;background:#245749;transform-origin:left center}
+.road-photo-leader::before {content:"";position:absolute;left:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#245749}
+.road-photo-backdrop {position:absolute;inset:0;z-index:7;background:#14261d22}
 .road-photo-player {width:min(340px,calc(100% - 24px))}
 .road-photo-image {display:block;width:100%;height:auto;max-height:min(38vh,320px);object-fit:contain;background:#17261f;touch-action:pan-y}
 .road-photo-navigation {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;color:#5b6861;font-size:12px}
 .road-photo-navigation button {width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#263c35;font-size:25px;cursor:pointer}
 .road-photo-navigation button:disabled {opacity:.25;cursor:default}
 .road-photo-player>a {padding-top:0}
+.road-photo-player>a[hidden] {display:none}
 .road-stop-photos {margin:6px 0}
 .road-photo-link {display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:12px;cursor:pointer;overflow:hidden}
 .road-photo-link img {width:52px;height:42px;object-fit:cover}
-#railView:not([data-view="roads"]) :is(.road-photo-pins,.road-photo-player) {display:none}
+#railView:not([data-view="roads"]) :is(.road-photo-pins,.road-photo-player,.road-photo-backdrop) {display:none}
 
-.road-photo-badge svg {display:block;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5}
 .road-photo-player .road-video-heading strong {font-size:13px}
 
 #plannerTools #plannerCancelEdit:not([hidden]) {width:auto;padding-inline:8px;font-size:12px}

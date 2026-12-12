@@ -45,8 +45,8 @@ groups=[]
 for photo in photos:
  group=next((g for g in groups if g['hub']==photo['hub'] and km(g['geo'],photo['geo'])<1.8),None)
  if not group:
-  group={'id':photo['id'],'road':selection['road'],'hub':photo['hub'],'stop':photo['stop'],'geo':photo['geo'],'album':selection['album'],'photos':[]};groups.append(group)
+  group={'id':photo['id'],'road':selection['road'],'hub':photo['hub'],'stop':photo['stop'],'geo':photo['geo'],'album':selection.get('album'),'photos':[]};groups.append(group)
  group['photos'].append(photo)
-groups=[g for g in existing['groups'] if g['album']!=selection['album']]+groups
+groups=[g for g in existing['groups'] if not g['id'].startswith(slug+'-')]+groups
 registry.write_text(json.dumps({'version':2,'groups':groups},ensure_ascii=False,separators=(',',':'))+'\n')
 print(json.dumps({'photos':len(photos),'groups':len(groups),'totalPhotos':sum(len(g['photos']) for g in groups),'webpBytes':sum(p.stat().st_size for p in out.glob('*.webp'))}))
