@@ -8,16 +8,26 @@ for(const group of data.groups){
  for(const photo of group.photos){
   assert.ok(!ids.has(photo.id));ids.add(photo.id);
   assert.ok(photo.width>0&&photo.width<=1280&&photo.height>0&&photo.height<=960);
-  assert.match(photo.date,/^2024-02-\d\d$/);
+  assert.match(photo.date,/^2024-(02|05)-\d\d$/);
+  assert.match(photo.capturedAt,/^2024-\d\d-\d\dT\d\d:\d\d:\d\d$/);
   for(const key of ['source','thumb']){
-   assert.match(photo[key],/^media\/roads\/tokaido\/[\w-]+\.webp$/);
+   assert.match(photo[key],/^media\/roads\/(tokaido|nikko)\/[\w-]+\.webp$/);
    const file=fs.readFileSync(path.join(root,'dist',photo[key]));
    assert.equal(file.toString('ascii',0,4),'RIFF');assert.equal(file.toString('ascii',8,12),'WEBP');
    assert.ok(!file.includes(Buffer.from('EXIF')),'Published photo must not contain original GPS/EXIF');
   }
  }
 }
-assert.equal(ids.size,43);
+assert.equal(ids.size,133);
+assert.equal([...ids].filter(id=>id.startsWith('tokaido-')&&!id.startsWith('tokaido-extra-')).length,43,'Original Tokaido selection is preserved');
+const photosOnRoad=road=>data.groups.filter(g=>g.road===road).reduce((sum,g)=>sum+g.photos.length,0);
+assert.equal(photosOnRoad('R001'),94);assert.equal(photosOnRoad('R005'),39);
+const sourceRoads=JSON.parse(fs.readFileSync(path.join(root,'dist/old-roads.json')));
+for(const group of data.groups){
+ const road=sourceRoads.find(r=>r[0]===group.road);
+ assert.ok(road&&road[3].some(s=>s[5]===group.hub),'Photo gallery belongs to a real post on its own road');
+}
+
 class Element{
  constructor(){this.hidden=false;this.children=[];this.attributes={};this.style={};this.disabled=false;this.offsetHeight=48;}
  append(...children){this.children.push(...children);} replaceChildren(...children){this.children=[...children];}
@@ -53,5 +63,5 @@ vm.runInContext(fs.readFileSync(path.join(root,'dist/road-photos.js'),'utf8'),co
  renderRoadMapPhotos(x=>x,[]);roadCycling=false;renderRoadMapPhotos(x=>x,[]);assert.equal($('roadPhotoCards').hidden,true);
  `,context);
  assert.equal(videoCloses,1);
- console.log('PASS: 43 curated photos; metadata stripped; lazy loading; video-first reservations; clustered, limited pins; gallery navigation and cleanup.');
+ console.log('PASS: 133 curated photos across Tokaido and Nikko; metadata stripped; lazy loading; video-first reservations; clustered, limited pins; gallery navigation and cleanup.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

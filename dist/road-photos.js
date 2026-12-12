@@ -4,7 +4,7 @@ let roadPhotoGroups=null,roadPhotoRequest=null,roadPhotoGallery=null;
 const roadPhotoPins=new Map();
 function loadRoadPhotos(){
   if(roadPhotoGroups||roadPhotoRequest||!roadCycling)return;
-  roadPhotoRequest=fetch('road-photos.json?v=1').then(response=>{
+  roadPhotoRequest=fetch('road-photos.json?v=2').then(response=>{
     if(!response.ok)throw Error('photos');return response.json();
   }).then(data=>{
     roadPhotoGroups=data.groups.map(group=>({...group,point:geoXY(group.geo)}));
@@ -17,7 +17,7 @@ function loadRoadPhotos(){
   }).finally(()=>{roadPhotoRequest=null;});
 }
 function photoEntries(groups){
-  return groups.flatMap(group=>group.photos.map(photo=>({...photo,album:group.album,stop:group.stop}))).sort((a,b)=>a.date.localeCompare(b.date));
+  return groups.flatMap(group=>group.photos.map(photo=>({...photo,album:group.album,stop:group.stop}))).sort((a,b)=>(a.capturedAt??a.date).localeCompare(b.capturedAt??b.date));
 }
 function closeRoadPhoto(){
   if(!roadPhotoGallery)return;

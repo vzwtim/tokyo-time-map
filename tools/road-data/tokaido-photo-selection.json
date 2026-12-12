@@ -1,5 +1,6 @@
 {
   "road": "R001",
+  "slug": "tokaido",
   "album": "https://photos.app.goo.gl/T938bzhp82bHQz6a6",
   "photos": [
     {
@@ -259,6 +260,312 @@
       "file": "IMG20240219191140.jpg",
       "caption": "三条大橋・東海道の終点",
       "sha256": "a621646eca873714fafd09921f68106e348fe0c18289b05b8f303dfb3c2074b6"
+    },
+    {
+      "id": "tokaido-extra-658",
+      "file": "IMG20240214095117.jpg",
+      "caption": "日本橋から京橋へ",
+      "sha256": "41823cff176e11bda9cdb4c35737773d51b86c18f321724561a52ab1d97be518"
+    },
+    {
+      "id": "tokaido-extra-574",
+      "file": "IMG20240214110136.jpg",
+      "caption": "品川・鈴ヶ森の史跡",
+      "sha256": "96060a875d566de70605d2e7e61f82d192c06f519ed0b59f2fe509055fba5b4f"
+    },
+    {
+      "id": "tokaido-extra-604",
+      "file": "IMG20240214113209.jpg",
+      "caption": "六郷川の河川敷",
+      "sha256": "c1b0b710e1d63cfef7f70b44bb27aaf8ac6d9a523b502e8a6ff81422dee2c77d"
+    },
+    {
+      "id": "tokaido-extra-572",
+      "file": "IMG20240214141631.jpg",
+      "caption": "保土ヶ谷・高台の社寺",
+      "sha256": "5daed098fc05ddc551a42c2aa8f3183a3be040185d53e5a64b16fa8d36e0ddff"
+    },
+    {
+      "id": "tokaido-extra-571",
+      "file": "IMG20240214142529.jpg",
+      "caption": "保土ヶ谷からの眺め",
+      "sha256": "e72446ba472f368a72ac9166a54462f3b4999ce722dbd5b214c0042e293cb5c6"
+    },
+    {
+      "id": "tokaido-extra-592",
+      "file": "IMG20240214150626.jpg",
+      "caption": "戸塚・街道沿いの踏切",
+      "sha256": "9ab74a4a2015e36b05a523df26fbf44668016867464c7fe4a7566863d7bce994"
+    },
+    {
+      "id": "tokaido-extra-529",
+      "file": "IMG20240214153824.jpg",
+      "caption": "藤沢へ続く街道の案内",
+      "sha256": "1bc0ee40eb7ea498236b1119dcc515cc4cfc9cacb5bfae2b8070ca96f5abd876"
+    },
+    {
+      "id": "tokaido-extra-551",
+      "file": "IMG20240214161438.jpg",
+      "caption": "藤沢・遊行寺の庭",
+      "sha256": "0f1660454196f2638977ecd11d0f4b9a2308604a1e8e72a5120bc6387d635a69"
+    },
+    {
+      "id": "tokaido-extra-530",
+      "file": "IMG20240214193216.jpg",
+      "caption": "小田原・夜の建築",
+      "sha256": "d2819208daac880aa1d2ac9efcd725535629684d183426e3087f5159f270c13f"
+    },
+    {
+      "id": "tokaido-extra-525",
+      "file": "IMG20240214213243.jpg",
+      "caption": "箱根湯本の夜景",
+      "sha256": "e4728f188f2234d88abf97eaf7c90e065a06df8f7b2ef103212e819fcf47d794"
+    },
+    {
+      "id": "tokaido-extra-626",
+      "file": "IMG20240215100921.jpg",
+      "caption": "箱根旧街道の鳥居",
+      "sha256": "accd0d502fecd7159a90387a693542d502b9d6715b433a4f096cfb2d352e3059"
+    },
+    {
+      "id": "tokaido-extra-521",
+      "file": "IMG20240215102809.jpg",
+      "caption": "畑宿と寄木の案内",
+      "sha256": "2f5d69ebc97774beb5e022ee3132138ece183cc551cef9dfcd24b30e4fc08e6f"
+    },
+    {
+      "id": "tokaido-extra-484",
+      "file": "IMG20240215103355.jpg",
+      "caption": "箱根旧街道の道標",
+      "sha256": "47b53b91c842267577fd992ec485e1f5667d6840ae90be881ffe99829ada16d8"
+    },
+    {
+      "id": "tokaido-extra-535",
+      "file": "IMG20240215112645.jpg",
+      "caption": "箱根旧街道の石畳",
+      "sha256": "d67f8617619c8937e1320811c0e4dcb93581fcec4cd09c59633718388dc243f7"
+    },
+    {
+      "id": "tokaido-extra-509",
+      "file": "IMG20240215150052.jpg",
+      "caption": "霧の箱根峠",
+      "sha256": "dd02457535b00418331a77511d1e051bc6982e94f69223ebaad41c2549d6b014"
+    },
+    {
+      "id": "tokaido-extra-523",
+      "file": "IMG20240215153755.jpg",
+      "caption": "箱根西坂を下る",
+      "sha256": "f988347aab1fd4cbc3c6d4d21b80e6a1912f56646ced71b7eac27c7bfb5e808e"
+    },
+    {
+      "id": "tokaido-extra-526",
+      "file": "IMG20240215161058.jpg",
+      "caption": "箱根西坂の大木",
+      "sha256": "c9c9637ab15e1fa69df45f541dcc36d27a808b3b71193518b178b0016b62f1f8"
+    },
+    {
+      "id": "tokaido-extra-485",
+      "file": "IMG20240215193922.jpg",
+      "caption": "三島で寿司",
+      "sha256": "2492ec5b7e5966b6c0d61e549c1921719cfc5274e90365e31a3a371a47b0731d"
+    },
+    {
+      "id": "tokaido-extra-350",
+      "file": "IMG20240216062814.jpg",
+      "caption": "三島の朝を眺めて",
+      "sha256": "432c43f18142610468b7df6cc215481d65273be9113d12eafcfa948c849db6ae"
+    },
+    {
+      "id": "tokaido-extra-443",
+      "file": "IMG20240216084735.jpg",
+      "caption": "街道沿いの寺院",
+      "sha256": "8701993d20a457d36bd7b6bf3f6f2dbe7276bf671b03bf936e4c9f3b1670bc78"
+    },
+    {
+      "id": "tokaido-extra-597",
+      "file": "IMG20240216090123.jpg",
+      "caption": "吉原宿の町並み",
+      "sha256": "f9857e2e8545c3de0df67c943e0b133a1cb11cde0056116ac4db5add415c8686"
+    },
+    {
+      "id": "tokaido-extra-449",
+      "file": "IMG20240216090230.jpg",
+      "caption": "吉原宿の道標",
+      "sha256": "b854fd0784d1516df969963dbde78e57e588fb69ed7b7961052f6da88fb6c212"
+    },
+    {
+      "id": "tokaido-extra-460",
+      "file": "IMG20240216103136.jpg",
+      "caption": "由比・水辺の町並み",
+      "sha256": "e8b09a3436ce95c9e30aee24a2dee68461ef14c3974f332bc611d46a0d014210"
+    },
+    {
+      "id": "tokaido-extra-413",
+      "file": "IMG20240216103651.jpg",
+      "caption": "由比・倉沢の町並み",
+      "sha256": "7cc6eeb03cbb53930ae44a2e4babd2c77cc7f29a3e717c8b9f4c4b03d467d650"
+    },
+    {
+      "id": "tokaido-extra-492",
+      "file": "IMG20240216105531.jpg",
+      "caption": "興津・清見寺の山門",
+      "sha256": "49232f94cab44af60054daf79f1e5dcff3d8f99f66147093966db4b6b78e0231"
+    },
+    {
+      "id": "tokaido-extra-477",
+      "file": "IMG20240216112221.jpg",
+      "caption": "江尻宿付近の水辺",
+      "sha256": "13e2208893961a31a1098b514991050774a72f11df9763462f59c0c1e3ad5af7"
+    },
+    {
+      "id": "tokaido-extra-216",
+      "file": "IMG20240216134612.jpg",
+      "caption": "丸子宿・旅の休憩処",
+      "sha256": "064f18d6d8021196747e7a6611df67088e6eaced814687121e069c00d013d2a3"
+    },
+    {
+      "id": "tokaido-extra-715",
+      "file": "IMG20240216160938.jpg",
+      "caption": "金谷付近の里山",
+      "sha256": "af5306efe36b3509174f1fe85387b8603526b339fb95445d5cccb3717cd1b069"
+    },
+    {
+      "id": "tokaido-extra-284",
+      "file": "IMG20240216163028.jpg",
+      "caption": "街道沿いの茶畑",
+      "sha256": "30d90dff34f01d9d1d6ab664fd0d7f4ae67884972535f4e2898d6f0129031352"
+    },
+    {
+      "id": "tokaido-extra-431",
+      "file": "IMG20240217072737.jpg",
+      "caption": "掛川付近の道標",
+      "sha256": "ec1f5cf7ed1cfa241ef4782440e418e7eae5aadae296b18337da3e71d8c8b515"
+    },
+    {
+      "id": "tokaido-extra-228",
+      "file": "IMG20240217103824.jpg",
+      "caption": "舞阪宿・町家の庭",
+      "sha256": "5daa4691b61447bfeb5d6c5874543c6fbce3365d64b7d7d8e79a384eeddedf92"
+    },
+    {
+      "id": "tokaido-extra-324",
+      "file": "IMG20240217130346.jpg",
+      "caption": "二川宿の街道",
+      "sha256": "d41c9962872f9982b01cdde2ae04562ba9ad48828e7c586f3873dd9711815070"
+    },
+    {
+      "id": "tokaido-extra-135",
+      "file": "IMG20240217141606.jpg",
+      "caption": "吉田宿の道標",
+      "sha256": "9f79536907cc4dece16258a4a51a8fc85115775a267a7d840ee75971e5ba55f3"
+    },
+    {
+      "id": "tokaido-extra-183",
+      "file": "IMG20240217142054.jpg",
+      "caption": "吉田・豊川を渡る",
+      "sha256": "4444e0a0dc43f64bd2ae95321797e324b21ec3def99e62b45de79774d19f100d"
+    },
+    {
+      "id": "tokaido-extra-367",
+      "file": "IMG20240217163617.jpg",
+      "caption": "藤川宿の松並木跡",
+      "sha256": "da900eb4690ca6a688d34a9bec50110ed697abb754064b2d21c519b3cca74189"
+    },
+    {
+      "id": "tokaido-extra-073",
+      "file": "IMG20240218073425.jpg",
+      "caption": "池鯉鮒宿の道標",
+      "sha256": "0ea35771e8bc5351f560bd21ee3da88c9b72718e705e3a1f0a8a5a9049380af5"
+    },
+    {
+      "id": "tokaido-extra-041",
+      "file": "IMG20240218123828_BURST000_COVER.jpg",
+      "caption": "木曽三川の水辺",
+      "sha256": "34a87863c5f59708a3b9164b8ba6cf60928009b0775b84b82492a1af8be363d3"
+    },
+    {
+      "id": "tokaido-extra-074",
+      "file": "IMG20240218134207.jpg",
+      "caption": "桑名の蛤を味わう",
+      "sha256": "4b954ec21f0384e9a617d83e14f7282da7d061d0bc6c0c4bdd5a8e04b6e7a753"
+    },
+    {
+      "id": "tokaido-extra-048",
+      "file": "IMG20240218150950.jpg",
+      "caption": "四日市宿の道標",
+      "sha256": "30e6351b8560846b53b83fe51ec9864b9a108dcf9aa6dea567405efbc0fbf364"
+    },
+    {
+      "id": "tokaido-extra-043",
+      "file": "IMG20240218154154.jpg",
+      "caption": "日永追分の鳥居",
+      "sha256": "d0ecf8a87b28eecbb0a3dc023f932dc8f595ce973848c43da34aa8c34ea9db49"
+    },
+    {
+      "id": "tokaido-extra-013",
+      "file": "IMG20240218172405.jpg",
+      "caption": "石薬師付近の常夜燈",
+      "sha256": "17ea85cf38268270d374a3d0cdd780f040e528c1322aa4610b7f2eaa691f1336"
+    },
+    {
+      "id": "tokaido-extra-001",
+      "file": "IMG20240218173633.jpg",
+      "caption": "庄野宿の古い家並み",
+      "sha256": "ea927ad231640160b31cff3859d69aa9bbc21c977674d2872d579fb8b63d8d24"
+    },
+    {
+      "id": "tokaido-extra-019",
+      "file": "IMG20240218184351.jpg",
+      "caption": "亀山・夜の社寺",
+      "sha256": "f4a284b49134d96d5a008de53f0506c8e5f681960a2e97a1b6ecf671cc664118"
+    },
+    {
+      "id": "tokaido-extra-014",
+      "file": "IMG20240218185626.jpg",
+      "caption": "亀山宿の夜道",
+      "sha256": "6f2b1d1031986210de5a0923315bf4da7e2a1cf51d0bc9e5372bb4086e862bcd"
+    },
+    {
+      "id": "tokaido-extra-506",
+      "file": "IMG20240219102055.jpg",
+      "caption": "霧の坂下宿",
+      "sha256": "73cd004dfc43e1d2e54b87cc2198a151552f6ba8deeffdd86334d2b384c9d988"
+    },
+    {
+      "id": "tokaido-extra-068",
+      "file": "IMG20240219104348.jpg",
+      "caption": "鈴鹿峠の石垣",
+      "sha256": "8abfc77d2a80eab627848af77899bc95f3d478d02241068088d92238ca5c882d"
+    },
+    {
+      "id": "tokaido-extra-107",
+      "file": "IMG20240219111301.jpg",
+      "caption": "鈴鹿峠の常夜燈",
+      "sha256": "2601facb0a618967ee61978b21a8789231ca52588b3a0324b9d02c8dfa276941"
+    },
+    {
+      "id": "tokaido-extra-035",
+      "file": "IMG20240219133152.jpg",
+      "caption": "土山から水口へ",
+      "sha256": "8c6ecf6038ec055d6913c93d9769a0271e613d010bd391cb042c54b017b0f03f"
+    },
+    {
+      "id": "tokaido-extra-099",
+      "file": "IMG20240219140649.jpg",
+      "caption": "野洲川の風景",
+      "sha256": "cdd47d42c151318f0449535b397768b62e16832efc94cc480c0efb45b458cf25"
+    },
+    {
+      "id": "tokaido-extra-105",
+      "file": "IMG20240219154013.jpg",
+      "caption": "草津・本陣の通り",
+      "sha256": "0a67bb98156c2ae9312c166b2fcb7b9ea3869b8c21b8ae5c5899a73c97960a1c"
+    },
+    {
+      "id": "tokaido-extra-029",
+      "file": "IMG20240219191011.jpg",
+      "caption": "三条大橋と旅の自転車",
+      "sha256": "e5a904818504e0429fe6e55a598109ddcce8fb902dd5d288430415406fc1a346"
     }
   ]
 }

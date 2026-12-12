@@ -1,0 +1,241 @@
+{
+  "road": "R005",
+  "slug": "nikko",
+  "album": "https://photos.app.goo.gl/U1qXkynwnjBj8dtr5",
+  "photos": [
+    {
+      "id": "nikko-061",
+      "file": "IMG20240504064051.jpg",
+      "caption": "日本橋・日光街道へ出発",
+      "sha256": "078049b06b8a0dd1e0d501de8c137a6b3b3f44c6cfdfa641381802e3f8d15070"
+    },
+    {
+      "id": "nikko-069",
+      "file": "IMG20240504065017.jpg",
+      "caption": "日本橋から北へ",
+      "sha256": "6a1a2926a9f54c55f7e1dfe7e67f8250aa2ba9fa2b52f6085644eb2815b64dd8"
+    },
+    {
+      "id": "nikko-097",
+      "file": "IMG20240504072419.jpg",
+      "caption": "千住宿の案内",
+      "sha256": "483c3db284817474f0de0eb79a1b00d3a89f8cc5ef268cddea51693b6b22d12e"
+    },
+    {
+      "id": "nikko-059",
+      "file": "IMG20240504081143.jpg",
+      "caption": "草加宿の道標",
+      "sha256": "b5af5a48e0a2591342e4974f52879a68eda057e166767383dd7129a5b356c929"
+    },
+    {
+      "id": "nikko-079",
+      "file": "IMG20240504082301_01.jpg",
+      "caption": "草加松原を走る",
+      "sha256": "7dc60de01a6557ccf02acd8d813f85210593b2678fcea21e894174724c3bc4ae"
+    },
+    {
+      "id": "nikko-058",
+      "file": "IMG20240504090344.jpg",
+      "caption": "越ヶ谷宿の町並み",
+      "sha256": "29340f8e9b9057ce080bae31c1418605fa190a6df1a4ce20c37b722bcb03e32a"
+    },
+    {
+      "id": "nikko-085",
+      "file": "IMG20240504094153.jpg",
+      "caption": "粕壁宿の道標",
+      "sha256": "af41d225a0a69d078916c0af65ccec10513af3f9e5026bb00c0cefb13273c201"
+    },
+    {
+      "id": "nikko-009",
+      "file": "IMG20240504102832.jpg",
+      "caption": "杉戸宿の蔵",
+      "sha256": "b7b4a3e0ff13be890d6bec75b7750f9483678dd893913fb4ba85880dde970540"
+    },
+    {
+      "id": "nikko-062",
+      "file": "IMG20240504110536.jpg",
+      "caption": "幸手宿の街灯",
+      "sha256": "2c399f09ecfa8653ce8456c8b264ded3f3a68fd7b7ec7b719874fb97cec5dca6"
+    },
+    {
+      "id": "nikko-077",
+      "file": "IMG20240504111418.jpg",
+      "caption": "幸手付近・川沿いの風景",
+      "sha256": "f264e8f4d28c4205b61fa67a1ed044038f25dade25f1297a75d0af51d3d77fd8"
+    },
+    {
+      "id": "nikko-031",
+      "file": "IMG20240504112005.jpg",
+      "caption": "田植えの季節の水田",
+      "sha256": "8775ba3f894fed2bd99890cebc5b430af3bdfc439f07d4aff30441b2594d85ae"
+    },
+    {
+      "id": "nikko-063",
+      "file": "IMG20240504114357.jpg",
+      "caption": "栗橋宿付近の史跡",
+      "sha256": "2fa27cdb6a01c16f6e6b259152c4c05313b2155941b87fb2074f4f1a88c85f36"
+    },
+    {
+      "id": "nikko-036",
+      "file": "IMG20240504114928.jpg",
+      "caption": "利根川を渡る",
+      "sha256": "199bbb5f14ef51bcc155cce0526e5891cae955917a4f01c7ef27772350d2202a"
+    },
+    {
+      "id": "nikko-096",
+      "file": "IMG20240504115425.jpg",
+      "caption": "栗橋付近の常夜燈",
+      "sha256": "c92bb85013f31987c329daf19f4199d0ff46e4884ec3c3fc5f873e0fc0fa79c5"
+    },
+    {
+      "id": "nikko-015",
+      "file": "IMG20240504122628.jpg",
+      "caption": "古河宿の道標",
+      "sha256": "ae0132b3ad37fe8240cb8b69fbd08b0e213b95c6f9778ec180a5c6dd90ec482b"
+    },
+    {
+      "id": "nikko-083",
+      "file": "IMG20240504143640.jpg",
+      "caption": "小山・街道沿いの神社",
+      "sha256": "ca8b03d8e037f143cd870e664968d6c57a727bdd5e7473c548bd7d137d242d92"
+    },
+    {
+      "id": "nikko-019",
+      "file": "IMG20240504150338.jpg",
+      "caption": "街道沿いの男體山碑",
+      "sha256": "8d073d7f6aea6f1c355d46d967c420cd721b144b0b2661a13144461ccb13e951"
+    },
+    {
+      "id": "nikko-056",
+      "file": "IMG20240504155113.jpg",
+      "caption": "小金井宿付近の寺院",
+      "sha256": "2a84882cee9e18833861c0cc33a258672d70556e0464276c8a5751bfd1dff3ab"
+    },
+    {
+      "id": "nikko-044",
+      "file": "IMG20240504170326.jpg",
+      "caption": "宇都宮市へ",
+      "sha256": "12e24edf2669ed5b92ee7db2e8b5d87729cee509899a45f282f9dc41c9046f20"
+    },
+    {
+      "id": "nikko-028",
+      "file": "IMG20240505090657.jpg",
+      "caption": "宇都宮二荒山神社",
+      "sha256": "7b22197c14766dc1eace15c558402e777ba44b8976a8a902a6f22074da714617"
+    },
+    {
+      "id": "nikko-093",
+      "file": "IMG20240505091104.jpg",
+      "caption": "宇都宮・境内の木漏れ日",
+      "sha256": "12666b0af569bf2a5b2f3346826f2bf6e6549bbed5ea79e142a12c72236d03aa"
+    },
+    {
+      "id": "nikko-074",
+      "file": "IMG20240505093123.jpg",
+      "caption": "宇都宮の街道歩き",
+      "sha256": "3a89ef78f7a8d83a834103b9358656de1c83f42025414452b7a21c6c199a4337"
+    },
+    {
+      "id": "nikko-078",
+      "file": "IMG20240505094816_01.jpg",
+      "caption": "宇都宮から杉並木の道へ",
+      "sha256": "c424338eca58f38ae966e08f617e59384055abedf384f5ce2588e81f4f3c6c55"
+    },
+    {
+      "id": "nikko-073",
+      "file": "IMG20240505100654.jpg",
+      "caption": "徳次郎付近の小道",
+      "sha256": "26bb55063a2e6179d6c5e314ac8c1cb232ba18e7495fd77f14e643315122c1ee"
+    },
+    {
+      "id": "nikko-005",
+      "file": "IMG20240505101024.jpg",
+      "caption": "徳次郎付近・緑の参道",
+      "sha256": "b63da4e46891e574a5f6bd32ed5ca760da97fc9e22747e3b9064d7810175423e"
+    },
+    {
+      "id": "nikko-048",
+      "file": "IMG20240505101617.jpg",
+      "caption": "徳次郎付近の田園",
+      "sha256": "912d2efead75ec15161897f49d505b56315e94589994623790992c63dfede91b"
+    },
+    {
+      "id": "nikko-080",
+      "file": "IMG20240505103147.jpg",
+      "caption": "木陰の街道を走る",
+      "sha256": "daaa2c0712b3691372b7612a11de880a07878f05f038576e7cdc93c86ceece6a"
+    },
+    {
+      "id": "nikko-092",
+      "file": "IMG20240505112040.jpg",
+      "caption": "杉並木沿いの緑",
+      "sha256": "1d85f7c03838f4b94d6f3cce98cf91f4373a472262b5e1269db0a345c414e5b8"
+    },
+    {
+      "id": "nikko-051",
+      "file": "IMG20240505132109.jpg",
+      "caption": "杉並木の中を北へ",
+      "sha256": "eb41769316404c18e94ad6adba970092f9eb96e324f09220f2f9335ae2d4c820"
+    },
+    {
+      "id": "nikko-070",
+      "file": "IMG20240505135657.jpg",
+      "caption": "今市・杉並木の道",
+      "sha256": "f74ce9a35e65534fd428d2accd79994ccac011c373d432bc80480ae5fc5f0439"
+    },
+    {
+      "id": "nikko-047",
+      "file": "IMG20240505154409.jpg",
+      "caption": "日光東照宮へ",
+      "sha256": "c2564b8555b16af801972cc87d2293b3db7ad24d8194d6c3a8eb60719e03c90d"
+    },
+    {
+      "id": "nikko-054",
+      "file": "IMG20240505154910.jpg",
+      "caption": "日光山の境内",
+      "sha256": "eb89bb636b48098b49f817d46f4065cf6ab7a7b670084082a9dbff40081e463a"
+    },
+    {
+      "id": "nikko-022",
+      "file": "IMG20240505155621.jpg",
+      "caption": "日光東照宮・陽明門",
+      "sha256": "9ac4c26df89d186794a63c6b38a9d5263ceba159538a1696c99f48394936887a"
+    },
+    {
+      "id": "nikko-057",
+      "file": "IMG20240505155933.jpg",
+      "caption": "東照宮の彫刻を見上げて",
+      "sha256": "311ec7445365d75e24d016528f7a9ff975654acdc0b92c624757dba369e3923c"
+    },
+    {
+      "id": "nikko-086",
+      "file": "IMG20240505161118.jpg",
+      "caption": "日光・苔むす木立",
+      "sha256": "3485684e5d2e796f27d4837935ebab4c369bdcbc7bd6c1306c5a3cad8d40de4a"
+    },
+    {
+      "id": "nikko-025",
+      "file": "IMG20240505165725.jpg",
+      "caption": "新緑と日光山の堂",
+      "sha256": "e0dffb0c04db1987b50f3dab20409c939f2e94953a897e1f97a69de21f76fc2c"
+    },
+    {
+      "id": "nikko-082",
+      "file": "IMG20240505172150.jpg",
+      "caption": "新緑の日光・神橋",
+      "sha256": "4f5bc8491b89efdf16455d8b8a48745d90c82fbef97a006771bde102e3440615"
+    },
+    {
+      "id": "nikko-064",
+      "file": "IMG20240505172321.jpg",
+      "caption": "神橋に自転車を停めて",
+      "sha256": "64e29a3ae65af01b62dde4059e63d32b4d5201297217c9e1f372b4bed9bd1da9"
+    },
+    {
+      "id": "nikko-012",
+      "file": "IMG20240505182950.jpg",
+      "caption": "夕暮れの東武日光駅",
+      "sha256": "867c6d0148b2155cd757226a3edc58e22a11f47e47a76989f70818b82e19ffaf"
+    }
+  ]
+}
