@@ -5,7 +5,7 @@ const roadPhotoPins=new Map();
 let roadPhotoDetail=false;
 function loadRoadPhotos(){
   if(roadPhotoGroups||roadPhotoRequest||!roadCycling)return;
-  roadPhotoRequest=fetch('road-photos.json?v=6').then(response=>{
+  roadPhotoRequest=fetch('road-photos.json?v=7').then(response=>{
     if(!response.ok)throw Error('photos');return response.json();
   }).then(data=>{
     roadPhotoGroups=data.groups.map(group=>({...group,point:group.geo?geoXY(group.geo):null}));

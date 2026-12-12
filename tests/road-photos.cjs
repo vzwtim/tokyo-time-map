@@ -20,13 +20,13 @@ for(const group of data.groups){
   }
  }
 }
-assert.equal(ids.size,169);
+assert.equal(ids.size,168);
 assert.equal([...ids].filter(id=>id.startsWith('tokaido-')&&!id.startsWith('tokaido-extra-')).length,43,'Original Tokaido selection is preserved');
 const photosOnRoad=road=>data.groups.filter(g=>g.road===road).reduce((sum,g)=>sum+g.photos.length,0);
-assert.equal(photosOnRoad('R001'),94);assert.equal(photosOnRoad('R005'),39);assert.equal(photosOnRoad('R003'),36);
+assert.equal(photosOnRoad('R001'),94);assert.equal(photosOnRoad('R005'),39);assert.equal(photosOnRoad('R003'),35);
 const koshuPhotos=data.groups.filter(g=>g.road==='R003').flatMap(g=>g.photos);
 assert.equal(koshuPhotos.filter(p=>p.favorite).length,12);
-assert.equal(koshuPhotos.filter(p=>p.geo===null).length,4);
+assert.equal(koshuPhotos.filter(p=>p.geo===null).length,0);
 assert.ok(koshuPhotos.filter(p=>p.estimatedLocation).every(p=>p.geo?.every(Number.isFinite)));
 const sourceRoads=JSON.parse(fs.readFileSync(path.join(root,'dist/old-roads.json')));
 for(const group of data.groups){
@@ -73,7 +73,7 @@ vm.runInContext(fs.readFileSync(path.join(root,'dist/road-photos.js'),'utf8'),co
  assert.equal(layoutRoadPhotoPins([{...groups[0],point:[150,760]}],x=>x,{width:390,height:790,bottom:742}).length,0,'No photo marker under bottom sheet');
  assert.equal($('koshuPhotoGallery').hidden,false);
  $('koshuPhotoGallery').onclick();
- assert.equal(roadPhotoGallery.photos.length,36);
+ assert.equal(roadPhotoGallery.photos.length,35);
  assert.ok(roadPhotoGallery.photos.slice(0,12).every(photo=>photo.favorite));
  closeRoadPhoto();
  const pair=roadPhotoGroups.find(g=>g.photos.length>1);
@@ -85,5 +85,5 @@ vm.runInContext(fs.readFileSync(path.join(root,'dist/road-photos.js'),'utf8'),co
  renderRoadMapPhotos(x=>x,[]);roadCycling=false;renderRoadMapPhotos(x=>x,[]);assert.equal($('roadPhotoCards').hidden,true);
  `,context);
  assert.equal(videoCloses,2);
- console.log('PASS: 169 curated photos across Tokaido, Nikko, and Koshu; metadata stripped; lazy loading; video-first reservations; clustered, limited pins; gallery navigation and cleanup.');
+ console.log('PASS: 168 curated photos across Tokaido, Nikko, and Koshu; metadata stripped; lazy loading; video-first reservations; clustered, limited pins; gallery navigation and cleanup.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
