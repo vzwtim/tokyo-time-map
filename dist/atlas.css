@@ -644,8 +644,8 @@ body {padding-bottom:var(--atlas-nav-h)}
 .road-photo-badge:empty {display:none}
 .road-photo-leader {position:absolute;top:0;left:0;height:1px;background:#245749;transform-origin:left center}
 .road-photo-leader::before {content:"";position:absolute;left:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#245749}
-.road-photo-backdrop {position:absolute;inset:0;z-index:7;background:#14261d22}
-.road-photo-player {width:min(340px,calc(100% - 24px))}
+.road-photo-backdrop {position:absolute;inset:0;z-index:11;background:#14261d22}
+.road-photo-player {z-index:12;width:min(340px,calc(100% - 24px))}
 .road-photo-image {display:block;width:100%;height:auto;max-height:min(38vh,320px);object-fit:contain;background:#17261f;touch-action:pan-y}
 .road-photo-navigation {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;color:#5b6861;font-size:12px}
 .road-photo-navigation button {width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#263c35;font-size:25px;cursor:pointer}
