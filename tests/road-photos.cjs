@@ -9,8 +9,9 @@ for(const group of data.groups){
  for(const photo of group.photos){
   assert.ok(!ids.has(photo.id));ids.add(photo.id);
   assert.ok(photo.width>0&&photo.width<=1280&&photo.height>0&&photo.height<=960);
-  assert.match(photo.date,/^2024-(02|05|11)-\d\d$/);
-  assert.match(photo.capturedAt,/^2024-\d\d-\d\dT\d\d:\d\d:\d\d$/);
+  if(photo.id.startsWith('koshu-companion-')){assert.equal(photo.date,null);assert.equal(photo.capturedAt,null);}
+  else {assert.match(photo.date,/^2024-(02|05|11)-\d\d$/);
+  assert.match(photo.capturedAt,/^2024-\d\d-\d\dT\d\d:\d\d:\d\d$/);}
   for(const key of ['source','thumb']){
    assert.match(photo[key],/^media\/roads\/(tokaido|nikko|koshu)\/[\w-]+\.webp$/);
    const file=fs.readFileSync(path.join(root,'dist',photo[key]));
@@ -19,10 +20,10 @@ for(const group of data.groups){
   }
  }
 }
-assert.equal(ids.size,160);
+assert.equal(ids.size,154);
 assert.equal([...ids].filter(id=>id.startsWith('tokaido-')&&!id.startsWith('tokaido-extra-')).length,43,'Original Tokaido selection is preserved');
 const photosOnRoad=road=>data.groups.filter(g=>g.road===road).reduce((sum,g)=>sum+g.photos.length,0);
-assert.equal(photosOnRoad('R001'),94);assert.equal(photosOnRoad('R005'),39);assert.equal(photosOnRoad('R003'),27);
+assert.equal(photosOnRoad('R001'),94);assert.equal(photosOnRoad('R005'),39);assert.equal(photosOnRoad('R003'),21);
 const sourceRoads=JSON.parse(fs.readFileSync(path.join(root,'dist/old-roads.json')));
 for(const group of data.groups){
  const road=sourceRoads.find(r=>r[0]===group.road);
@@ -67,5 +68,5 @@ vm.runInContext(fs.readFileSync(path.join(root,'dist/road-photos.js'),'utf8'),co
  renderRoadMapPhotos(x=>x,[]);roadCycling=false;renderRoadMapPhotos(x=>x,[]);assert.equal($('roadPhotoCards').hidden,true);
  `,context);
  assert.equal(videoCloses,1);
- console.log('PASS: 160 curated photos across Tokaido, Nikko, and Koshu; metadata stripped; lazy loading; video-first reservations; clustered, limited pins; gallery navigation and cleanup.');
+ console.log('PASS: 154 curated photos across Tokaido, Nikko, and Koshu; metadata stripped; lazy loading; video-first reservations; clustered, limited pins; gallery navigation and cleanup.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

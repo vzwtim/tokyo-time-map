@@ -3,16 +3,82 @@
   "road": "R003",
   "photos": [
     {
+      "id": "koshu-companion-41",
+      "file": "1797053531235.jpg",
+      "sha256": "111356e1c6e9426a0313268370d1e660be4db8da87104848479b414f424e7f0c",
+      "caption": "街道脇の石灯籠と石仏",
+      "geo": [
+        138.16656666666665,
+        35.97913055555556
+      ],
+      "locationEvidence": "同じ石灯籠・石仏・奥の看板が写る位置情報付きの別カットと照合"
+    },
+    {
+      "id": "koshu-companion-02",
+      "file": "1797053050339.jpg",
+      "sha256": "6665dc1243c2efad4c03ed56a8e5511a97da0e8fada8edf096f5ef94338b61c2",
+      "caption": "はらぢみちの古道入口",
+      "geo": [
+        138.352,
+        35.802
+      ],
+      "locationEvidence": "石碑「甲州街道 古道入口 はらぢみち」。横山の道標（山梨県）周辺の代表地点",
+      "crop": [
+        0,
+        0.07,
+        0.72,
+        0.91
+      ]
+    },
+    {
+      "id": "koshu-companion-09",
+      "file": "1797053168924.jpg",
+      "sha256": "7b56f5b3c30b0ff421ccc9fd49c83ffb42d350bed40aff3d1e1cb680ddc1ffad",
+      "caption": "勝沼・柏尾山大善寺",
+      "geo": [
+        138.743179,
+        35.657021
+      ],
+      "locationEvidence": "看板「国宝ぶどう寺 柏尾山大善寺」。GeoShape 大善寺 190000050300"
+    },
+    {
+      "id": "koshu-companion-43",
+      "file": "1797053589358.jpg",
+      "sha256": "a4b760282f4949b9e5e73e9a6a2631c9a74777711e33c9e768d15ea6e60c2398",
+      "caption": "鶴瀬宿の街道案内",
+      "geo": [
+        138.76809,
+        35.64372
+      ],
+      "locationEvidence": "掲示「甲州道中 鶴瀬宿」。江戸宿場マップの宿場代表点"
+    },
+    {
+      "id": "koshu-companion-24",
+      "file": "1797053334520.jpg",
+      "sha256": "819dd4c3404496241e469044cdafeaf874eaae0df3a324e31819e4a0b7cf9003",
+      "caption": "犬目峠から談合坂を見下ろす",
+      "geo": [
+        139.03465,
+        35.62661
+      ],
+      "locationEvidence": "談合坂SA・道路・稜線の配置を「甲州街道 相模湖～鳥沢」掲載の同方向の写真と照合。犬目宿周辺の代表点"
+    },
+    {
+      "id": "koshu-companion-21",
+      "file": "1797053311398.jpg",
+      "sha256": "6f5f866cb5de7226ad1c4752d239611fd6e4210dc462f1259e0e939c84fc7684",
+      "caption": "犬目の甲州街道史跡案内図",
+      "geo": [
+        139.03465,
+        35.62661
+      ],
+      "locationEvidence": "案内図の図柄・題字の位置・木枠を甲州街道紀行 No.558 と照合。犬目宿周辺の代表点"
+    },
+    {
       "id": "koshu-003",
       "file": "IMG20241102093943.jpg",
       "sha256": "ff7bc75005bbf2a59f0be71431d1349fbb0646e8e85d2c126e2e9d3e8dd247a2",
       "caption": "下諏訪の町並み"
-    },
-    {
-      "id": "koshu-007",
-      "file": "IMG20241102094749.jpg",
-      "sha256": "6c9c5380e042efc3983f8eb50ecef0ce98382a159507531dff24491f4045b426",
-      "caption": "諏訪湖を望む"
     },
     {
       "id": "koshu-010",
@@ -27,40 +93,10 @@
       "caption": "街道沿いの古い建物"
     },
     {
-      "id": "koshu-017",
-      "file": "IMG20241102104046.jpg",
-      "sha256": "0640e005ffb32eca3713315ee3dc629df3102f7bf8ccd9078cb06fe1d6f25fcc",
-      "caption": "上諏訪・街道脇の案内板"
-    },
-    {
-      "id": "koshu-019",
-      "file": "IMG20241102104344.jpg",
-      "sha256": "f1634c812763c22b68f55fa2dd9acad77ea450dfdad287d2c47afe780959860b",
-      "caption": "上諏訪の蔵"
-    },
-    {
-      "id": "koshu-020",
-      "file": "IMG20241102114907.jpg",
-      "sha256": "ba36b04083850aa2526cb9ab151d03fe83a97f5e959edfd8de4d8dacdecbb54b",
-      "caption": "街道沿いのカーブミラー"
-    },
-    {
-      "id": "koshu-022",
-      "file": "IMG20241102115111.jpg",
-      "sha256": "c755c4dec2fdf4c38fe2107acceff339b4b93bc2b70e8a9fd427016d2366f252",
-      "caption": "道端に並ぶ石仏"
-    },
-    {
       "id": "koshu-023",
       "file": "IMG20241102115719.jpg",
       "sha256": "690da01cca2c0942c822b35bf14a56c7ad658354e613241aa0147cd91c9e7090",
       "caption": "高架下に続く細道"
-    },
-    {
-      "id": "koshu-028",
-      "file": "IMG20241102115922.jpg",
-      "sha256": "5f2d285adabe794ee437df18ed18fe6de0a24f8d557be962d3d24fae63b9aa06",
-      "caption": "雨の山並みと自転車"
     },
     {
       "id": "koshu-032",
@@ -69,28 +105,10 @@
       "caption": "雨に濡れる街道の家並み"
     },
     {
-      "id": "koshu-036",
-      "file": "IMG20241102121915.jpg",
-      "sha256": "a50b055079144c637a3ccbda511a70daf058dd2ba31cfec0493148116e58b3b4",
-      "caption": "石垣沿いの道"
-    },
-    {
       "id": "koshu-039",
       "file": "IMG20241102122314.jpg",
       "sha256": "6128212f7734bce37031297a3444baf9138ed1df8c7a2b110f80734bf50f655f",
       "caption": "雨の旧道を走る"
-    },
-    {
-      "id": "koshu-044",
-      "file": "IMG20241102122841.jpg",
-      "sha256": "c296ea587504480a8c4bb8220530933bfbd43731dd00ab9baf3a2bdbcad8e634",
-      "caption": "林の中を抜ける旧道"
-    },
-    {
-      "id": "koshu-046",
-      "file": "IMG20241102123529_BURST000_COVER.jpg",
-      "sha256": "41037f72c74e7853d0f020bdccc0bb25323e9c5a2b73d55cb75f123dc40cf3a7",
-      "caption": "山あいの集落を走る"
     },
     {
       "id": "koshu-047",
@@ -129,12 +147,6 @@
       "caption": "雲が低く垂れる田園"
     },
     {
-      "id": "koshu-059",
-      "file": "IMG20241102142043.jpg",
-      "sha256": "0d1edfd97af8a64ff330d9835cca9516318594fd0e2fd8a3145713e177a761c9",
-      "caption": "街道脇の石碑"
-    },
-    {
       "id": "koshu-062",
       "file": "IMG20241102142241.jpg",
       "sha256": "ef13bc419f9dd190008c25b89ed7ae428f9cf45880c07292d9e393b9d6b2f3a6",
@@ -145,18 +157,6 @@
       "file": "IMG20241102145720.jpg",
       "sha256": "226c437ef46b1b3cea2805ee6d2a27bced6a9b2ca1e782e438473446570d44d9",
       "caption": "木陰に自転車を停めて"
-    },
-    {
-      "id": "koshu-067",
-      "file": "IMG20241102145732.jpg",
-      "sha256": "b42d2dd30a9e26e289026ebe4054c0a03bbef8e97c9eb70fc3f93d79f13bae44",
-      "caption": "木立の中の旧道"
-    },
-    {
-      "id": "koshu-073",
-      "file": "IMG20241102165625.jpg",
-      "sha256": "8bc18f71ed59be9099fb882d9e43060becd1b13fb4b9d6454ba57232f3973988",
-      "caption": "韮崎・夕暮れの街道"
     },
     {
       "id": "koshu-077",
