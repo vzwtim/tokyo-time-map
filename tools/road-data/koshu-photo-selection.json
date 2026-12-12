@@ -274,9 +274,15 @@
       "id": "koshu-companion-42",
       "file": "1797053566806.jpg",
       "sha256": "40a61621cb6f3ef368105690aec5082113444e5029072bddd3b7533a09fa5507",
-      "caption": "川沿いで空を見上げる",
-      "geo": null,
-      "favorite": true
+      "caption": "笛吹川沿い",
+      "geo": [
+        138.6576,
+        35.656722
+      ],
+      "favorite": true,
+      "locationEvidence": "撮影者の補足「甲府の笛吹川沿い」。街道と川が交差する石和・笛吹橋周辺を代表点に採用",
+      "estimatedLocation": true,
+      "keepLocation": true
     },
     {
       "id": "koshu-companion-44",
@@ -296,17 +302,29 @@
       "id": "koshu-companion-45",
       "file": "1797053654274.jpg",
       "sha256": "f6eeb95ba9e27960c713f7c1c1c1c0fb6424a1fa5354a8aaea5a8a1c9204bf62",
-      "caption": "街道沿いの路地",
-      "geo": null,
-      "favorite": true
+      "caption": "上野原・野田尻宿周辺の路地",
+      "geo": [
+        139.06305,
+        35.63445
+      ],
+      "favorite": true,
+      "locationEvidence": "撮影者の見立て「上野原市、野田尻あたり」。野田尻宿の代表点に配置",
+      "estimatedLocation": true,
+      "keepLocation": true
     },
     {
       "id": "koshu-companion-46",
       "file": "1797053702639.jpg",
       "sha256": "127ded268d122413ede068ba9213db4f1a0df0e46794a089c848b980fa92d721",
-      "caption": "帰り道の駅",
-      "geo": null,
-      "favorite": true
+      "caption": "初台周辺の高架下",
+      "geo": [
+        139.688176,
+        35.682524
+      ],
+      "favorite": true,
+      "locationEvidence": "撮影者の補足「初台のあたり」。甲州街道と山手通りが交わる初台交差点を代表点に採用",
+      "estimatedLocation": true,
+      "keepLocation": true
     },
     {
       "id": "koshu-companion-18",
@@ -320,13 +338,6 @@
       "locationEvidence": "前後の犬目周辺のカットと、恋塚一里塚の案内から区間を推定",
       "keepLocation": true,
       "estimatedLocation": true
-    },
-    {
-      "id": "koshu-companion-25",
-      "file": "1797053349371.jpg",
-      "sha256": "eed788060284b23d44eb60da076b8499ddf3384bc451e7326393c0be01c0e650",
-      "caption": "道中でそばと天ぷら",
-      "geo": null
     },
     {
       "id": "koshu-companion-29",
